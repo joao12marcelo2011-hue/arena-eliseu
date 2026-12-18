@@ -4,16 +4,28 @@
   "description": "Estudo gamificado de 2 Reis 2–9 — Vestibular Bíblico IEADPE Área 19",
   "lang": "pt-BR",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0c111d",
-  "theme_color": "#0c111d",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
   "icons": [
     {
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    { "name": "Abrir Quiz", "url": "./index.html?tab=quiz" },
+    { "name": "Simulado com nota", "url": "./index.html?tab=prova" },
+    { "name": "Caderno de Erros", "url": "./index.html?tab=erros" }
   ]
 }

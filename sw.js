@@ -1,17 +1,26 @@
-const CACHE_NAME = "arena-eliseu-v6";
+const CACHE_NAME = "arena-eliseu-v7.0";
 const ASSETS = [
   "./",
   "./index.html",
   "./css/estilo.css",
+  "./js/utils.js",
+  "./js/dados-eliseu.js",
   "./js/questoes.js",
+  "./js/storage.js",
   "./js/app.js",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png",
+  "./assets/apple-touch-icon.png",
+  "./assets/og-image.png"
 ];
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(ASSETS))
+      .catch(() => {})
   );
 });
 
@@ -37,6 +46,7 @@ self.addEventListener("fetch", event => {
 
   const isNavigation = event.request.mode === "navigate";
 
+  // Network-first com fallback offline seguro
   event.respondWith(
     fetch(event.request, { cache: "no-cache" })
       .then(response => {

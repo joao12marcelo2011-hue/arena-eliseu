@@ -1,5 +1,5 @@
 /* =====================================================================
-   Arena Eliseu v7.0 — Controlador Principal (Editorial + PWA + Estudo)
+   Arena Eliseu v8.0 — Controlador Principal (Editorial + PWA + Supabase)
    Arquitetura modular sem bundler: compatível com GitHub Pages e offline.
    ===================================================================== */
 
@@ -26,7 +26,7 @@
     { lvl: 8, xp: 2150, name: "Porção Dobrada" }
   ];
 
-  // Validação contra os globais de js/questoes.js (preserva compatibilidade v6.x!)
+  // Validação contra os globais de js/questoes.js (preserva compatibilidade v6.x/v7.x)
   const CHAPTERS_SAFE = Array.isArray(window.CHAPTERS) ? window.CHAPTERS : (typeof CHAPTERS !== "undefined" ? CHAPTERS : []);
   const QUESTIONS_SAFE = Array.isArray(window.QUESTIONS) ? window.QUESTIONS : (typeof QUESTIONS !== "undefined" ? QUESTIONS : []);
   const SHORT_SAFE = Array.isArray(window.SHORT_ANSWERS) ? window.SHORT_ANSWERS : (typeof SHORT_ANSWERS !== "undefined" ? SHORT_ANSWERS : []);
@@ -81,6 +81,7 @@
     pairRightOrder: [],
     pairStartMs: null,
     pairTick: null,
+    pairMismatchTimer: null,
     chronoRound: 0,
     chronoOrder: [],
     chronoChecked: null,
@@ -96,6 +97,30 @@
   function save() {
     Store.persist(state);
     refreshDiag();
+    const auth = window.ArenaAuthDB;
+    if (auth && typeof auth.getState === "function" && typeof auth.scheduleSync === "function") {
+      const snap = auth.getState();
+      if (snap && snap.user) {
+        auth.scheduleSync(1500);
+      }
+    }
+  }
+
+  function bindCloudAuthSync() {
+    const auth = window.ArenaAuthDB;
+    if (!auth || typeof auth.subscribe !== "function") return;
+    auth.subscribe(snap => {
+      const btn = $("btnAccount");
+      if (btn) {
+        const logged = Boolean(snap && snap.user);
+        btn.title = logged
+          ? `Conta: ${snap.user.email || "Conectado"} (${snap.syncStatus})`
+          : "Conta e sincronização";
+        btn.setAttribute("aria-label", btn.title);
+        btn.classList.toggle("is-logged", logged);
+      }
+      refreshDiag();
+    });
   }
 
   function toast(msg) {
@@ -144,10 +169,14 @@
     const readPct = CHAPTERS_SAFE.length ? state.readChapters.length / CHAPTERS_SAFE.length : 0;
     const schedPct = SCHED_SAFE.length ? state.doneSchedule.length / SCHED_SAFE.length : 0;
     const cov = Math.min(1, state.attempts / Math.max(1, QUESTIONS_SAFE.length));
-    const examBest = state.examHistory.length
-      ? Math.max(...state.examHistory.map(h => h.grade || 0)) / 10
+    const examBest = Array.isArray(state.examHistory) && state.examHistory.length
+      ? Math.max(...state.examHistory.map(h => {
+          const g = Number(h && h.grade);
+          return Number.isFinite(g) ? g : 0;
+        })) / 10
       : 0;
-    return Math.round((acc * 35 + readPct * 20 + cov * 20 + schedPct * 10 + examBest * 15));
+    const score = Math.round(acc * 35 + readPct * 20 + cov * 20 + schedPct * 10 + examBest * 15);
+    return Number.isFinite(score) ? Math.max(0, Math.min(100, score)) : 0;
   }
 
   // ---------- Preferências de Tema e Leitura ----------
@@ -160,7 +189,10 @@
     const themeBtn = $("btnThemeToggle");
     if (themeBtn) themeBtn.textContent = state.theme === "light" ? "☾" : "☀";
     const fontBtn = $("btnFontToggle");
-    if (fontBtn) fontBtn.textContent = state.readingFont === "serif" ? "Sans" : "Serif";
+    if (fontBtn) {
+      fontBtn.textContent = "Aa";
+      fontBtn.title = state.readingFont === "serif" ? "Mudar para Sans-serif" : "Mudar para Serif";
+    }
 
     const pg = $("prefGoal"); if (pg) pg.value = String(state.dailyGoal);
     const pt = $("prefTheme"); if (pt) pt.value = state.theme;
@@ -497,7 +529,7 @@
   // ---------- Mapa Esquemático SVG ----------
   function renderMap() {
     const layer = $("mapPinsLayer");
-    if (!layer) return;
+    if (!layer || !Array.isArray(Data.MAPA_LOCAIS) || !Data.MAPA_LOCAIS.length) return;
     layer.innerHTML = Data.MAPA_LOCAIS.map(loc => {
       const active = loc.id === ui.selectedMapId;
       const color = loc.tipo === "river"
@@ -528,6 +560,7 @@
     });
 
     const selected = Data.MAPA_LOCAIS.find(l => l.id === ui.selectedMapId) || Data.MAPA_LOCAIS[0];
+    if (!selected) return;
     $("mapDetailBox").innerHTML = `
       <span class="kicker">${escapeHtml(selected.regiao)}</span>
       <h3 style="margin:8px 0 4px;">${escapeHtml(selected.nome)}</h3>
@@ -819,7 +852,7 @@
     const isShort = ui.qMode === "short";
     const isCards = ui.qMode === "cards";
 
-    // Correção da auditoria v6: esconder filtro de tipo e embaralhar A-D fora do modo Quiz
+    // Esconde filtro de tipo e embaralhar A-D fora do modo Quiz
     $("typeFilterWrap").classList.toggle("hidden", !isMc);
     $("shuffleOptsWrap").classList.toggle("hidden", !isMc);
 
@@ -903,7 +936,7 @@
     $("btnMcNext").disabled = ui.mcIdx >= ui.mcQueue.length - 1;
   }
 
-  function recordOutcome(q, isOk, inExam = false) {
+  function recordOutcome(q, isOk, inExam = false, skipSave = false) {
     state.attempts++;
     recordStudyDay(1);
     if (!state.chapterStats[q.cap]) state.chapterStats[q.cap] = { hits: 0, attempts: 0 };
@@ -917,14 +950,16 @@
       const errIdx = state.errors.indexOf(q.id);
       if (errIdx >= 0) state.errors.splice(errIdx, 1);
       if (!inExam) addXp(10);
-      vibrate(25, state.vibrateOn);
+      if (!skipSave) vibrate(25, state.vibrateOn);
     } else {
       state.streak = 0;
       if (!state.errors.includes(q.id)) state.errors.push(q.id);
-      vibrate([40, 30, 40], state.vibrateOn);
+      if (!skipSave) vibrate([40, 30, 40], state.vibrateOn);
     }
-    save();
-    renderHero();
+    if (!skipSave) {
+      save();
+      renderHero();
+    }
   }
 
   function submitMcAnswer(q, chosenArr) {
@@ -940,7 +975,13 @@
   function renderShort() {
     const s = ui.shortQueue[ui.shortIdx];
     if (!s) {
+      $("shortMeta").innerHTML = "";
+      $("shortCounter").textContent = "0 / 0";
       $("shortQuestion").textContent = "Nenhum desafio neste capítulo.";
+      $("shortInput").value = "";
+      $("shortFeedback").classList.add("hidden");
+      $("btnShortPrev").disabled = true;
+      $("btnShortNext").disabled = true;
       return;
     }
     $("shortMeta").innerHTML = `<span class="chip gold">${escapeHtml(s.id)}</span><span class="chip">2 Reis ${s.cap}</span>`;
@@ -1007,7 +1048,6 @@
 
     const cardEl = $("fcCard");
     if (instantReset) {
-      // Correção da auditoria v6: reset instantâneo sem flash de texto espelhado!
       cardEl.classList.add("no-anim");
       ui.cardFlipped = false;
       cardEl.classList.remove("flipped");
@@ -1058,6 +1098,8 @@
   // ---------- JOGO: Fato × Capítulo & Ordem Cronológica ----------
   function initPairRound(roundIdx, notify = false) {
     if (!PAIRS_SAFE.length) return;
+    clearTimeout(ui.pairMismatchTimer);
+    ui.pairMismatchTimer = null;
     ui.pairRound = (roundIdx + PAIRS_SAFE.length) % PAIRS_SAFE.length;
     const pairs = PAIRS_SAFE[ui.pairRound];
     ui.pairSelectedLeft = null;
@@ -1095,6 +1137,7 @@
 
     $("pairGrid").querySelectorAll("[data-left]").forEach(b => {
       b.addEventListener("click", () => {
+        if (ui.pairMismatchTimer) return;
         ensurePairClock();
         const i = Number(b.dataset.left);
         ui.pairSelectedLeft = ui.pairSelectedLeft === i ? null : i;
@@ -1103,6 +1146,7 @@
     });
     $("pairGrid").querySelectorAll("[data-right]").forEach(b => {
       b.addEventListener("click", () => {
+        if (ui.pairMismatchTimer) return;
         ensurePairClock();
         const i = Number(b.dataset.right);
         ui.pairSelectedRight = ui.pairSelectedRight === i ? null : i;
@@ -1115,6 +1159,7 @@
     if (ui.pairStartMs) return;
     ui.pairStartMs = Date.now();
     ui.pairTick = setInterval(() => {
+      if (!ui.pairStartMs) return;
       $("pairTimerChip").textContent = formatSec((Date.now() - ui.pairStartMs) / 1000);
     }, 500);
   }
@@ -1126,6 +1171,12 @@
     }
     const leftI = ui.pairSelectedLeft;
     const rightI = ui.pairSelectedRight;
+    if (ui.pairMatched.has(leftI) || ui.pairMatched.has(rightI)) {
+      ui.pairSelectedLeft = null;
+      ui.pairSelectedRight = null;
+      renderPairBoard();
+      return;
+    }
     if (leftI === rightI) {
       ui.pairMatched.add(leftI);
       ui.pairSelectedLeft = null;
@@ -1141,7 +1192,6 @@
           state.bestRoundSec[ui.pairRound] = sec;
         }
         if (state.bestGameSec === null || sec < state.bestGameSec) state.bestGameSec = sec;
-        // Correção da auditoria v6: informar XP TOTAL exato (pares + bônus)
         const today = todayKey();
         const key = `${today}_r${ui.pairRound}`;
         const firstToday = !state.gameRewardDay[key];
@@ -1164,7 +1214,9 @@
       const rEl = $("pairGrid").querySelector(`[data-right="${rightI}"]`);
       if (lEl) lEl.classList.add("wrong");
       if (rEl) rEl.classList.add("wrong");
-      setTimeout(() => {
+      clearTimeout(ui.pairMismatchTimer);
+      ui.pairMismatchTimer = setTimeout(() => {
+        ui.pairMismatchTimer = null;
         ui.pairSelectedLeft = null;
         ui.pairSelectedRight = null;
         renderPairBoard();
@@ -1172,13 +1224,13 @@
     }
   }
 
-  // Novo Mini-jogo: Ordem Cronológica
+  // Mini-jogo: Ordem Cronológica
   function initChronoRound(idx) {
+    if (!Array.isArray(Data.ORDEM_CRONOLOGICA_ROUNDS) || !Data.ORDEM_CRONOLOGICA_ROUNDS.length) return;
     ui.chronoRound = (idx + Data.ORDEM_CRONOLOGICA_ROUNDS.length) % Data.ORDEM_CRONOLOGICA_ROUNDS.length;
     const round = Data.ORDEM_CRONOLOGICA_ROUNDS[ui.chronoRound];
     ui.chronoOrder = shuffle(round.items.map((it, i) => ({ origIdx: i, ...it })));
-    // Evita começar já resolvido
-    if (ui.chronoOrder.every((it, i) => it.origIdx === i)) {
+    if (ui.chronoOrder.length >= 2 && ui.chronoOrder.every((it, i) => it.origIdx === i)) {
       [ui.chronoOrder[0], ui.chronoOrder[1]] = [ui.chronoOrder[1], ui.chronoOrder[0]];
     }
     ui.chronoChecked = null;
@@ -1381,17 +1433,17 @@
     clearInterval(ui.examClockTick);
     const elapsed = Math.max(1, Math.round((Date.now() - ex.startedAt) / 1000));
     let hits = 0;
-    const details = ex.qIds.map(id => {
-      const q = qById.get(id);
+    const validQuestions = ex.qIds.map(id => qById.get(id)).filter(Boolean);
+    const details = validQuestions.map(q => {
       const expected = Array.isArray(q.ans) ? [...q.ans].sort((a, b) => a - b) : [q.ans];
-      const got = [...new Set(ex.answers[id] || [])].sort((a, b) => a - b);
+      const got = [...new Set(ex.answers[q.id] || [])].sort((a, b) => a - b);
       const ok = expected.length === got.length && expected.every((v, i) => v === got[i]);
       if (ok) hits++;
-      recordOutcome(q, ok, true);
+      recordOutcome(q, ok, true, true);
       return { q, got, ok };
     });
     const total = details.length;
-    const grade = Number(((hits / total) * 10).toFixed(1));
+    const grade = total > 0 ? Number(((hits / total) * 10).toFixed(1)) : 0;
     const bonusXp = Math.max(20, hits * 10);
     addXp(bonusXp);
     state.examHistory.unshift({
@@ -1425,7 +1477,7 @@
     $("resHits").textContent = String(r.hits);
     $("resWrong").textContent = String(r.wrong);
     $("resTime").textContent = formatSec(r.sec);
-    $("resAvg").textContent = `${Math.round(r.sec / r.total)}s`;
+    $("resAvg").textContent = `${r.total ? Math.round(r.sec / r.total) : 0}s`;
 
     document.querySelectorAll("[data-gabfilter]").forEach(b => {
       b.classList.toggle("active", b.dataset.gabfilter === ui.gabFilter);
@@ -1581,7 +1633,7 @@
       { title: "Velocista", desc: "Feche o Jogo em até 25s", ok: state.bestGameSec !== null && state.bestGameSec <= 25 },
       { title: "Historiador", desc: "Vença a Ordem Cronológica", ok: state.chronoWins >= 1 },
       { title: "Constância", desc: "3 dias seguidos estudando", ok: state.dailyStreak >= 3 },
-      { title: "Aprovado!", desc: "Nota ≥ 8,0 no Simulado", ok: state.examHistory.some(h => h.grade >= 8) },
+      { title: "Aprovado!", desc: "Nota ≥ 8,0 no Simulado", ok: state.examHistory.some(h => Number.isFinite(Number(h && h.grade)) && Number(h.grade) >= 8) },
       { title: "Porção Dobrada", desc: "Alcance 1.100 XP", ok: state.xp >= 1100 }
     ];
     $("medalsGrid").innerHTML = medals.map(m => `
@@ -1592,12 +1644,15 @@
     `).join("");
 
     $("historyList").innerHTML = state.examHistory.length
-      ? state.examHistory.map(h => `
-          <div class="history-row">
-            <span><strong>${escapeHtml(formatDateBR(h.date))}</strong> • ${h.hits}/${h.total} acertos (${formatSec(h.sec)})</span>
-            <span class="chip ${h.grade >= 8 ? "ok" : "warn"}">Nota ${Number(h.grade).toFixed(1).replace(".", ",")}</span>
-          </div>
-        `).join("")
+      ? state.examHistory.map(h => {
+          const safeGrade = Number.isFinite(Number(h && h.grade)) ? Number(h.grade) : 0;
+          return `
+            <div class="history-row">
+              <span><strong>${escapeHtml(formatDateBR(h.date))}</strong> • ${h.hits}/${h.total} acertos (${formatSec(h.sec)})</span>
+              <span class="chip ${safeGrade >= 8 ? "ok" : "warn"}">Nota ${safeGrade.toFixed(1).replace(".", ",")}</span>
+            </div>
+          `;
+        }).join("")
       : `<div class="muted" style="font-size:0.88rem;">Nenhum simulado concluído ainda.</div>`;
 
     applyReadingPrefs();
@@ -1605,14 +1660,19 @@
   }
 
   function refreshDiag() {
-    $("diagNet").textContent = navigator.onLine ? "Online" : "Offline";
-    $("diagSize").textContent = `${(Store.byteSize() / 1024).toFixed(1)} KB`;
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.getRegistration().then(reg => {
-        $("diagSw").textContent = reg && reg.active ? "Ativo (v7.0)" : "Aguardando";
-      }).catch(() => { $("diagSw").textContent = "Indisponível"; });
-    } else {
-      $("diagSw").textContent = "Não suportado";
+    const netEl = $("diagNet");
+    if (netEl) netEl.textContent = navigator.onLine ? "Online" : "Offline";
+    const sizeEl = $("diagSize");
+    if (sizeEl) sizeEl.textContent = `${(Store.byteSize() / 1024).toFixed(1)} KB`;
+    const swEl = $("diagSw");
+    if (swEl) {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistration().then(reg => {
+          swEl.textContent = reg && reg.active ? "Ativo (v8.0)" : "Aguardando";
+        }).catch(() => { swEl.textContent = "Indisponível"; });
+      } else {
+        swEl.textContent = "Não suportado";
+      }
     }
   }
 
@@ -1620,7 +1680,7 @@
   async function copyBackup() {
     try {
       await navigator.clipboard.writeText(JSON.stringify(state));
-      toast("Backup v7 copiado!");
+      toast("Backup v8 copiado!");
     } catch (_) {
       toast("Não foi possível acessar a área de transferência.");
     }
@@ -1646,7 +1706,7 @@
       renderHero();
       renderTrilha();
       renderPlano();
-      toast("Backup importado e migrado para v7!");
+      toast("Backup importado e migrado para v8!");
     } catch (_) {
       toast("Arquivo ou texto de backup inválido.");
     }
@@ -1665,19 +1725,24 @@
 
   // ---------- Service Worker & Instalação PWA ----------
   function registerPwa() {
+    const installBtn = $("btnInstallPwa");
+    const updateBar = $("updateBar");
+
     window.addEventListener("beforeinstallprompt", e => {
       e.preventDefault();
       deferredInstall = e;
-      $("btnInstallPwa").classList.remove("hidden");
+      if (installBtn) installBtn.classList.remove("hidden");
     });
 
-    $("btnInstallPwa").addEventListener("click", async () => {
-      if (!deferredInstall) return;
-      deferredInstall.prompt();
-      await deferredInstall.userChoice;
-      deferredInstall = null;
-      $("btnInstallPwa").classList.add("hidden");
-    });
+    if (installBtn) {
+      installBtn.addEventListener("click", async () => {
+        if (!deferredInstall) return;
+        deferredInstall.prompt();
+        await deferredInstall.userChoice;
+        deferredInstall = null;
+        installBtn.classList.add("hidden");
+      });
+    }
 
     window.addEventListener("online", refreshDiag);
     window.addEventListener("offline", refreshDiag);
@@ -1687,7 +1752,7 @@
         navigator.serviceWorker.register("./sw.js").then(reg => {
           if (reg.waiting) {
             waitingWorker = reg.waiting;
-            $("updateBar").classList.remove("hidden");
+            if (updateBar) updateBar.classList.remove("hidden");
           }
           reg.addEventListener("updatefound", () => {
             const nw = reg.installing;
@@ -1695,7 +1760,7 @@
             nw.addEventListener("statechange", () => {
               if (nw.state === "installed" && navigator.serviceWorker.controller) {
                 waitingWorker = nw;
-                $("updateBar").classList.remove("hidden");
+                if (updateBar) updateBar.classList.remove("hidden");
               }
             });
           });
@@ -1732,12 +1797,22 @@
 
     // Controles editoriais no topo
     const scales = [0.92, 1, 1.08, 1.16];
+    const getScaleIdx = () => {
+      const target = Number.isFinite(Number(state.fontScale)) ? Number(state.fontScale) : 1;
+      const exact = scales.indexOf(target);
+      if (exact >= 0) return exact;
+      let best = 1;
+      for (let i = 0; i < scales.length; i++) {
+        if (Math.abs(scales[i] - target) < Math.abs(scales[best] - target)) best = i;
+      }
+      return best;
+    };
     $("btnFontDec").addEventListener("click", () => {
-      const i = Math.max(0, scales.indexOf(state.fontScale) - 1);
+      const i = Math.max(0, getScaleIdx() - 1);
       state.fontScale = scales[i]; save(); applyReadingPrefs();
     });
     $("btnFontInc").addEventListener("click", () => {
-      const i = Math.min(scales.length - 1, scales.indexOf(state.fontScale) + 1);
+      const i = Math.min(scales.length - 1, getScaleIdx() + 1);
       state.fontScale = scales[i]; save(); applyReadingPrefs();
     });
     $("btnFontToggle").addEventListener("click", () => {
@@ -1820,7 +1895,7 @@
       const s = ui.shortQueue[ui.shortIdx];
       if (!s) return;
       ui.shortRevealed[s.id] = true;
-      $("shortInput").value = ""; // Correção v6: limpa tentativa errada ao revelar
+      $("shortInput").value = "";
       renderShort();
     });
     $("btnShortPrev").addEventListener("click", () => { if (ui.shortIdx > 0) { ui.shortIdx--; renderShort(); } });
@@ -1997,6 +2072,8 @@
       if (e.key === "Escape") {
         if (!$("modalMiracle").classList.contains("hidden")) closeModal("modalMiracle");
         if (!$("modalRef").classList.contains("hidden")) closeModal("modalRef");
+        const accModal = $("modalAccount");
+        if (accModal && !accModal.classList.contains("hidden")) closeModal("modalAccount");
         return;
       }
       const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
@@ -2030,6 +2107,7 @@
     if (state.freeTimer.running) ui.freeTick = setInterval(syncFreeClockUi, 500);
 
     bindEvents();
+    bindCloudAuthSync();
     registerPwa();
 
     // Deep-link ?tab=...

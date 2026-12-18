@@ -1,4 +1,4 @@
-const CACHE_NAME = "arena-eliseu-v4";
+const CACHE_NAME = "arena-eliseu-v6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -13,7 +13,6 @@ self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).catch(() => {})
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", event => {
@@ -25,13 +24,21 @@ self.addEventListener("activate", event => {
   self.clients.claim();
 });
 
+self.addEventListener("message", event => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  const isNavigation = event.request.mode === "navigate";
+
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: "no-cache" })
       .then(response => {
         if (response && response.ok) {
           const clone = response.clone();
@@ -39,6 +46,12 @@ self.addEventListener("fetch", event => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request).then(cached => cached || caches.match("./index.html")))
+      .catch(() =>
+        caches.match(event.request, { ignoreSearch: true }).then(cached => {
+          if (cached) return cached;
+          if (isNavigation) return caches.match("./index.html", { ignoreSearch: true });
+          return new Response("Offline", { status: 503, statusText: "Offline" });
+        })
+      )
   );
 });

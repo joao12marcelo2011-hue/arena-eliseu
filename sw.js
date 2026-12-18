@@ -1,86 +1,90 @@
-const CACHE_NAME = "arena-eliseu-v8.0";
+const CACHE_NAME = "arena-eliseu-v8.0.1";
+
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./css/estilo.css",
-  "./js/cloud-config.js",
   "./js/utils.js",
   "./js/dados-eliseu.js",
   "./js/questoes.js",
+  "./js/data.js",
   "./js/storage.js",
+  "./js/cloud-config.js",
   "./js/auth-db.js",
   "./js/app.js",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./assets/icon-192.png",
+  "./assets/apple-touch-icon.png",
+  "./assets/og-image.png"
 ];
 
-self.addEventListener("install", event => {
+self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async cache => {
-      // Cache individual: um asset opcional faltando não derruba a instalação inteira
-      await Promise.allSettled(
-        CORE_ASSETS.map(async asset => {
-          try {
-            const res = await fetch(asset, { cache: "no-cache" });
-            if (res.ok) await cache.put(asset, res);
-          } catch (_) {}
-        })
-      );
-    })
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then(() => self.skipWaiting())
   );
 });
 
-self.addEventListener("activate", event => {
+self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))
-    )
+    caches.keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
+      )
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-self.addEventListener("message", event => {
+self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") {
     self.skipWaiting();
   }
 });
 
-self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  const url = new URL(event.request.url);
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET") return;
 
-  // Nunca intercepta requisições externas (Supabase Auth/DB, Google Fonts)
+  const url = new URL(request.url);
+  // Ignora requisições externas (Supabase, Google Fonts, etc.)
   if (url.origin !== self.location.origin) return;
 
-  // Navegação HTML: network-first com fallback offline
-  if (event.request.mode === "navigate") {
+  // Navegação (HTML): network-first com fallback para o cache offline
+  if (request.mode === "navigate") {
     event.respondWith(
-      fetch(event.request, { cache: "no-cache" })
-        .then(res => {
-          if (res && res.status === 200) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put("./index.html", clone));
+      fetch(request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
           }
-          return res;
+          return response;
         })
-        .catch(() => caches.match("./index.html", { ignoreSearch: true }))
+        .catch(() => caches.match("./index.html"))
     );
     return;
   }
 
-  // Demais ativos estáticos: stale-while-revalidate (rápido e sempre atualizado)
+  // Assets estáticos: cache-first com atualização em segundo plano
   event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then(cached => {
-      const net = fetch(event.request)
-        .then(res => {
-          if (res && res.status === 200 && res.type === "basic") {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+    caches.match(request).then((cached) => {
+      const networkFetch = fetch(request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
-          return res;
+          return response;
         })
-        .catch(() => cached || new Response("Offline", { status: 503 }));
-      return cached || net;
+        .catch(() => cached);
+
+      return cached || networkFetch;
     })
   );
 });

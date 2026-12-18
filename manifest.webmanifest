@@ -1,5 +1,4 @@
 {
-  "id": "./index.html",
   "name": "Arena Eliseu",
   "short_name": "Eliseu 2027",
   "description": "Estudo gamificado de 2 Reis 2–9 — Vestibular Bíblico IEADPE Área 19",
@@ -7,7 +6,7 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
+  "orientation": "portrait",
   "background_color": "#080d18",
   "theme_color": "#080d18",
   "icons": [

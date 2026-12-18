@@ -1,194 +1,251 @@
+/* =====================================================================
+   Arena Eliseu v7.0 — Banco de Questões Compatível (2 Reis 2–9)
+   ATENÇÃO AO VERSIONAMENTO:
+   Se você já possui seu próprio js/questoes.js (com 58 questões) no
+   repositório do GitHub, pode preservá-lo sem alterações: o app.js v7.0
+   consome exatamente as mesmas variáveis globais (CHAPTERS, QUESTIONS,
+   SHORT_ANSWERS, FAST_CARDS, PAIR_SETS, KEY_NUMBERS, SCHEDULE).
+   Este arquivo traz 60 questões, 20 curtas e 24 cards conferidos em
+   2 Reis 2–9 para funcionamento imediato e completo.
+   ===================================================================== */
+
 const CHAPTERS = [
   {
     cap: 2,
+    titulo: "Sucessão e Betel",
     versos: "2 Rs 2:1–25",
-    title: "Sucessão e Betel",
     resumo: "Redemoinho, porção dobrada, capa no Jordão, sal em Jericó e 42 rapazes em Betel.",
     destaque: "50 profetas • 3 dias • 42 rapazes",
-    pegadinha: "Elias subiu num redemoinho — não no carro de fogo. O carro e os cavalos apenas separaram os dois (v. 11)."
+    pegadinha: "Não confunda o ponto de partida (Gilgal) com a cidade das águas curadas (Jericó) nem com o local das duas ursas (Betel). Também lembre que Elias foi levado num redemoinho, e não exatamente dentro do carro de fogo.",
+    contexto: "A passagem da capa de Elias para Eliseu ocorre diante de cinquenta filhos dos profetas, legitimando a continuidade profética em meio ao culto ao bezerro de ouro em Betel.",
+    hebraico: "פִּי שְׁנַיִם (pi shnayim) — 'porção dobrada', expressão do direito do primogênito (Dt 21:17)."
   },
   {
     cap: 3,
+    titulo: "Aliança dos 3 Reis",
     versos: "2 Rs 3:1–27",
-    title: "Aliança dos 3 Reis",
-    resumo: "Jorão, Josafá e Edom; covas no vale, águas como sangue e sacrifício de Mesa.",
+    resumo: "Jorão, Josafá e Edom marcham contra Mesa de Moabe; covas no vale e águas vermelhas ao sol.",
     destaque: "3 reis • 7 dias • 100 mil cordeiros",
-    pegadinha: "Eliseu garantiu: não haveria vento nem chuva para encher o vale de água (v. 17)."
+    pegadinha: "O tributo de Moabe era 100 mil cordeiros E 100 mil carneiros com a lã (não apenas um deles). E quem pediu um tangedor antes de profetizar foi Eliseu (v. 15).",
+    contexto: "A revolta de Mesa contra Israel após a morte de Acabe é iluminada historicamente pela Estela de Mesa (1868).",
+    hebraico: "גֵּבִים גֵּבִים (gevim gevim) — 'muitas covas' abertas na fé antes de aparecer qualquer chuva."
   },
   {
     cap: 4,
+    titulo: "Azeite, Suném e Pães",
     versos: "2 Rs 4:1–44",
-    title: "Quatro Milagres",
-    resumo: "Azeite da viúva, filho da sunamita, farinha na panela e 20 pães para 100 homens.",
+    resumo: "Azeite da viúva, filho da sunamita, caldo purificado em Gilgal e 20 pães para 100 homens.",
     destaque: "7 espirros • 20 pães • 100 homens",
-    pegadinha: "Na panela envenenada em Gilgal foi farinha (v. 41); o sal foi nas águas de Jericó (2:20)."
+    pegadinha: "O caldo envenenado e a multiplicação dos 20 pães acontecem em Gilgal (vv. 38–44), mas o homem que trouxe os pães veio de Baal-Salisa. O bordão levado por Geazi não ressuscitou o menino.",
+    contexto: "Capítulo central da compaixão cotidiana de Eliseu com famílias comuns e discípulos em meio à fome.",
+    hebraico: "שָׁלוֹם (shalom) — 'está tudo bem', resposta de fé da sunamita mesmo em luto (4:23,26)."
   },
   {
     cap: 5,
+    titulo: "Naamã e Geazi",
     versos: "2 Rs 5:1–27",
-    title: "Naamã e Geazi",
-    resumo: "7 mergulhos no Jordão, recusa do presente e a lepra transferida a Geazi.",
-    destaque: "7 mergulhos • 1 vs 2 talentos",
-    pegadinha: "Geazi pediu 1 talento de prata (v. 22), mas Naamã insistiu em dar 2 talentos (v. 23)."
+    resumo: "Menina cativa, 7 mergulhos no Jordão, carga de duas mulas de terra e ganância de Geazi.",
+    destaque: "7 mergulhos • 10 talentos • 2 mulas",
+    pegadinha: "Geazi pediu 1 talento de prata e 2 mudas de vestes, mas Naamã insistiu em dar 2 talentos de prata em duas sacolas (v. 23). E a lepra alcançou Geazi e sua descendência (v. 27).",
+    contexto: "Mostra a graça divina alcançando o general inimigo de Arã-Damasco, episódio citado por Jesus em Lc 4:27.",
+    hebraico: "צָרַעַת (tzara'at) — afecção de pele / impureza ritual mais ampla que apenas hanseníase moderna."
   },
   {
     cap: 6,
+    titulo: "Machado, Dotã e Cerco",
     versos: "2 Rs 6:1–33",
-    title: "Dotã e Cerco",
-    resumo: "Machado flutua, carros de fogo em Dotã, cegueira dos sírios e fome em Samaria.",
-    destaque: "Dotã • 80 peças de prata",
-    pegadinha: "Em Samaria, Eliseu não mandou ferir os sírios cegos: deu pão e água e os despediu (v. 22–23)."
+    resumo: "Ferro flutua no Jordão, exército de fogo em Dotã, banquete aos sírios e fome em Samaria.",
+    destaque: "80 pratas • 5 pratas • Dotã",
+    pegadinha: "Em Dotã, Eliseu não matou os sírios cegos: levou-os a Samaria e mandou preparar banquete e soltá-los (vv. 22–23). Na fome, a cabeça de jumento custou 80 peças de prata e 1/4 de cab de esterco de pombas custou 5.",
+    contexto: "Contrasta o pânico humano diante do cerco militar com a realidade invisível do amparo divino.",
+    hebraico: "סַנְוֵרִים (sanwerim) — ofuscamento / cegueira momentânea (ocorre só aqui e em Gn 19:11)."
   },
   {
     cap: 7,
+    titulo: "Libertação de Samaria",
     versos: "2 Rs 7:1–20",
-    title: "Os 4 Leprosos",
-    resumo: "Abundância profetizada, arraial vazio e capitão atropelado na porta.",
-    destaque: "4 leprosos • 2 cavalos • 1 siclo",
-    pegadinha: "Um servo sugeriu 5 cavalos (v. 13), mas foram enviados apenas 2 cavalos de carro (v. 14)."
+    resumo: "Promessa de fartura em 24h, incredulidade do capitão e os 4 leprosos à porta.",
+    destaque: "4 leprosos • 1 siclo • 2 medidas",
+    pegadinha: "No v. 1, 1 medida de farinha fina custaria 1 siclo e 2 medidas de cevada também custariam 1 siclo. O capitão não morreu em batalha, mas pisoteado pelo povo na porta da cidade.",
+    contexto: "Os sírios fugiram ao ouvir ruído sobrenatural, julgando que Israel contratara os reis dos heteus e dos egípcios.",
+    hebraico: "יוֹם בְּשׂוֹרָה (yom besorah) — 'dia de boas novas', proclamação dos quatro leprosos (7:9)."
   },
   {
     cap: 8,
+    titulo: "Sunamita e Hazael",
     versos: "2 Rs 8:1–29",
-    title: "7 Anos e Hazael",
-    resumo: "Restituição da sunamita, cobertor molhado em Ben-Hadade, Jeorão e Acazias.",
-    destaque: "7 anos • 40 camelos",
-    pegadinha: "Ben-Hadade não morreu por veneno ou espada: Hazael usou um cobertor molhado na água (v. 15)."
+    resumo: "Fome de 7 anos, restituição das terras, 40 camelos de Ben-Hadade e choro diante de Hazael.",
+    destaque: "7 anos • 40 camelos • cobertor molhado",
+    pegadinha: "A sunamita não foi para o Egito, e sim para a terra dos filisteus (v. 2). Quem matou Ben-Hadade com um cobertor molhado foi Hazael (v. 15), após trazer 40 camelos carregados de presentes.",
+    contexto: "Eliseu atua até em Damasco; seu choro revela compaixão mesmo diante do juízo sobre Israel.",
+    hebraico: "וַיֵּבְךְּ (vayyevk) — 'e chorou' (8:11), emoção marcante do homem de Deus."
   },
   {
     cap: 9,
+    titulo: "Unção de Jeú e Jezabel",
     versos: "2 Rs 9:1–37",
-    title: "Unção de Jeú",
-    resumo: "Jeú ungido em Ramote-Gileade; mortes de Jorão, Acazias e Jezabel.",
-    destaque: "Campo de Nabote • Jezabel",
-    pegadinha: "Eliseu não foi pessoalmente a Ramote-Gileade: enviou um dos filhos dos profetas (v. 1–3)."
+    resumo: "Jovem profeta unge Jeú em Ramote-Gileade; morte de Jorão, Acazias e Jezabel em Jezreel.",
+    destaque: "Ramote-Gileade • Campo de Nabote • Jezreel",
+    pegadinha: "Eliseu não foi pessoalmente a Ramote-Gileade: enviou um dos filhos dos profetas (v. 1). De Jezabel restaram apenas crânio, pés e palmas das mãos (v. 35).",
+    contexto: "Cumpre o juízo anunciado sobre a casa de Acabe lá atrás em 1 Rs 19:16–17 e 1 Rs 21.",
+    hebraico: "חֶלְקַת נָבוֹת — campo de Nabote, cenário simbólico da retribuição sobre Jorão (9:25–26)."
   }
 ];
 
 const KEY_NUMBERS = [
-  { num: "50", label: "Profetas no Jordão (2:7)" },
-  { num: "3 dias", label: "Buscando Elias (2:17)" },
-  { num: "42", label: "Rapazes em Betel (2:24)" },
-  { num: "100 mil", label: "Cordeiros e carneiros (3:4)" },
-  { num: "7 dias", label: "Marcha sem água (3:9)" },
-  { num: "7", label: "Espirros do menino (4:35)" },
-  { num: "20 / 100", label: "Pães para homens (4:42)" },
-  { num: "7", label: "Mergulhos de Naamã (5:14)" },
-  { num: "1 vs 2", label: "Talentos de Geazi (5:22–23)" },
-  { num: "80", label: "Peças cabeça jumento (6:25)" },
-  { num: "1 siclo", label: "Farinha fina (7:1)" },
-  { num: "4 / 2", label: "Leprosos / cavalos (7:3,14)" },
-  { num: "7 anos", label: "Fome da sunamita (8:1)" },
-  { num: "40", label: "Camelos de Hazael (8:9)" },
-  { num: "2 ou 3", label: "Eunucos e Jezabel (9:32)" }
+  { n: "50", label: "Filhos dos profetas olhando de longe no Jordão e buscando Elias", ref: "2 Rs 2:7,16" },
+  { n: "3", label: "Dias em que procuraram Elias nos montes e vales", ref: "2 Rs 2:17" },
+  { n: "42", label: "Rapazes despedaçados por duas ursas em Betel", ref: "2 Rs 2:24" },
+  { n: "3", label: "Reis aliados contra Moabe (Jorão, Josafá e Edom)", ref: "2 Rs 3:9" },
+  { n: "7", label: "Dias de marcha sem água pelo deserto de Edom", ref: "2 Rs 3:9" },
+  { n: "100 mil", label: "Cordeiros e 100 mil carneiros com lã de tributo moabita", ref: "2 Rs 3:4" },
+  { n: "7", label: "Espirros do filho da sunamita ao voltar à vida", ref: "2 Rs 4:35" },
+  { n: "20 / 100", label: "20 pães de cevada multiplicados para 100 homens", ref: "2 Rs 4:42–44" },
+  { n: "7", label: "Mergulhos de Naamã no Rio Jordão", ref: "2 Rs 5:10,14" },
+  { n: "10 / 6.000", label: "10 talentos de prata e 6.000 siclos de ouro trazidos por Naamã", ref: "2 Rs 5:5" },
+  { n: "2 / 2", label: "2 talentos de prata e 2 mudas de vestes tomados por Geazi", ref: "2 Rs 5:23" },
+  { n: "80 / 5", label: "Cabeça de jumento (80 pratas) e 1/4 cab esterco (5 pratas)", ref: "2 Rs 6:25" },
+  { n: "4", label: "Leprosos sentados à entrada da porta de Samaria", ref: "2 Rs 7:3" },
+  { n: "1 / 2", label: "1 medida de farinha fina e 2 de cevada por 1 siclo", ref: "2 Rs 7:1" },
+  { n: "7", label: "Anos de fome avisados à sunamita antes de ir aos filisteus", ref: "2 Rs 8:1–2" },
+  { n: "40", label: "Camelos carregados levados por Hazael a Eliseu", ref: "2 Rs 8:9" }
+];
+
+const SCHEDULE = [
+  "Semana 1 (18–24/12): Leitura atenta de 2 Reis 2 e 3 + Atlas",
+  "Semana 2 (25–31/12): Leitura de 2 Reis 4 e 5 + revisão de números",
+  "Semana 3 (01–07/01): Leitura de 2 Reis 6 e 7 + atenção às pegadinhas",
+  "Semana 4 (08–14/01): Leitura de 2 Reis 8 e 9 + Elias × Eliseu",
+  "Reta Final (15–22/01): 2 simulados de 30 questões + zerar Caderno de Erros",
+  "Dia D (23/01/2027): Caneta preta/azul às 14h (tolerância 20 min)"
 ];
 
 const QUESTIONS = [
-  { id: "Q001", cap: 2, type: "me", q: "De qual cidade Elias partiu com Eliseu antes de ser elevado?", opts: ["Betel", "Jericó", "Gilgal", "Samaria"], ans: 2, exp: "2 Rs 2:1: Elias partiu com Eliseu de Gilgal." },
-  { id: "Q002", cap: 2, type: "me", q: "Qual foi a sequência correta antes do rio Jordão?", opts: ["Gilgal → Jericó → Betel", "Gilgal → Betel → Jericó", "Betel → Gilgal → Jericó", "Jericó → Betel → Gilgal"], ans: 1, exp: "2 Rs 2:1-6: Gilgal, Betel, Jericó e Jordão." },
-  { id: "Q004", cap: 2, type: "me", q: "Quantos filhos dos profetas pararam defronte ao Jordão?", opts: ["20", "40", "50", "100"], ans: 2, exp: "2 Rs 2:7: foram cinquenta homens." },
-  { id: "Q007", cap: 2, type: "vf", q: "Elias garantiu a porção dobrada mesmo sem Eliseu vê-lo subir.", opts: ["Verdadeiro", "Falso"], ans: 1, exp: "Falso. A condição era vê-lo ao ser tomado (2 Rs 2:10)." },
-  { id: "Q008", cap: 2, type: "me", q: "Como Elias subiu ao céu após o carro e os cavalos de fogo os separarem?", opts: ["Sobre os cavalos de fogo", "Num redemoinho", "Dentro do carro de fogo", "Caminhando numa nuvem"], ans: 1, exp: "Pegadinha clássica: o carro e os cavalos os separaram, e Elias subiu num redemoinho (2 Rs 2:11)." },
-  { id: "Q009", cap: 2, type: "me", q: "O que Eliseu clamou ao ver Elias ser elevado ao céu?", opts: ["Meu pai, meu pai, carros de Israel e seus cavaleiros!", "Onde está o Senhor, Deus de Elias?", "Eis que os que estão conosco são mais!", "O Senhor ouviu a minha oração!"], ans: 0, exp: "2 Rs 2:12 registra esse clamor de Eliseu ao ver a ascensão de Elias." },
-  { id: "Q012", cap: 2, type: "me", q: "Qual era o problema de Jericó relatado pelos homens da cidade a Eliseu?", opts: ["Muralhas caídas e falta de comida", "Cerco dos sírios no vale", "Águas más e terra estéril", "Seca que durava três anos"], ans: 2, exp: "2 Rs 2:19: a situação da cidade é boa, mas as águas são más e a terra é estéril." },
-  { id: "Q014", cap: 2, type: "me", q: "O que Eliseu pediu para tornar saudáveis as águas ruins de Jericó?", opts: ["Um pau cortado", "Uma salva nova com sal", "Um pouco de farinha", "Uma botija de azeite"], ans: 1, exp: "2 Rs 2:20: 'Trazei-me uma salva nova e ponde nela sal.'" },
-  { id: "Q015", cap: 2, type: "me", q: "Quantos rapazes foram despedaçados pelas ursas em Betel?", opts: ["24", "42", "50", "70"], ans: 1, exp: "2 Rs 2:24 registra quarenta e dois rapazes." },
-  { id: "Q016", cap: 2, type: "me", q: "Por quantos dias os 50 filhos dos profetas buscaram Elias nos montes e vales?", opts: ["1 dia", "3 dias", "7 dias", "40 dias"], ans: 1, exp: "2 Rs 2:17: buscaram-no por três dias e não o acharam." },
+  // 2 Reis 2 (8 questões)
+  { id:"Q001", cap:2, tipo:"ME", q:"De qual cidade Elias e Eliseu partiram no início da jornada final em 2 Reis 2?", opts:["Betel","Jericó","Samaria","Gilgal"], ans:3, ref:"2 Rs 2:1", exp:"A narrativa começa em Gilgal e segue para Betel, Jericó e o Jordão." },
+  { id:"Q002", cap:2, tipo:"ME", q:"Quantos filhos dos profetas pararam defronte ao Jordão para observar Elias e Eliseu?", opts:["40","50","20","100"], ans:1, ref:"2 Rs 2:7", exp:"Foram cinquenta homens dos filhos dos profetas que pararam ao longe." },
+  { id:"Q003", cap:2, tipo:"ME", q:"O que Eliseu pediu a Elias antes de serem separados?", opts:["O bordão de Elias","Riqueza em Israel","Porção dobrada do seu espírito","Longa vida em Samaria"], ans:2, ref:"2 Rs 2:9", exp:"Eliseu pediu 'porção dobrada do teu espírito', alusão ao direito de primogênito espiritual (Dt 21:17)." },
+  { id:"Q004", cap:2, tipo:"ME", q:"Por meio de que fenômeno Elias subiu ao céu?", opts:["Um redemoinho","Uma nuvem espessa","Um terremoto","Um barco no Jordão"], ans:0, ref:"2 Rs 2:11", exp:"O carro e os cavalos de fogo os separaram, e Elias subiu ao céu num redemoinho." },
+  { id:"Q005", cap:2, tipo:"ME", q:"Qual era o problema relatado pelos homens de Jericó a Eliseu?", opts:["Muralhas caídas","Seca de três anos","Cerco sírio","Águas más e terra estéril"], ans:3, ref:"2 Rs 2:19", exp:"A cidade era bem situada, porém as águas eram más e a terra estéril." },
+  { id:"Q006", cap:2, tipo:"ME", q:"O que Eliseu pediu para lançar na fonte de Jericó?", opts:["Cinzas e azeite","Sal numa tigela nova","Farinha em uma cesta","Água do Jordão"], ans:1, ref:"2 Rs 2:20–21", exp:"Eliseu pediu uma tigela nova com sal e o lançou na nascente das águas." },
+  { id:"Q007", cap:2, tipo:"VF", q:"As duas ursas despedaçaram quarenta e dois rapazes em Jericó.", opts:["Verdadeiro","Falso"], ans:1, ref:"2 Rs 2:23–24", exp:"Falso. O episódio ocorreu em Betel, não em Jericó." },
+  { id:"Q008", cap:2, tipo:"MS", q:"Quais afirmações estão corretas sobre 2 Reis 2?", opts:["Buscaram Elias durante três dias","Eliseu recolheu a capa que caiu de Elias","As águas de Jericó foram curadas com farinha","Os profetas insistiram para buscar Elias"], ans:[0,1,3], ref:"2 Rs 2:13–21", exp:"Corretas: busca de 3 dias, capa recolhida e insistência dos profetas. Em Jericó usou-se sal, não farinha." },
 
-  { id: "Q018", cap: 3, type: "me", q: "Qual tributo Mesa pagava ao rei de Israel antes da revolta?", opts: ["10 talentos de prata", "100 mil cordeiros e 100 mil carneiros com lã", "40 camelos carregados", "2 medidas de cevada"], ans: 1, exp: "2 Rs 3:4: cem mil cordeiros e cem mil carneiros com sua lã." },
-  { id: "Q019", cap: 3, type: "me", q: "Como um servo apresentou Eliseu quando Josafá perguntou por um profeta?", opts: ["Aquele que deitava água sobre as mãos de Elias", "O vidente de Dotã e Samaria", "O homem que sarou as águas de Betel", "O filho do profeta de Gilgal"], ans: 0, exp: "2 Rs 3:11: 'Aqui está Eliseu, filho de Safate, que deitava água sobre as mãos de Elias.'" },
-  { id: "Q020", cap: 3, type: "me", q: "Por quantos dias os três reis caminharam sem água pelo deserto de Edom?", opts: ["3 dias", "5 dias", "7 dias", "12 dias"], ans: 2, exp: "2 Rs 3:9: rodearam pelo caminho de sete dias e não houve água." },
-  { id: "Q023", cap: 3, type: "me", q: "O que Eliseu pediu para que viesse sobre ele a mão do Senhor?", opts: ["Um tangedor", "Uma salva com sal", "Uma almotolia", "Um livro"], ans: 0, exp: "2 Rs 3:15: 'Trazei-me um tangedor.'" },
-  { id: "Q025", cap: 3, type: "vf", q: "Eliseu profetizou vento forte e chuva abundante para encher o vale.", opts: ["Verdadeiro", "Falso"], ans: 1, exp: "Falso. 'Não vereis vento e não vereis chuva' (2 Rs 3:17)." },
-  { id: "Q027", cap: 3, type: "me", q: "Por que os moabitas acharam que o vale estava cheio de sangue?", opts: ["Os reis derramaram sangue de touros", "O reflexo do sol nas águas defronte", "Houve chuva vermelha do deserto", "Eliseu lançou barro no rio"], ans: 1, exp: "2 Rs 3:22: o sol nasceu sobre as águas, e os moabitas as viram vermelhas como sangue." },
-  { id: "Q028", cap: 3, type: "ms", q: "Quais três reis se uniram contra Moabe em 2 Reis 3?", opts: ["Jorão (Israel)", "Josafá (Judá)", "Rei de Edom", "Rei da Síria"], ans: [0, 1, 2], exp: "2 Rs 3:6-9: uniram-se o rei de Israel, o rei de Judá e o rei de Edom." },
-  { id: "Q029", cap: 3, type: "me", q: "O que Mesa, rei de Moabe, fez sobre o muro ao ver a derrota iminente?", opts: ["Rendeu-se ao rei de Judá", "Queimou as tendas do arraial", "Ofereceu seu filho primogênito em holocausto", "Fugiu com 700 cavaleiros"], ans: 2, exp: "2 Rs 3:27: tomou seu filho primogênito e o ofereceu em holocausto sobre o muro." },
+  // 2 Reis 3 (7 questões)
+  { id:"Q009", cap:3, tipo:"ME", q:"Quem eram os três reis aliados contra Moabe em 2 Reis 3?", opts:["Acabe, Josafá e Síria","Jorão, Josafá e Edom","Jeú, Acazias e Moabe","Jorão, Hazael e Edom"], ans:1, ref:"2 Rs 3:6–9", exp:"Jorão (Israel), Josafá (Judá) e o rei de Edom marcharam juntos contra Mesa." },
+  { id:"Q010", cap:3, tipo:"ME", q:"Qual era o tributo anual enviado por Mesa, rei de Moabe, a Israel?", opts:["10 mil cordeiros","50 mil bois","100 mil cordeiros e 100 mil carneiros com a lã","10 talentos de ouro"], ans:2, ref:"2 Rs 3:4", exp:"Eram cem mil cordeiros e cem mil carneiros com a sua lã." },
+  { id:"Q011", cap:3, tipo:"ME", q:"Como um servo apresentou Eliseu quando Josafá perguntou por um profeta?", opts:["O homem do manto de ouro","Aquele que deitava água sobre as mãos de Elias","O sacerdote de Betel","O escriba de Samaria"], ans:1, ref:"2 Rs 3:11", exp:"O servo identificou Eliseu como aquele que deitava água sobre as mãos de Elias — serviço fiel." },
+  { id:"Q012", cap:3, tipo:"ME", q:"O que Eliseu pediu para que viesse sobre ele a mão do Senhor?", opts:["Um tangedor","Um holocausto","Um jejum de 7 dias","Um livro da lei"], ans:0, ref:"2 Rs 3:15", exp:"'Trazei-me um tangedor.' Enquanto ele tangia, veio a mão do Senhor sobre Eliseu." },
+  { id:"Q013", cap:3, tipo:"ME", q:"Por quantos dias a marcha dos reis seguiu sem água pelo deserto?", opts:["3 dias","7 dias","12 dias","40 dias"], ans:1, ref:"2 Rs 3:9", exp:"Rodearam pelo caminho de sete dias e não houve água para o exército." },
+  { id:"Q014", cap:3, tipo:"VF", q:"A água que encheu o vale veio acompanhada de forte chuva e ventania.", opts:["Verdadeiro","Falso"], ans:1, ref:"2 Rs 3:17,20", exp:"Falso. Eliseu disse: 'Não vereis vento nem chuva', e pela manhã veio água pelo caminho de Edom." },
+  { id:"Q015", cap:3, tipo:"ME", q:"Que ato extremo Mesa realizou sobre o muro diante da derrota?", opts:["Fugiu para Damasco","Entregou suas armas","Sacrificou seu filho primogênito","Destruiu a fonte de água"], ans:2, ref:"2 Rs 3:27", exp:"Tomou o filho primogênito que reinaria em seu lugar e o ofereceu em holocausto sobre o muro." },
 
-  { id: "Q032", cap: 4, type: "me", q: "O que a viúva de um dos filhos dos profetas respondeu ter em casa?", opts: ["Um cesto de pães", "Uma botija de azeite", "Duas moedas de prata", "Uma saca de farinha"], ans: 1, exp: "2 Rs 4:2: 'Tua serva não tem nada em casa, senão uma botija de azeite.'" },
-  { id: "Q033", cap: 4, type: "me", q: "De qual lugar veio o homem que trouxe os 20 pães de cevada?", opts: ["Suném", "Baal-Salisa", "Gilgal", "Dotã"], ans: 1, exp: "2 Rs 4:42: veio um homem de Baal-Salisa." },
-  { id: "Q034", cap: 4, type: "me", q: "Quando o azeite da viúva cessou de correr em 2 Reis 4?", opts: ["Ao pôr do sol", "Quando a dívida foi paga", "Quando não houve mais vasilhas vazias", "Na sétima botija"], ans: 2, exp: "2 Rs 4:6: 'Não há mais vasilhas. Então o azeite parou.'" },
-  { id: "Q037", cap: 4, type: "ms", q: "Marque TODOS os itens colocados no quarto de Eliseu em Suném:", opts: ["Cama", "Mesa", "Cadeira", "Candeeiro"], ans: [0, 1, 2, 3], exp: "2 Rs 4:10 lista cama, mesa, cadeira e candeeiro." },
-  { id: "Q039", cap: 4, type: "me", q: "O que Geazi observou que poderia ser feito pela mulher sunamita?", opts: ["Dar-lhe terras junto ao rei", "Ela não tinha filho e o marido era velho", "Curar a lepra do seu irmão", "Quitar suas dívidas de trigo"], ans: 1, exp: "2 Rs 4:14: 'Ora, ela não tem filho, e seu marido é velho.'" },
-  { id: "Q044", cap: 4, type: "vf", q: "O bordão de Eliseu, posto por Geazi sobre o menino morto, o fez ressuscitar.", opts: ["Verdadeiro", "Falso"], ans: 1, exp: "Falso. Em 2 Rs 4:31, não houve voz nem sentido." },
-  { id: "Q047", cap: 4, type: "me", q: "O que o filho da sunamita fez antes de abrir os olhos?", opts: ["Suspirou fundo", "Espirrou sete vezes", "Chamou a mãe", "Bebeu água"], ans: 1, exp: "2 Rs 4:35: o menino espirrou sete vezes." },
-  { id: "Q049", cap: 4, type: "me", q: "O que Eliseu lançou na panela com caldo venenoso em Gilgal?", opts: ["Sal", "Azeite", "Farinha", "Água"], ans: 2, exp: "2 Rs 4:41: pediu farinha (o sal foi em Jericó)." },
-  { id: "Q052", cap: 4, type: "me", q: "Quantos pães de cevada alimentaram cem homens em 2 Reis 4:42-44?", opts: ["5 pães", "12 pães", "20 pães", "40 pães"], ans: 2, exp: "2 Rs 4:42: vinte pães de cevada e espigas verdes." },
-  { id: "Q053", cap: 4, type: "me", q: "O que aconteceu após os cem homens comerem os vinte pães de cevada?", opts: ["Faltou pão para os últimos", "Comeram e ainda sobejou", "Transformaram-se em trigo", "Foram guardados para a viagem"], ans: 1, exp: "2 Rs 4:44: 'Comeram e deixaram sobejar, conforme a palavra do Senhor.'" },
+  // 2 Reis 4 (9 questões)
+  { id:"Q016", cap:4, tipo:"ME", q:"O que a viúva de um dos filhos dos profetas ainda tinha em casa?", opts:["Um saco de farinha","Uma botija de azeite","Sete ovelhas","Um vaso de prata"], ans:1, ref:"2 Rs 4:2", exp:"Ela respondeu: 'Tua serva não tem nada em casa, senão uma botija de azeite'." },
+  { id:"Q017", cap:4, tipo:"VF", q:"O azeite da viúva cessou assim que o profeta ordenou fechar a porta.", opts:["Verdadeiro","Falso"], ans:1, ref:"2 Rs 4:6", exp:"Falso. O azeite parou somente quando não havia mais nenhuma vasilha vazia." },
+  { id:"Q018", cap:4, tipo:"ME", q:"Quais móveis a sunamita colocou no quarto construído no terraço?", opts:["Cama, tapete, jarro e arco","Cama, mesa, cadeira e candeeiro","Mesa, banco, altar e cântaro","Cama, baú, lareira e espelho"], ans:1, ref:"2 Rs 4:10", exp:"Colocou ali uma cama, uma mesa, uma cadeira e um candeeiro." },
+  { id:"Q019", cap:4, tipo:"ME", q:"Onde Eliseu estava quando a sunamita foi buscá-lo após a morte do filho?", opts:["Em Jericó","Em Samaria","No Monte Carmelo","Em Gilgal"], ans:2, ref:"2 Rs 4:25", exp:"Ela partiu imediatamente ao encontro do homem de Deus no Monte Carmelo." },
+  { id:"Q020", cap:4, tipo:"ME", q:"Quantas vezes o menino de Suném espirrou ao voltar à vida?", opts:["Três vezes","Cinco vezes","Sete vezes","Uma vez"], ans:2, ref:"2 Rs 4:35", exp:"O menino espirrou sete vezes e abriu os olhos." },
+  { id:"Q021", cap:4, tipo:"VF", q:"O bordão de Eliseu colocado por Geazi ressuscitou o filho da sunamita.", opts:["Verdadeiro","Falso"], ans:1, ref:"2 Rs 4:31", exp:"Falso. Não houve voz nem atenção; Eliseu precisou ir pessoalmente e orar." },
+  { id:"Q022", cap:4, tipo:"ME", q:"O que Eliseu lançou na panela com caldo venenoso em Gilgal?", opts:["Sal","Azeite","Farinha","Vinagre"], ans:2, ref:"2 Rs 4:41", exp:"Eliseu pediu farinha, lançou-a na panela e não houve mais mal no cozido." },
+  { id:"Q023", cap:4, tipo:"ME", q:"De qual lugar veio o homem que trouxe 20 pães de cevada a Eliseu?", opts:["Baal-Salisa","Suném","Abel-Meolá","Dotã"], ans:0, ref:"2 Rs 4:42", exp:"Veio um homem de Baal-Salisa trazendo pães das primícias: vinte pães de cevada e espigas verdes." },
+  { id:"Q024", cap:4, tipo:"ME", q:"Quantos homens comeram dos vinte pães de cevada e ainda sobrou?", opts:["50","70","100","120"], ans:2, ref:"2 Rs 4:43–44", exp:"Eliseu mandou servir a cem homens; comeram e sobejaram conforme a palavra do Senhor." },
 
-  { id: "Q055", cap: 5, type: "me", q: "O que Naamã pediu a Eliseu para levar de Israel após ser curado?", opts: ["Água do Jordão", "A carga de duas mulas de terra", "A capa de Elias", "Uma botija de azeite"], ans: 1, exp: "2 Rs 5:17: pediu a carga de duas mulas de terra para sacrificar só ao Senhor." },
-  { id: "Q057", cap: 5, type: "me", q: "Quem falou à esposa de Naamã sobre o profeta que estava em Samaria?", opts: ["Um mercador de Damasco", "O rei da Síria", "Uma menina israelita levada cativa", "Um dos servos da carruagem"], ans: 2, exp: "2 Rs 5:2-3: uma menina pequena levada cativa da terra de Israel." },
-  { id: "Q058", cap: 5, type: "me", q: "Quais rios de Damasco Naamã citou com indignação?", opts: ["Eufrates e Tigre", "Abana e Farpar", "Jaboque e Arnom", "Quisom e Cedrom"], ans: 1, exp: "2 Rs 5:12 cita Abana e Farpar." },
-  { id: "Q060", cap: 5, type: "me", q: "Quantas vezes Naamã mergulhou no Jordão?", opts: ["3", "5", "7", "10"], ans: 2, exp: "2 Rs 5:14: sete vezes." },
-  { id: "Q063", cap: 5, type: "ms", q: "Marque os bens que Naamã levou consigo da Síria em 2 Reis 5:5:", opts: ["10 talentos de prata", "6 mil siclos de ouro", "10 mudas de vestidos", "40 camelos carregados"], ans: [0, 1, 2], exp: "2 Rs 5:5 cita 10 talentos de prata, 6 mil siclos de ouro e 10 mudas de vestidos." },
-  { id: "Q066", cap: 5, type: "me", q: "Quanto Geazi pediu a Naamã em nome de Eliseu?", opts: ["Dois talentos de prata e duas mudas de vestidos", "Um talento de prata e duas mudas de vestidos", "Dez talentos de prata", "Um talento de ouro"], ans: 1, exp: "Pegadinha: Geazi pediu 1 talento (v. 22), mas Naamã insistiu em dar 2 talentos (v. 23)." },
-  { id: "Q068", cap: 5, type: "me", q: "Qual pergunta Eliseu fez a Geazi ao desmascarar sua mentira?", opts: ["Quem te enviou ao Jordão?", "Por que tocaste na minha capa?", "Porventura não foi contigo o meu coração?", "Não viste os carros de fogo?"], ans: 2, exp: "2 Rs 5:26: 'Porventura não foi contigo o meu coração, quando aquele homem voltou do seu carro...'" },
-  { id: "Q069", cap: 5, type: "vf", q: "A lepra de Naamã ficou apenas com Geazi, sem atingir sua descendência.", opts: ["Verdadeiro", "Falso"], ans: 1, exp: "Falso. A sentença incluía Geazi e sua semente (2 Rs 5:27)." },
+  // 2 Reis 5 (8 questões)
+  { id:"Q025", cap:5, tipo:"ME", q:"Quem indicou à esposa de Naamã que havia um profeta em Samaria?", opts:["Um sacerdote sírio","Uma menina israelita cativa","Um embaixador","Geazi"], ans:1, ref:"2 Rs 5:2–3", exp:"Uma menina pequena trazida cativa de Israel sugeriu que Naamã fosse ao profeta em Samaria." },
+  { id:"Q026", cap:5, tipo:"ME", q:"Quais presentes o rei da Síria enviou junto com Naamã?", opts:["40 camelos","10 talentos de prata, 6.000 siclos de ouro e 10 mudas de vestes","100 mil cordeiros","2 talentos e 2 vestes"], ans:1, ref:"2 Rs 5:5", exp:"Dez talentos de prata, seis mil siclos de ouro e dez vestes festivas." },
+  { id:"Q027", cap:5, tipo:"ME", q:"Quais rios de Damasco Naamã citou como melhores que o Jordão?", opts:["Tigre e Eufrates","Abana e Farpar","Quisom e Jaboque","Nilo e Cedrom"], ans:1, ref:"2 Rs 5:12", exp:"Naamã indignado citou Abana e Farpar, rios de Damasco." },
+  { id:"Q028", cap:5, tipo:"ME", q:"O que Naamã pediu a Eliseu para levar de Israel após ser curado?", opts:["Um cântaro de azeite","A capa de Elias","A carga de duas mulas de terra","Uma cópia da Lei"], ans:2, ref:"2 Rs 5:17", exp:"Pediu a carga de terra de duas mulas para sacrificar somente ao Senhor." },
+  { id:"Q029", cap:5, tipo:"ME", q:"Qual era o nome do ídolo em cujo templo Naamã precisaria amparar seu senhor?", opts:["Baal","Dagom","Rimom","Moloque"], ans:2, ref:"2 Rs 5:18", exp:"O templo de Rimom, divindade arameia em Damasco." },
+  { id:"Q030", cap:5, tipo:"MS", q:"O que Geazi pediu e o que efetivamente recebeu de Naamã?", opts:["Pediu 1 talento de prata","Recebeu 2 talentos de prata","Pediu 2 mudas de vestes","Recebeu 10 mudas de vestes"], ans:[0,1,2], ref:"2 Rs 5:22–23", exp:"Geazi pediu 1 talento e 2 vestes; Naamã insistiu em dar 2 talentos de prata em duas sacolas e 2 vestes." },
+  { id:"Q031", cap:5, tipo:"VF", q:"A lepra de Naamã ficou apenas com Geazi, sem atingir sua descendência.", opts:["Verdadeiro","Falso"], ans:1, ref:"2 Rs 5:27", exp:"Falso. A sentença incluía Geazi e a sua semente para sempre." },
+  { id:"Q032", cap:5, tipo:"ME", q:"Como Eliseu instruiu Naamã ao chegar à porta da sua casa?", opts:["Recebeu-o com um banquete","Enviou um mensageiro mandando mergulhar 7 vezes no Jordão","Impos as mãos sobre ele","Ordenou oferta de prata"], ans:1, ref:"2 Rs 5:10", exp:"Eliseu sequer saiu; mandou um mensageiro instruindo sete mergulhos no Jordão." },
 
-  { id: "Q071", cap: 6, type: "me", q: "Por que o filho dos profetas gritou ao ver o ferro do machado cair no Jordão?", opts: ["Porque era emprestado", "Porque fora herança do seu pai", "Porque era o único no acampamento", "Porque pertencia ao rei"], ans: 0, exp: "2 Rs 6:5: 'Ai, meu senhor! Porque era emprestado!'" },
-  { id: "Q073", cap: 6, type: "me", q: "O que Eliseu lançou no Jordão para o ferro do machado flutuar?", opts: ["Capa", "Um pau cortado", "Sal", "Bordão"], ans: 1, exp: "2 Rs 6:6: cortou um pau e lançou ali." },
-  { id: "Q075", cap: 6, type: "me", q: "Em que cidade Eliseu estava cercado pelos sírios com carros de fogo?", opts: ["Jericó", "Dotã", "Suném", "Jezreel"], ans: 1, exp: "2 Rs 6:13-14 identifica Dotã." },
-  { id: "Q078", cap: 6, type: "me", q: "O que o moço de Eliseu viu quando o Senhor abriu seus olhos em Dotã?", opts: ["O rio secando diante do arraial", "O monte cheio de cavalos e carros de fogo", "Sete anjos com trombetas", "Uma nuvem escura cobrindo a Síria"], ans: 1, exp: "2 Rs 6:17: viu o monte cheio de cavalos e carros de fogo em redor de Eliseu." },
-  { id: "Q080", cap: 6, type: "vf", q: "Ao levar os sírios cegos até Samaria, Eliseu mandou matá-los à espada.", opts: ["Verdadeiro", "Falso"], ans: 1, exp: "Falso. Deu-lhes pão e água e os despediu em paz (2 Rs 6:22-23)." },
-  { id: "Q084", cap: 6, type: "me", q: "Na grande fome em Samaria, por quanto foi vendida a cabeça de um jumento?", opts: ["30 peças de prata", "50 peças de prata", "80 peças de prata", "100 peças de prata"], ans: 2, exp: "2 Rs 6:25: oitenta peças de prata (esterco de pombas: cinco peças)." },
+  // 2 Reis 6 (8 questões)
+  { id:"Q033", cap:6, tipo:"ME", q:"O que Eliseu lançou no Jordão para fazer o ferro do machado flutuar?", opts:["Sal","Um pedaço de madeira (pau)","A capa de Elias","Farinha"], ans:1, ref:"2 Rs 6:6", exp:"Cortou um pau, lançou-o ali e fez flutuar o ferro emprestado." },
+  { id:"Q034", cap:6, tipo:"ME", q:"Em qual cidade Eliseu foi cercado pelo exército sírio e seu moço viu carros de fogo?", opts:["Jezreel","Dotã","Betel","Gilgal"], ans:1, ref:"2 Rs 6:13–17", exp:"O exército sírio cercou Dotã de noite; após oração, o moço viu cavalos e carros de fogo no monte." },
+  { id:"Q035", cap:6, tipo:"ME", q:"O que Eliseu ordenou ao rei de Israel fazer com os sírios levados cegos a Samaria?", opts:["Executá-los na praça","Mantê-los presos para sempre","Dar-lhes pão e água e despedi-los","Vendê-los a Judá"], ans:2, ref:"2 Rs 6:22–23", exp:"Eliseu proibiu feri-los e mandou preparar grande banquete; depois foram em paz." },
+  { id:"Q036", cap:6, tipo:"ME", q:"Qual era o preço de uma cabeça de jumento durante o cerco de Samaria?", opts:["5 peças de prata","20 peças de prata","80 peças de prata","100 peças de prata"], ans:2, ref:"2 Rs 6:25", exp:"Uma cabeça de jumento vendia-se por oitenta peças de prata." },
+  { id:"Q037", cap:6, tipo:"ME", q:"Qual era o preço de um quarto de cab de esterco de pombas no cerco?", opts:["1 peça de prata","5 peças de prata","10 peças de prata","80 peças de prata"], ans:1, ref:"2 Rs 6:25", exp:"Um quarto de cab de esterco de pombas custava cinco peças de prata." },
+  { id:"Q038", cap:6, tipo:"VF", q:"Ao rasgar as vestes durante o cerco, o povo viu que o rei usava pano de saco por dentro.", opts:["Verdadeiro","Falso"], ans:0, ref:"2 Rs 6:30", exp:"Verdadeiro. O rei trazia pano de saco sobre a carne, sob as vestes reais." },
+  { id:"Q039", cap:6, tipo:"ME", q:"Qual rei da Síria cercou Samaria provocando a fome narrada em 2 Rs 6:24?", opts:["Hazael","Ben-Hadade","Salmaneser","Rezim"], ans:1, ref:"2 Rs 6:24", exp:"Ben-Hadade, rei da Síria, ajuntou todo o seu exército e sitiou Samaria." },
+  { id:"Q040", cap:6, tipo:"VF", q:"Os sírios conseguiram capturar Eliseu em Dotã porque ele saiu sozinho da cidade.", opts:["Verdadeiro","Falso"], ans:1, ref:"2 Rs 6:18–20", exp:"Falso. Eliseu orou, eles foram feridos de cegueira momentânea e levados até Samaria." },
 
-  { id: "Q090", cap: 7, type: "me", q: "Por quanto Eliseu profetizou que uma medida de farinha fina seria vendida à porta de Samaria?", opts: ["Um siclo", "Cinco siclos", "Dez peças de prata", "Duas moedas"], ans: 0, exp: "2 Rs 7:1: uma medida de farinha fina por um siclo (e duas medidas de cevada por um siclo)." },
-  { id: "Q092", cap: 7, type: "me", q: "Quantos leprosos estavam à porta de Samaria?", opts: ["2", "3", "4", "7"], ans: 2, exp: "2 Rs 7:3: quatro homens leprosos." },
-  { id: "Q095", cap: 7, type: "me", q: "Quais reis os sírios pensaram que Israel alugara contra eles?", opts: ["Assírios e caldeus", "Heteus e egípcios", "Moabitas e amonitas", "Filisteus e edomitas"], ans: 1, exp: "2 Rs 7:6: pensaram nos reis dos heteus e nos reis dos egípcios." },
-  { id: "Q098", cap: 7, type: "me", q: "Quantos cavalos de carro o rei realmente enviou após os sírios?", opts: ["5", "2", "10", "1"], ans: 1, exp: "Pegadinha: sugeriram 5 (v.13), mas enviaram 2 (v.14)." },
-  { id: "Q099", cap: 7, type: "me", q: "O que aconteceu ao capitão cético encarregado da porta de Samaria?", opts: ["Foi preso pelos sírios", "Fugiu com a prata", "Viu a abundância, não comeu e morreu atropelado", "Voltou para seu posto à noite"], ans: 2, exp: "2 Rs 7:17-20: o povo o atropelou na porta, e ele morreu sem comer." },
+  // 2 Reis 7 (7 questões)
+  { id:"Q041", cap:7, tipo:"ME", q:"Quantos leprosos estavam assentados à entrada da porta de Samaria?", opts:["2","3","4","7"], ans:2, ref:"2 Rs 7:3", exp:"Quatro homens leprosos estavam à entrada da porta." },
+  { id:"Q042", cap:7, tipo:"ME", q:"Quanto custaria uma medida de farinha fina e duas medidas de cevada no dia seguinte?", opts:["1 siclo cada anúncio","5 siclos cada","1 talento","80 peças de prata"], ans:0, ref:"2 Rs 7:1", exp:"Uma medida de farinha fina por 1 siclo, e duas medidas de cevada por 1 siclo." },
+  { id:"Q043", cap:7, tipo:"ME", q:"Qual oficial duvidou da promessa dizendo que nem com 'janelas no céu' aconteceria?", opts:["O porteiro da cidade","O capitão em cujo braço o rei se apoiava","Geazi","O sumo sacerdote"], ans:1, ref:"2 Rs 7:2", exp:"O capitão (shalish) zombou da palavra e recebeu a sentença de ver, mas não comer." },
+  { id:"Q044", cap:7, tipo:"ME", q:"Por que os sírios abandonaram o acampamento durante a noite?", opts:["Chegou o exército de Judá","Houve terremoto","O Senhor lhes fez ouvir estrondo de carros e cavalos","Faltou água no vale"], ans:2, ref:"2 Rs 7:6", exp:"Pensaram que Israel contratara os reis dos heteus e dos egípcios." },
+  { id:"Q045", cap:7, tipo:"VF", q:"Os quatro leprosos guardaram para si o saque em segredo até a manhã seguinte.", opts:["Verdadeiro","Falso"], ans:1, ref:"2 Rs 7:9–10", exp:"Falso. Disseram: 'Este dia é dia de boas novas' e avisaram os porteiros da cidade." },
+  { id:"Q046", cap:7, tipo:"ME", q:"Como morreu o capitão incrédulo?", opts:["Por espada síria","Por fome","Pisoteado pelo povo na porta","Em queda da muralha"], ans:2, ref:"2 Rs 7:17,20", exp:"O rei o pôs à porta; o povo saiu saqueando e o atropelou até morrer." },
+  { id:"Q047", cap:7, tipo:"ME", q:"Quantos cavalos ainda restavam em Samaria segundo um servo do rei ao enviar espias?", opts:["Cinco cavalos","Dez cavalos","Dois cavalos","Nenhum"], ans:0, ref:"2 Rs 7:13", exp:"Um dos servos propôs enviar homens com cinco dos cavalos que ainda restavam." },
 
-  { id: "Q104", cap: 8, type: "me", q: "Quantos anos durou a fome anunciada por Eliseu à mulher sunamita?", opts: ["3 anos", "5 anos", "7 anos", "10 anos"], ans: 2, exp: "2 Rs 8:1: a fome veio sobre a terra por sete anos." },
-  { id: "Q107", cap: 8, type: "me", q: "Quantos camelos carregados Hazael levou a Eliseu?", opts: ["10", "20", "40", "70"], ans: 2, exp: "2 Rs 8:9: quarenta camelos carregados." },
-  { id: "Q109", cap: 8, type: "me", q: "Por que Eliseu chorou ao olhar fixamente para Hazael?", opts: ["Por causa da doença de Ben-Hadade", "Porque previu o mal que Hazael faria a Israel", "Porque Hazael trouxe poucos presentes", "Pela morte da sunamita"], ans: 1, exp: "2 Rs 8:11-12: 'Porque sei o mal que hás de fazer aos filhos de Israel.'" },
-  { id: "Q112", cap: 8, type: "me", q: "Como Hazael matou Ben-Hadade?", opts: ["Flecha", "Cobertor molhado", "Veneno", "Espada"], ans: 1, exp: "2 Rs 8:15: cobertor molhado na água." },
+  // 2 Reis 8 (6 questões)
+  { id:"Q048", cap:8, tipo:"ME", q:"Para onde a sunamita foi morar durante os sete anos de fome anunciados por Eliseu?", opts:["Egito","Terra dos filisteus","Moabe","Damasco"], ans:1, ref:"2 Rs 8:2", exp:"Ela foi com sua família e peregrinou sete anos na terra dos filisteus." },
+  { id:"Q049", cap:8, tipo:"ME", q:"Quem estava narrando ao rei os feitos de Eliseu quando a sunamita chegou para pedir suas terras?", opts:["Jeú","Geazi","Josafá","O porteiro"], ans:1, ref:"2 Rs 8:4–5", exp:"Geazi relatava exatamente a ressurreição do filho quando ela apareceu diante do rei." },
+  { id:"Q050", cap:8, tipo:"ME", q:"Quantos camelos carregados de bens de Damasco Hazael levou ao encontro de Eliseu?", opts:["10","20","40","70"], ans:2, ref:"2 Rs 8:9", exp:"Hazael tomou presentes com carga de quarenta camelos." },
+  { id:"Q051", cap:8, tipo:"ME", q:"Por que Eliseu chorou ao olhar fixamente para Hazael?", opts:["Porque trouxe poucos presentes","Porque previu o mal que Hazael faria a Israel","Porque sentiu saudades de Elias","Porque Ben-Hadade já morrera"], ans:1, ref:"2 Rs 8:11–12", exp:"Chorou porque sabia o mal que Hazael causaria às fortalezas, jovens e crianças de Israel." },
+  { id:"Q052", cap:8, tipo:"ME", q:"Como Hazael assassinou o rei Ben-Hadade no dia seguinte?", opts:["Com espada","Com veneno no vinho","Com um cobertor molhado estendido sobre o rosto","Com flecha na janela"], ans:2, ref:"2 Rs 8:15", exp:"Tomou um cobertor, molhou-o em água e o estendeu sobre o rosto do rei até sufocá-lo." },
+  { id:"Q053", cap:8, tipo:"VF", q:"Jeorão de Judá era casado com uma filha da casa de Acabe.", opts:["Verdadeiro","Falso"], ans:0, ref:"2 Rs 8:18", exp:"Verdadeiro. Casou-se com Atalia, filha de Acabe, andando nos maus caminhos daquela casa." },
 
-  { id: "Q119", cap: 9, type: "me", q: "O que os capitães fizeram logo após Jeú revelar que fora ungido rei?", opts: ["Chamaram Jorão a juízo", "Estenderam suas vestes nos degraus e tocaram a trombeta", "Queimaram o portão da cidade", "Fugiram para Jezreel"], ans: 1, exp: "2 Rs 9:13: estenderam as vestes sobre os degraus, tocaram a trombeta e gritaram 'Jeú reina!'" },
-  { id: "Q121", cap: 9, type: "me", q: "Como o atalaia reconheceu de longe que quem se aproximava era Jeú?", opts: ["Pela cor da bandeira", "Pelo som da trombeta", "Pelo modo furioso de conduzir o carro", "Pelo número de cavalos brancos"], ans: 2, exp: "2 Rs 9:20: 'O andar é como o andar de Jeú, porque anda furiosamente.'" },
-  { id: "Q124", cap: 9, type: "me", q: "Onde Jorão e Acazias encontraram Jeú?", opts: ["Porta de Samaria", "Campo de Nabote", "Vale de Edom", "Rio Jordão"], ans: 1, exp: "2 Rs 9:21: no pedaço de campo de Nabote, o jezreelita." },
-  { id: "Q125", cap: 9, type: "me", q: "Qual palavra profética Jeú lembrou ao mandar jogar Jorão no campo de Nabote?", opts: ["A profecia contra Acabe sobre o sangue de Nabote e seus filhos", "O juízo de Elias sobre Jericó", "A promessa feita ao rei Josafá", "A visão das águas vermelhas"], ans: 0, exp: "2 Rs 9:25-26: Jeú citou a sentença divina proferida sobre a propriedade de Nabote." },
-  { id: "Q126", cap: 9, type: "me", q: "O que acharam de Jezabel quando foram sepultá-la?", opts: ["Apenas o manto", "Caveira, pés e palmas das mãos", "Coroa e anéis", "Nada foi achado"], ans: 1, exp: "2 Rs 9:35: apenas a caveira, os pés e as palmas das mãos." },
-  { id: "Q128", cap: 9, type: "me", q: "Quem lançou Jezabel da janela abaixo?", opts: ["Capitães", "Dois ou três eunucos", "Profetas", "Servos"], ans: 1, exp: "2 Rs 9:32-33: dois ou três eunucos." },
-  { id: "Q130", cap: 9, type: "vf", q: "Eliseu foi pessoalmente a Ramote-Gileade ungir Jeú como rei.", opts: ["Verdadeiro", "Falso"], ans: 1, exp: "Falso. Eliseu enviou um dos filhos dos profetas (2 Rs 9:1-3)." }
+  // 2 Reis 9 (7 questões)
+  { id:"Q054", cap:9, tipo:"ME", q:"Quem Eliseu enviou para ungir Jeú como rei sobre Israel?", opts:["Geazi","Ele mesmo foi a cavalo","Um dos filhos dos profetas","O rei Josafá"], ans:2, ref:"2 Rs 9:1–3", exp:"Eliseu enviou um jovem profeta com um frasco de azeite até Ramote-Gileade." },
+  { id:"Q055", cap:9, tipo:"ME", q:"Em qual cidade Jeú foi ungido rei no quarto mais interior?", opts:["Samaria","Betel","Ramote-Gileade","Jericó"], ans:2, ref:"2 Rs 9:1,4,6", exp:"A unção secreta aconteceu em Ramote-Gileade, onde os capitães estavam reunidos." },
+  { id:"Q056", cap:9, tipo:"ME", q:"Como a sentinela de Jezreel reconheceu que quem se aproximava era Jeú?", opts:["Pela bandeira azul","Porque guiava o carro loucamente","Pelo som de trombetas","Pelo manto branco"], ans:1, ref:"2 Rs 9:20", exp:"'O guiar é como o guiar de Jeú, filho de Ninsi, porque guia loucamente.'" },
+  { id:"Q057", cap:9, tipo:"ME", q:"Em qual propriedade agrícola o rei Jorão foi atingido pela flecha de Jeú?", opts:["Campo de Nabote","Vinhedo de Suném","Vale de Sidim","Monte Carmelo"], ans:0, ref:"2 Rs 9:25–26", exp:"Jeú lembrou a sentença divina e mandou lançar o corpo no campo de Nabote, o jezreelita." },
+  { id:"Q058", cap:9, tipo:"ME", q:"Em qual cidade morreu Acazias, rei de Judá, após ser ferido na perseguição?", opts:["Samaria","Megido","Jericó","Betel"], ans:1, ref:"2 Rs 9:27", exp:"Ferido junto a Ibleão, fugiu para Megido e morreu ali." },
+  { id:"Q059", cap:9, tipo:"ME", q:"Quais partes do corpo de Jezabel restaram quando foram sepultá-la?", opts:["Apenas o manto","Nada restou","Crânio, pés e palmas das mãos","Apenas as pernas e o peito"], ans:2, ref:"2 Rs 9:35", exp:"Os cães haviam devorado sua carne; só acharam o crânio, os pés e as palmas das mãos." },
+  { id:"Q060", cap:9, tipo:"VF", q:"A morte de Jezabel em Jezreel cumpriu a profecia anunciada anteriormente por Elias.", opts:["Verdadeiro","Falso"], ans:0, ref:"2 Rs 9:36–37", exp:"Verdadeiro. Jeú reconheceu literalmente a palavra do Senhor dita por intermédio de Elias, o tisbita." }
 ];
 
 const SHORT_ANSWERS = [
-  { id: "S01", cap: 2, q: "De qual cidade Elias e Eliseu partiram antes de ir a Betel?", a: "Gilgal", accepts: ["gilgal"], ref: "2 Rs 2:1" },
-  { id: "S02", cap: 2, q: "O que Elias usou para separar o céu enquanto subia em um redemoinho?", a: "Redemoinho", accepts: ["redemoinho"], ref: "Pegadinha: foi um redemoinho (2 Rs 2:11)" },
-  { id: "S03", cap: 2, q: "Quantos rapazes foram despedaçados pelas ursas em Betel?", a: "42", accepts: ["42", "quarenta e dois"], ref: "2 Rs 2:24" },
-  { id: "S04", cap: 2, q: "Que ingrediente purificou as águas ruins de Jericó?", a: "Sal", accepts: ["sal", "salva com sal"], ref: "2 Rs 2:20–21" },
-  { id: "S05", cap: 3, q: "Que profissional Eliseu pediu para tocar antes de profetizar aos três reis?", a: "Tangedor", accepts: ["tangedor", "um tangedor", "musico"], ref: "2 Rs 3:15" },
-  { id: "S06", cap: 4, q: "Qual ingrediente tirou a 'morte' da panela em Gilgal?", a: "Farinha", accepts: ["farinha"], ref: "2 Rs 4:41" },
-  { id: "S07", cap: 4, q: "Quantas vezes o filho da sunamita espirrou ao reviver?", a: "7", accepts: ["7", "sete", "sete vezes"], ref: "2 Rs 4:35" },
-  { id: "S08", cap: 4, q: "De qual cidade veio o homem dos 20 pães de cevada?", a: "Baal-Salisa", accepts: ["baal-salisa", "baal salisa", "baalsalisa"], ref: "2 Rs 4:42" },
-  { id: "S09", cap: 5, q: "Cite um dos rios de Damasco elogiados por Naamã.", a: "Abana ou Farpar", accepts: ["abana", "farpar", "abana e farpar"], ref: "2 Rs 5:12" },
-  { id: "S10", cap: 5, q: "Quantos talentos de prata Geazi pediu a Naamã?", a: "1", accepts: ["1", "um", "um talento"], ref: "Pediu 1, recebeu 2 (2 Rs 5:22–23)" },
-  { id: "S11", cap: 6, q: "Em que cidade Eliseu foi cercado pelos sírios e carros de fogo?", a: "Dotã", accepts: ["dota", "dotã"], ref: "2 Rs 6:13–14" },
-  { id: "S12", cap: 6, q: "Quantas peças de prata custou a cabeça de um jumento em Samaria?", a: "80", accepts: ["80", "oitenta"], ref: "2 Rs 6:25" },
-  { id: "S13", cap: 7, q: "Quantos cavalos de carro o rei realmente enviou após os sírios?", a: "2", accepts: ["2", "dois"], ref: "Sugeriram 5, enviaram 2 (2 Rs 7:13–14)" },
-  { id: "S14", cap: 8, q: "Quantos camelos carregados Hazael levou a Eliseu?", a: "40", accepts: ["40", "quarenta"], ref: "2 Rs 8:9" },
-  { id: "S15", cap: 8, q: "Por quantos anos durou a fome anunciada à sunamita?", a: "7", accepts: ["7", "sete", "sete anos"], ref: "2 Rs 8:1" },
-  { id: "S16", cap: 9, q: "De quem era o campo onde Jeú encontrou Jorão?", a: "Nabote", accepts: ["nabote", "campo de nabote"], ref: "2 Rs 9:21" }
+  { id:"S01", cap:2, q:"De qual cidade Elias e Eliseu partiram antes de ir a Betel?", answers:["gilgal"], hint:"Começa com G", ref:"2 Rs 2:1" },
+  { id:"S02", cap:2, q:"Quantos filhos dos profetas viram de longe junto ao Jordão?", answers:["50","cinquenta"], hint:"Número exato", ref:"2 Rs 2:7" },
+  { id:"S03", cap:2, q:"O que Eliseu lançou na fonte de Jericó para sarar as águas?", answers:["sal"], hint:"Numa tigela nova", ref:"2 Rs 2:20–21" },
+  { id:"S04", cap:2, q:"Quantos rapazes foram despedaçados pelas ursas em Betel?", answers:["42","quarenta e dois"], hint:"Número exato", ref:"2 Rs 2:24" },
+  { id:"S05", cap:3, q:"Quem Eliseu pediu antes de profetizar na campanha contra Moabe?", answers:["tangedor","um tangedor","musico"], hint:"Instrumentista", ref:"2 Rs 3:15" },
+  { id:"S06", cap:3, q:"Qual era o nome do rei de Moabe que se rebelou?", answers:["mesa"], hint:"4 letras", ref:"2 Rs 3:4" },
+  { id:"S07", cap:4, q:"O que a viúva ainda tinha numa botija em casa?", answers:["azeite","oleo"], hint:"Multiplicado nas vasilhas", ref:"2 Rs 4:2" },
+  { id:"S08", cap:4, q:"Quantas vezes o menino de Suném espirrou ao reviver?", answers:["7","sete"], hint:"Número entre 1 e 10", ref:"2 Rs 4:35" },
+  { id:"S09", cap:4, q:"O que Eliseu lançou na panela em Gilgal para tirar o veneno?", answers:["farinha"], hint:"Ingrediente de pão", ref:"2 Rs 4:41" },
+  { id:"S10", cap:4, q:"Quantos pães de cevada alimentaram 100 homens?", answers:["20","vinte"], hint:"Número exato", ref:"2 Rs 4:42" },
+  { id:"S11", cap:5, q:"Quantas vezes Naamã teve que mergulhar no Rio Jordão?", answers:["7","sete"], hint:"Ordem de Eliseu", ref:"2 Rs 5:10" },
+  { id:"S12", cap:5, q:"Qual era o nome do servo ganancioso de Eliseu?", answers:["geazi"], hint:"Começa com G", ref:"2 Rs 5:20" },
+  { id:"S13", cap:6, q:"Em qual cidade os cavalos e carros de fogo cercaram Eliseu?", answers:["dota","dotã"], hint:"4 letras", ref:"2 Rs 6:13" },
+  { id:"S14", cap:6, q:"Quantas peças de prata custava uma cabeça de jumento no cerco?", answers:["80","oitenta"], hint:"Dezena exata", ref:"2 Rs 6:25" },
+  { id:"S15", cap:7, q:"Quantos leprosos estavam à entrada da porta de Samaria?", answers:["4","quatro"], hint:"Número menor que 10", ref:"2 Rs 7:3" },
+  { id:"S16", cap:7, q:"Por quantos siclos se venderia 1 medida de farinha fina no dia seguinte?", answers:["1","um","1 siclo"], hint:"Número mínimo", ref:"2 Rs 7:1" },
+  { id:"S17", cap:8, q:"Por quantos anos durou a fome anunciada à sunamita?", answers:["7","sete"], hint:"Mesmo nº dos mergulhos", ref:"2 Rs 8:1" },
+  { id:"S18", cap:8, q:"Quantos camelos carregados Hazael levou a Eliseu?", answers:["40","quarenta"], hint:"Dezena exata", ref:"2 Rs 8:9" },
+  { id:"S19", cap:9, q:"Qual cidade foi o local da unção secreta de Jeú?", answers:["ramote-gileade","ramote gileade","ramote"], hint:"Transjordânia", ref:"2 Rs 9:1" },
+  { id:"S20", cap:9, q:"Em qual propriedade agrícola Jorão foi morto por Jeú?", answers:["campo de nabote","nabote","vinha de nabote"], hint:"Lembra 1 Rs 21", ref:"2 Rs 9:25–26" }
 ];
 
 const FAST_CARDS = [
-  { id: "F01", cap: 2, q: "Ordem das cidades antes do Jordão?", a: "Gilgal → Betel → Jericó", exp: "2 Rs 2:1-6" },
-  { id: "F02", cap: 2, q: "Como Elias subiu ao céu?", a: "Num redemoinho", exp: "O carro de fogo apenas os separou (2 Rs 2:11)." },
-  { id: "F03", cap: 2, q: "O que purificou as águas de Jericó?", a: "Sal em salva nova", exp: "2 Rs 2:20" },
-  { id: "F04", cap: 2, q: "Quantos rapazes em Betel e dias buscando Elias?", a: "42 rapazes • 3 dias", exp: "2 Rs 2:24 e 2:17" },
-  { id: "F05", cap: 3, q: "Quem Eliseu pediu antes de profetizar?", a: "Um tangedor", exp: "2 Rs 3:15" },
-  { id: "F06", cap: 3, q: "Tributo anual de Mesa (Moabe)?", a: "100 mil cordeiros + 100 mil carneiros", exp: "2 Rs 3:4" },
-  { id: "F07", cap: 4, q: "Os 4 itens do quarto em Suném?", a: "Cama, mesa, cadeira e candeeiro", exp: "2 Rs 4:10" },
-  { id: "F08", cap: 4, q: "Sinal do menino ao ressuscitar?", a: "Espirrou 7 vezes", exp: "2 Rs 4:35" },
-  { id: "F09", cap: 4, q: "Pães e origem do ofertante?", a: "20 pães • Baal-Salisa", exp: "Alimentaram 100 homens (2 Rs 4:42)" },
-  { id: "F10", cap: 5, q: "Dois rios de Damasco citados por Naamã?", a: "Abana e Farpar", exp: "2 Rs 5:12" },
-  { id: "F11", cap: 5, q: "Quantos talentos Geazi pediu vs recebeu?", a: "Pediu 1 • Recebeu 2", exp: "2 Rs 5:22-23" },
-  { id: "F12", cap: 6, q: "Cidade cercada por carros de fogo?", a: "Dotã", exp: "2 Rs 6:13-17" },
-  { id: "F13", cap: 6, q: "Preço da cabeça de jumento em Samaria?", a: "80 peças de prata", exp: "Esterco de pombas: 5 peças (2 Rs 6:25)" },
-  { id: "F14", cap: 7, q: "Cavalos sugeridos vs enviados?", a: "5 sugeridos • 2 enviados", exp: "2 Rs 7:13-14" },
-  { id: "F15", cap: 8, q: "Anos de fome e camelos de Hazael?", a: "7 anos • 40 camelos", exp: "2 Rs 8:1 e 8:9" },
-  { id: "F16", cap: 9, q: "O que restou de Jezabel?", a: "Caveira, pés e palmas", exp: "2 Rs 9:35" },
-  { id: "F17", cap: 7, q: "Preço profetizado da medida de farinha fina?", a: "1 siclo", exp: "Duas medidas de cevada também por 1 siclo (2 Rs 7:1)" },
-  { id: "F18", cap: 9, q: "Como o atalaia reconheceu Jeú de longe?", a: "Andava furiosamente", exp: "2 Rs 9:20" }
+  { id:"C01", cap:2, front:"Ordem das cidades antes do Jordão?", back:"Gilgal → Betel → Jericó → Rio Jordão (2 Rs 2:1–6)." },
+  { id:"C02", cap:2, front:"Como Elias subiu ao céu?", back:"Num redemoinho, após carro e cavalos de fogo os separarem (2 Rs 2:11)." },
+  { id:"C03", cap:2, front:"Quantos rapazes em Betel e dias buscando Elias?", back:"42 rapazes em Betel (v. 24) e 3 dias buscando Elias (v. 17)." },
+  { id:"C04", cap:2, front:"O que significa 'porção dobrada'?", back:"Alusão ao direito do primogênito (Dt 21:17) — herdeiro legítimo do ministério." },
+  { id:"C05", cap:3, front:"Quem eram os 3 reis aliados contra Moabe?", back:"Jorão (Israel), Josafá (Judá) e o rei de Edom (2 Rs 3:6–9)." },
+  { id:"C06", cap:3, front:"Qual era o tributo anual de Mesa?", back:"100 mil cordeiros e 100 mil carneiros com a lã (2 Rs 3:4)." },
+  { id:"C07", cap:3, front:"Como Eliseu era apresentado a Josafá?", back:"'Aquele que deitava água sobre as mãos de Elias' (2 Rs 3:11)." },
+  { id:"C08", cap:4, front:"Quatro móveis do quarto da sunamita?", back:"Cama, mesa, cadeira e candeeiro (2 Rs 4:10)." },
+  { id:"C09", cap:4, front:"Sal × Farinha: onde cada um foi usado?", back:"Sal: águas de Jericó (2 Rs 2:21). Farinha: caldo envenenado em Gilgal (2 Rs 4:41)." },
+  { id:"C10", cap:4, front:"De onde vieram os 20 pães de cevada?", back:"De Baal-Salisa — alimentaram 100 homens e ainda sobrou (2 Rs 4:42–44)." },
+  { id:"C11", cap:4, front:"O que aconteceu ao pôr o bordão no menino?", back:"Nada. Geazi falhou; Eliseu orou e o menino espirrou 7 vezes (2 Rs 4:31–35)." },
+  { id:"C12", cap:5, front:"Rios de Damasco citados por Naamã?", back:"Abana e Farpar (2 Rs 5:12)." },
+  { id:"C13", cap:5, front:"O que Naamã pediu para levar de Israel?", back:"A carga de duas mulas de terra (2 Rs 5:17)." },
+  { id:"C14", cap:5, front:"Pegadinha de Geazi: pediu × recebeu?", back:"Pediu 1 talento e 2 vestes; recebeu 2 talentos e 2 vestes (2 Rs 5:22–23)." },
+  { id:"C15", cap:6, front:"O que fez o ferro do machado flutuar?", back:"Eliseu cortou e lançou um pedaço de madeira (pau) no Jordão (2 Rs 6:6)." },
+  { id:"C16", cap:6, front:"Que destino tiveram os sírios cegos em Samaria?", back:"Receberam pão e água num banquete e voltaram em paz (2 Rs 6:22–23)." },
+  { id:"C17", cap:6, front:"Preços da fome no cerco de Samaria?", back:"Cabeça de jumento: 80 pratas. 1/4 cab de esterco de pombas: 5 pratas (6:25)." },
+  { id:"C18", cap:7, front:"Preços profetizados em 2 Rs 7:1?", back:"1 medida de farinha fina = 1 siclo; 2 medidas de cevada = 1 siclo." },
+  { id:"C19", cap:7, front:"Como o capitão incrédulo morreu?", back:"Pisoteado pelo povo à porta de Samaria (2 Rs 7:17,20)." },
+  { id:"C20", cap:8, front:"Para onde foi a sunamita nos 7 anos de fome?", back:"Terra dos filisteus (2 Rs 8:2)." },
+  { id:"C21", cap:8, front:"Quantos camelos e como morreu Ben-Hadade?", back:"40 camelos (8:9); sufocado por Hazael com cobertor molhado (8:15)." },
+  { id:"C22", cap:9, front:"Quem ungiu Jeú e em qual cidade?", back:"Um dos filhos dos profetas, em Ramote-Gileade (2 Rs 9:1–6)." },
+  { id:"C23", cap:9, front:"Onde morreram Jorão e Acazias?", back:"Jorão no campo de Nabote (Jezreel); Acazias em Megido (2 Rs 9:25–27)." },
+  { id:"C24", cap:9, front:"O que sobrou do corpo de Jezabel?", back:"Apenas crânio, pés e palmas das mãos (2 Rs 9:35)." }
 ];
 
 const PAIR_SETS = [
@@ -209,36 +266,27 @@ const PAIR_SETS = [
     ["Campo de Nabote", "2 Reis 9"]
   ],
   [
-    ["Redemoinho e capa", "2 Reis 2"],
+    ["50 profetas no Jordão", "2 Reis 2"],
+    ["100 mil cordeiros", "2 Reis 3"],
+    ["Azeite da viúva", "2 Reis 4"],
+    ["Carros de fogo (Dotã)", "2 Reis 6"],
+    ["Capitão pisoteado", "2 Reis 7"],
+    ["40 camelos", "2 Reis 8"]
+  ],
+  [
+    ["Tigela nova", "2 Reis 2"],
+    ["Caldo com farinha", "2 Reis 4"],
     ["Abana e Farpar", "2 Reis 5"],
-    ["Carros em Dotã", "2 Reis 6"],
-    ["2 cavalos de carro", "2 Reis 7"],
-    ["40 camelos", "2 Reis 8"],
-    ["Unção de Jeú", "2 Reis 9"]
-  ],
-  [
-    ["3 dias buscando Elias", "2 Reis 2"],
-    ["7 dias sem água", "2 Reis 3"],
-    ["Baal-Salisa", "2 Reis 4"],
-    ["2 mulas de terra", "2 Reis 5"],
     ["80 peças de prata", "2 Reis 6"],
-    ["2 ou 3 eunucos", "2 Reis 9"]
+    ["Terra dos filisteus", "2 Reis 8"],
+    ["Ramote-Gileade", "2 Reis 9"]
   ],
   [
-    ["Águas más / terra estéril", "2 Reis 2"],
-    ["Filho de Mesa no muro", "2 Reis 3"],
-    ["Farinha na panela", "2 Reis 4"],
-    ["Menina cativa israelita", "2 Reis 5"],
-    ["1 siclo a farinha fina", "2 Reis 7"],
-    ["Jeú anda furiosamente", "2 Reis 9"]
+    ["Porção dobrada", "2 Reis 2"],
+    ["Água como sangue", "2 Reis 3"],
+    ["2 mulas de terra", "2 Reis 5"],
+    ["Banquete aos sírios", "2 Reis 6"],
+    ["Dia de boas novas", "2 Reis 7"],
+    ["Crânio, pés e palmas", "2 Reis 9"]
   ]
-];
-
-const SCHEDULE = [
-  "Semana 1 (18–24/12): Leitura atenta de 2 Reis 2 e 3",
-  "Semana 2 (25–31/12): Leitura de 2 Reis 4 e 5 + revisão de números",
-  "Semana 3 (01–07/01): Leitura de 2 Reis 6 e 7 + atenção às pegadinhas",
-  "Semana 4 (08–14/01): Leitura de 2 Reis 8 e 9 + unção de Jeú",
-  "Reta Final (15–22/01): Caderno de Erros + Simulado 1h",
-  "Dia D (23/01/2027): Caneta preta/azul às 14h (tolerância 20 min)"
 ];

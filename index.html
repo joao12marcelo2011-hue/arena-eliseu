@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self';">
 
-
   <title>Arena Eliseu — Atlas Bíblico, Milagres e Vestibular Bíblico 2027 (2 Reis 2–9)</title>
   <meta name="description" content="Plataforma bíblica editorial sobre a vida, o ministério e os milagres do profeta Eliseu (2 Reis 2–9): linha do tempo interativa, mapa geográfico, estudo dos milagres, Elias × Eliseu, glossário hebraico, flashcards SRS, jogo e simulado cronometrado PWA.">
   <meta name="keywords" content="profeta Eliseu, 2 Reis 2-9, milagres de Eliseu, Elias e Eliseu, estudo bíblico, atlas bíblico, Vestibular Bíblico 2027, IEADPE Área 19, Naamã, Sunamita, Dotã, Jeú">
@@ -16,13 +15,14 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Arena Eliseu">
 
-  <!-- Open Graph / Redes Sociais (substitua SEU-REPOSITORIO pelo slug real do GitHub Pages) -->
+  <!-- Open Graph / Redes Sociais -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Arena Eliseu">
   <meta property="og:title" content="Arena Eliseu — Vida, Ministério e Milagres de Eliseu (2 Reis 2–9)">
   <meta property="og:description" content="Atlas bíblico editorial com linha do tempo, mapa interativo, estudo de milagres, glossário hebraico, flashcards SRS e simulado cronometrado offline.">
-  <meta property="og:image" content="./assets/og-image.png">
+  <meta property="og:url" content="https://joao12marcelo2011-hue.github.io/arena-eliseu/">
+  <meta property="og:image" content="https://joao12marcelo2011-hue.github.io/arena-eliseu/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Arena Eliseu — Plataforma Bíblica Editorial sobre 2 Reis 2–9">
@@ -31,10 +31,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Arena Eliseu — Atlas Bíblico &amp; Vestibular 2027">
   <meta name="twitter:description" content="Estudo completo de 2 Reis 2–9 com linha do tempo, mapa, milagres, Elias × Eliseu, quiz, jogo e simulado PWA.">
-  <meta name="twitter:image" content="./assets/og-image.png">
+  <meta name="twitter:image" content="https://joao12marcelo2011-hue.github.io/arena-eliseu/assets/og-image.png">
 
-  <!-- Canonical (ajuste ao publicar se usar subcaminho) -->
-  <link rel="canonical" href="https://ao12marcelo2011-hue.github.io/SEU-REPOSITORIO/">
+  <!-- Canonical -->
+  <link rel="canonical" href="https://joao12marcelo2011-hue.github.io/arena-eliseu/">
 
   <!-- PWA & Ícones -->
   <link rel="manifest" href="./manifest.webmanifest">
@@ -118,7 +118,11 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a href="#top" class="brand" id="brandHome" aria-label="Arena Eliseu — Início">
-        <img src="./icon.svg" alt="" class="brand-mark" width="34" height="34">
+        <svg class="brand-mark" width="34" height="34" viewBox="0 0 192 192" aria-hidden="true">
+          <rect width="192" height="192" rx="36" fill="#0c111d"/>
+          <path d="M52 132L96 48l44 84H52z" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linejoin="round"/>
+          <circle cx="96" cy="108" r="10" fill="#22c55e"/>
+        </svg>
         <span class="brand-text">
           <span class="brand-name">Arena Eliseu</span>
           <span class="brand-sub">Atlas Bíblico • 2 Reis 2–9</span>
@@ -129,6 +133,12 @@
         <button type="button" class="icon-btn" id="btnFontInc" title="Aumentar fonte" aria-label="Aumentar tamanho do texto">A+</button>
         <button type="button" class="icon-btn" id="btnFontToggle" title="Alternar fonte Serif/Sans" aria-label="Alternar fonte de leitura">Aa</button>
         <button type="button" class="icon-btn" id="btnThemeToggle" title="Alternar tema Escuro/Pergaminho" aria-label="Alternar tema claro ou escuro">☀</button>
+        <button type="button" class="icon-btn" id="btnAccount" title="Conta e sincronização" aria-label="Abrir conta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </button>
         <button type="button" class="icon-btn" id="btnShareApp" title="Compartilhar Arena Eliseu" aria-label="Compartilhar plataforma">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
@@ -886,6 +896,7 @@
   <script defer src="./js/dados-eliseu.js"></script>
   <script defer src="./js/questoes.js"></script>
   <script defer src="./js/storage.js"></script>
+  <script defer src="./js/cloud-config.js"></script>
   <script defer src="./js/app.js"></script>
 </body>
-  </html>
+</html>

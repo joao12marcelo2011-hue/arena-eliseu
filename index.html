@@ -4,139 +4,296 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0c111d" />
-  <meta property="og:title" content="Arena Eliseu — Vestibular Bíblico 2027" />
-  <meta property="og:description" content="Hub gamificado de estudo sobre 2 Reis 2–9 (IEADPE Área 19) com quiz, simulador, caderno de erros e modo offline." />
-  <title>Arena Eliseu — Vestibular Bíblico 2027</title>
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <meta name="description" content="Arena Eliseu — Estudo gamificado de 2 Reis 2–9 para o Vestibular Bíblico 2027 (IEADPE Área 19)." />
+  <title>Arena Eliseu — 2 Reis 2–9</title>
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="stylesheet" href="css/estilo.css" />
+  <script defer src="js/questoes.js"></script>
+  <script defer src="js/app.js"></script>
 </head>
 <body>
   <div class="app-shell">
     <header class="hero">
-      <div class="row">
+      <div class="hero-top">
         <span class="badge">Vestibular Bíblico 2027 • IEADPE Área 19</span>
-        <span class="pill countdown" id="countdown">--d --h --m</span>
+        <span class="badge countdown" id="countdown">--d --h --m</span>
       </div>
       <h1>A Vida do Profeta Eliseu (2 Reis 2–9)</h1>
       <p class="meta">23/01/2027 às 14h • Rio Doce Cohab • Prova: 1h (tolerância 20 min)</p>
+
       <div class="xp-box">
         <div class="row">
           <strong id="rankLabel">Nível 1 • Iniciante</strong>
-          <span id="xpLabel">0 / 1000 XP</span>
+          <span class="xp-text" id="xpLabel">0 / 1000 XP</span>
         </div>
-        <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+        <div class="xp-track">
+          <div class="xp-fill" id="xpFill"></div>
+        </div>
+        <div class="mini-stats">
+          <span>Acertos: <strong id="statHits">0</strong></span>
+          <span>Precisão: <strong id="statAccuracy">0%</strong></span>
+          <span>Sequência: <strong id="statStreak">0</strong></span>
+        </div>
       </div>
     </header>
 
     <nav class="desktop-tabs" aria-label="Navegação principal">
-      <button type="button" class="tab-btn active" data-tab="trilha" onclick="goToTab('trilha')">Trilha</button>
-      <button type="button" class="tab-btn" data-tab="quiz" onclick="goToTab('quiz')">Quiz</button>
-      <button type="button" class="tab-btn" data-tab="jogo" onclick="goToTab('jogo')">Jogo</button>
-      <button type="button" class="tab-btn" data-tab="simulador" onclick="goToTab('simulador')">Simulador</button>
-      <button type="button" class="tab-btn" data-tab="erros" onclick="goToTab('erros')">Erros (<span id="errCountTop">0</span>)</button>
-      <button type="button" class="tab-btn" data-tab="cronograma" onclick="goToTab('cronograma')">Cronograma</button>
+      <button type="button" class="tab-btn active" data-tab="trilha">Trilha</button>
+      <button type="button" class="tab-btn" data-tab="quiz">Quiz</button>
+      <button type="button" class="tab-btn" data-tab="jogo">Jogo</button>
+      <button type="button" class="tab-btn" data-tab="prova">Prova</button>
+      <button type="button" class="tab-btn" data-tab="erros">Erros <span class="tab-badge err-badge hidden">0</span></button>
+      <button type="button" class="tab-btn" data-tab="plano">Plano</button>
     </nav>
 
-    <main class="panels">
-      <section id="tab-trilha" class="panel card active">
-        <div class="row">
-          <h2>Trilha (2 Reis 2–9)</h2>
-          <span class="muted" id="trilhaStats">8 capítulos</span>
-        </div>
-        <div class="grid" id="trilhaGrid"></div>
-      </section>
-
-      <section id="tab-quiz" class="panel card">
-        <div class="row">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <span class="pill" id="qBadge">Q001 • ME</span>
-            <span class="muted" id="qCounter">1 / 24</span>
+    <main>
+      <!-- TRILHA -->
+      <section id="tab-trilha" class="panel active">
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>Trilha (2 Reis 2–9)</h2>
+              <p class="muted">Marque os capítulos lidos e toque em <strong>Treinar</strong> para revisar o quiz.</p>
+            </div>
+            <span class="pill" id="trilhaProgressLabel">0 / 8 lidos</span>
           </div>
-          <select id="capFilter" aria-label="Filtrar por capítulo">
-            <option value="all">Todos os capítulos</option>
-            <option value="2">2 Reis 2</option>
-            <option value="3">2 Reis 3</option>
-            <option value="4">2 Reis 4</option>
-            <option value="5">2 Reis 5</option>
-            <option value="6">2 Reis 6</option>
-            <option value="7">2 Reis 7</option>
-            <option value="8">2 Reis 8</option>
-            <option value="9">2 Reis 9</option>
-          </select>
-        </div>
-        <h3 id="qText" style="margin-top:12px;"></h3>
-        <div id="qOpts"></div>
-        <div id="qFeedback" class="feedback" style="display:none;"></div>
-        <div class="row" style="margin-top:14px;">
-          <button type="button" class="primary" id="confirmMsBtn" style="display:none;">Confirmar seleção</button>
-          <button type="button" id="nextQBtn">Próxima questão</button>
+          <div class="xp-track track-sm">
+            <div class="xp-fill" id="trilhaProgressFill"></div>
+          </div>
+          <div class="grid" id="trilhaGrid"></div>
         </div>
       </section>
 
-      <section id="tab-jogo" class="panel card">
-        <div class="row">
-          <h2>Jogo: Fato × Capítulo</h2>
-          <button type="button" id="resetGameBtn">Embaralhar</button>
+      <!-- QUIZ -->
+      <section id="tab-quiz" class="panel">
+        <div class="card">
+          <div class="quiz-controls">
+            <select id="capFilter" aria-label="Filtrar questões">
+              <option value="all">Todos os capítulos</option>
+              <option value="errors">Caderno de Erros</option>
+              <option value="2">2 Reis 2</option>
+              <option value="3">2 Reis 3</option>
+              <option value="4">2 Reis 4</option>
+              <option value="5">2 Reis 5</option>
+              <option value="6">2 Reis 6</option>
+              <option value="7">2 Reis 7</option>
+              <option value="8">2 Reis 8</option>
+              <option value="9">2 Reis 9</option>
+            </select>
+            <button type="button" id="shuffleQBtn">Embaralhar</button>
+          </div>
+
+          <div id="emptyQuizBox" class="empty-box hidden">
+            <strong>Nenhum erro pendente!</strong>
+            <p class="muted">Você não tem questões salvas no Caderno de Erros agora.</p>
+            <button type="button" class="primary" id="backToAllBtn">Treinar todos os capítulos</button>
+          </div>
+
+          <div id="quizCardBody">
+            <div class="row quiz-meta">
+              <div class="pill-group">
+                <span class="pill" id="qBadge">Q001 • ME</span>
+                <span class="pill subtle" id="qChapter">2 Reis 2</span>
+              </div>
+              <div class="pill-group">
+                <span class="pill streak-pill hidden" id="qStreak">0 seguidas</span>
+                <span class="muted" id="qCounter">1 / 30</span>
+              </div>
+            </div>
+
+            <h2 class="question-text" id="qText"></h2>
+            <p class="hint hidden" id="qHint">Marque TODAS as opções corretas e toque em Confirmar.</p>
+
+            <div id="qOpts"></div>
+
+            <div class="action-row">
+              <button type="button" class="primary hidden" id="confirmMsBtn" disabled>Confirmar resposta</button>
+            </div>
+
+            <div id="qFeedback" class="feedback hidden"></div>
+
+            <div class="nav-row">
+              <button type="button" id="prevQBtn">Anterior</button>
+              <button type="button" class="primary" id="nextQBtn">Próxima</button>
+            </div>
+          </div>
         </div>
-        <p class="muted">Combine cada fato bíblico ao capítulo correspondente.</p>
-        <div class="match-grid" id="matchGrid"></div>
-        <div class="feedback" id="matchStatus" style="margin-top:12px;">Pares concluídos: 0 / 6</div>
       </section>
 
-      <section id="tab-simulador" class="panel card">
-        <h2>Simulador de Prova (60m)</h2>
-        <p class="muted">Treine gestão de tempo no mesmo formato da prova oficial (1h).</p>
-        <div class="timer" id="timerDisplay">60:00</div>
-        <div class="row" style="margin-top:10px;justify-content:flex-start;">
-          <button type="button" class="primary" id="startTimerBtn">Iniciar</button>
-          <button type="button" id="pauseTimerBtn">Pausar</button>
-          <button type="button" id="resetTimerBtn">Resetar</button>
-        </div>
-        <div class="tile" style="margin-top:14px;">
-          <strong>Resumo rápido da sessão</strong>
-          <p class="muted" id="sessionSummary" style="margin-top:6px;">Acertos: 0 • Erros registrados: 0</p>
+      <!-- JOGO -->
+      <section id="tab-jogo" class="panel">
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>Jogo: Fato × Capítulo</h2>
+              <p class="muted">Toque em um fato e no capítulo correspondente (em qualquer ordem).</p>
+            </div>
+            <span class="pill" id="gameRoundLabel">Rodada 1 / 3</span>
+          </div>
+
+          <div class="game-stats">
+            <span id="matchStatus">Pares: <strong>0 / 6</strong></span>
+            <span id="matchMisses">Erros: <strong>0</strong></span>
+          </div>
+
+          <div class="match-grid" id="matchGrid"></div>
+
+          <div class="nav-row">
+            <button type="button" id="resetGameBtn">Reiniciar rodada</button>
+            <button type="button" class="primary" id="nextRoundBtn">Próxima rodada</button>
+          </div>
         </div>
       </section>
 
-      <section id="tab-erros" class="panel card">
-        <div class="row">
-          <h2>Caderno de Erros</h2>
-          <button type="button" id="clearErrorsBtn">Limpar</button>
+      <!-- PROVA -->
+      <section id="tab-prova" class="panel">
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>Simulador de Prova</h2>
+              <p class="muted">Controle seu tempo como no dia oficial (1h) ou faça um treino rápido (15 min).</p>
+            </div>
+            <div class="pill-group">
+              <button type="button" class="preset-btn active" id="preset60Btn">60 min</button>
+              <button type="button" class="preset-btn" id="preset15Btn">15 min</button>
+            </div>
+          </div>
+
+          <div class="timer-box">
+            <div class="timer" id="timerDisplay">60:00</div>
+            <div class="xp-track">
+              <div class="xp-fill timer-fill" id="timerProgressFill"></div>
+            </div>
+            <p class="muted" id="timerStatus">Pronto para iniciar.</p>
+          </div>
+
+          <div class="action-row wrap">
+            <button type="button" class="primary" id="startTimerBtn">Iniciar</button>
+            <button type="button" id="pauseTimerBtn">Pausar</button>
+            <button type="button" id="resetTimerBtn">Resetar</button>
+          </div>
         </div>
-        <div id="errorsList" style="margin-top:10px;"></div>
+
+        <div class="card card-gap">
+          <h2>Seu desempenho geral</h2>
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <span class="muted">Acertos</span>
+              <strong id="sumHits">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="muted">Erros pendentes</span>
+              <strong id="sumErrs">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="muted">Precisão</span>
+              <strong id="sumAcc">0%</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="muted">Melhor sequência</span>
+              <strong id="sumBestStreak">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span class="muted">Rodadas no jogo</span>
+              <strong id="sumWins">0</strong>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section id="tab-cronograma" class="panel card">
-        <h2>Cronograma até 23/01/2027</h2>
-        <div id="scheduleList" style="margin-top:10px;"></div>
+      <!-- ERROS -->
+      <section id="tab-erros" class="panel">
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>Caderno de Erros</h2>
+              <p class="muted" id="errosCountLabel">0 questões para revisar.</p>
+            </div>
+          </div>
+          <div class="action-row wrap">
+            <button type="button" class="primary" id="practiceErrorsBtn">Treinar erros no Quiz</button>
+            <button type="button" class="btn-danger-outline" id="clearErrorsBtn">Limpar todos</button>
+          </div>
+          <div id="errorsList"></div>
+        </div>
+      </section>
+
+      <!-- PLANO & BACKUP -->
+      <section id="tab-plano" class="panel">
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>Cronograma até 23/01/2027</h2>
+              <p class="muted">Marque cada etapa concluída na sua preparação.</p>
+            </div>
+            <span class="pill" id="schedProgressLabel">0 / 6</span>
+          </div>
+          <div class="xp-track track-sm">
+            <div class="xp-fill" id="schedProgressFill"></div>
+          </div>
+          <div id="scheduleList"></div>
+        </div>
+
+        <div class="card card-gap">
+          <h2>Checklist do Dia D</h2>
+          <div class="info-list">
+            <p><strong>Data e horário:</strong> 23/01/2027 às 14h (tolerância de 20 min)</p>
+            <p><strong>Local:</strong> Rio Doce Cohab • IEADPE Área 19</p>
+            <p><strong>Material:</strong> caneta azul ou preta • duração: 1 hora</p>
+          </div>
+        </div>
+
+        <div class="card card-gap">
+          <h2>Backup do progresso</h2>
+          <p class="muted">Salve uma cópia em JSON se for trocar de celular ou limpar o navegador.</p>
+          <div class="action-row wrap">
+            <button type="button" id="exportBtn">Exportar (JSON)</button>
+            <label class="btn-label" for="importInput">Importar (JSON)</label>
+            <input type="file" id="importInput" accept="application/json,.json" hidden />
+            <button type="button" class="btn-danger-outline" id="resetBtn">Resetar tudo</button>
+          </div>
+        </div>
       </section>
     </main>
-
-    <div class="row card" style="margin-top:16px;justify-content:flex-start;">
-      <button type="button" id="exportBtn">Exportar progresso (JSON)</button>
-      <label class="btn-label">
-        Importar progresso (JSON)
-        <input type="file" id="importInput" accept="application/json" style="display:none;" />
-      </label>
-      <button type="button" id="resetBtn">Resetar tudo</button>
-    </div>
   </div>
 
-  <nav class="mobile-nav" aria-label="Navegação mobile">
-    <button type="button" class="nav-item active" data-tab="trilha" onclick="goToTab('trilha')">Trilha</button>
-    <button type="button" class="nav-item" data-tab="quiz" onclick="goToTab('quiz')">Quiz</button>
-    <button type="button" class="nav-item" data-tab="jogo" onclick="goToTab('jogo')">Jogo</button>
-    <button type="button" class="nav-item" data-tab="simulador" onclick="goToTab('simulador')">Prova</button>
-    <button type="button" class="nav-item" data-tab="erros" onclick="goToTab('erros')">Erros</button>
-    <button type="button" class="nav-item" data-tab="cronograma" onclick="goToTab('cronograma')">Plano</button>
+  <nav class="mobile-nav" aria-label="Navegação inferior">
+    <button type="button" class="nav-item active" data-tab="trilha">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5M4 19.5A2 2 0 0 0 6 21h12a2 2 0 0 0 2-1.5M4 19.5h16M8 7h8M8 11h8"/></svg>
+      <span>Trilha</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="quiz">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.8.8c0 1.7-2.3 2.2-2.3 3.7M12 17h.01"/></svg>
+      <span>Quiz</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="jogo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="6" rx="1.5"/><rect x="14" y="5" width="7" height="6" rx="1.5"/><rect x="3" y="13" width="7" height="6" rx="1.5"/><rect x="14" y="13" width="7" height="6" rx="1.5"/></svg>
+      <span>Jogo</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="prova">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+      <span>Prova</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="erros">
+      <span class="nav-badge err-badge hidden">0</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      <span>Erros</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="plano">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg>
+      <span>Plano</span>
+    </button>
   </nav>
 
-  <script src="js/questoes.js"></script>
-  <script src="js/app.js"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
     }
   </script>
 </body>

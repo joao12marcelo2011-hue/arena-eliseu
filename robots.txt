@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Ajuste o slug do repositório caso publique em subcaminho do GitHub Pages:
+Sitemap: https://ao12marcelo2011-hue.github.io/SEU-REPOSITORIO/sitemap.xml

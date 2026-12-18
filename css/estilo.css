@@ -2596,104 +2596,127 @@ nav.bottom-nav button > .badge,
   transition: transform 280ms var(--ae-ease-spring), opacity 220ms ease;
 }
 
-.ae-modal-backdrop.is-open .ae-modal-sheet {
-  transform: translateY(0) scale(1);
-  opacity: 1;
+/* Espaço para a barra inferior fixa não cobrir o conteúdo */
+.ae-page-pad {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
 }
 
-@media (max-width: 560px) {
-  .ae-modal-backdrop {
-    align-items: flex-end;
-    padding: 0;
-  }
-
-  .ae-modal-sheet {
-    width: 100%;
-    border-radius: 22px 22px 0 0;
-    padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
-    transform: translateY(100%);
-  }
-
-  .ae-modal-backdrop.is-open .ae-modal-sheet {
-    transform: translateY(0);
+/* Esconder controles extras no mobile */
+@media (max-width: 520px) {
+  .ae-hide-mobile {
+    display: none !important;
   }
 }
 
-/* Toast acima da barra inferior */
-.ae-toast-host {
-  position: fixed;
-  left: 50%;
-  bottom: calc(var(--ae-nav-h) + 14px + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
+/* Badge de erros: sem invadir abas vizinhas e com limite visual 99+ */
+.ae-nav-icon-wrap {
+  position: relative;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  pointer-events: none;
-  width: min(92vw, 380px);
+  justify-content: center;
 }
 
-.ae-toast {
-  padding: 10px 16px;
+.ae-nav-badge,
+.bottom-nav .badge,
+.err-badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
   border-radius: 999px;
-  background: var(--ae-ink);
-  color: var(--ae-surface);
-  font-size: 0.82rem;
-  font-weight: 700;
-  box-shadow: var(--ae-shadow-md);
+  font-size: 11px;
+  line-height: 18px;
   text-align: center;
-  animation: aeToastIn 260ms var(--ae-ease-spring) both;
-}
-
-.ae-toast.is-ok  { background: var(--ae-ok); color: #fff; }
-.ae-toast.is-err { background: var(--ae-err); color: #fff; }
-.ae-toast.is-out { animation: aeToastOut 220ms ease forwards; }
-
-@keyframes aeToastIn {
-  from { opacity: 0; transform: translateY(14px) scale(0.92); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes aeToastOut {
-  from { opacity: 1; transform: translateY(0) scale(1); }
-  to   { opacity: 0; transform: translateY(8px) scale(0.94); }
-}
-
-/* Banner flutuante de "Nível alcançado" (não bloqueia quiz/jogo!) */
-.ae-level-banner {
-  position: fixed;
-  top: calc(var(--ae-header-h) + 10px);
-  left: 50%;
-  transform: translateX(-50%) translateY(-16px) scale(0.96);
-  width: min(92vw, 390px);
-  padding: 11px 15px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, var(--ae-accent) 0%, var(--ae-accent-hover) 100%);
+  background: #dc2626;
   color: #fff;
-  box-shadow: var(--ae-shadow-lg);
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  z-index: 80;
   pointer-events: none;
+}
+
+/* Flashcard 3D + carimbos de arrasto */
+.ae-deck-stage {
+  perspective: 1000px;
+}
+
+.ae-card-mover {
+  position: relative;
+  touch-action: pan-y;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.ae-flashcard {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+
+.ae-flashcard.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.ae-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ae-face--back {
+  transform: rotateY(180deg);
+}
+
+.ae-swipe-stamp {
+  position: absolute;
+  top: 14px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 700;
   opacity: 0;
-  transition: transform 320ms var(--ae-ease-spring), opacity 240ms ease;
+  pointer-events: none;
 }
 
-.ae-level-banner.is-show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0) scale(1);
+.ae-swipe-stamp--left {
+  left: 14px;
+  color: #ef4444;
+  border: 2px solid #ef4444;
 }
 
-/* =====================================================================
-   8. ACESSIBILIDADE: RESPEITA "REDUZIR MOVIMENTO" DO SISTEMA
-   ===================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+.ae-swipe-stamp--right {
+  right: 14px;
+  color: #22c55e;
+  border: 2px solid #22c55e;
+}
+
+/* Tabelas comparativas virando cards no mobile */
+@media (max-width: 640px) {
+  .ae-compare-table thead {
+    display: none;
   }
+
+  .ae-compare-table,
+  .ae-compare-table tbody,
+  .ae-compare-table tr,
+  .ae-compare-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .ae-compare-table tr {
+    margin-bottom: 12px;
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .ae-compare-table td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+  }
+}
+
+/* Fallback de tema escuro */
+[data-theme="dark"] .ae-compare-table tr,
+body.dark .ae-compare-table tr,
+html.dark .ae-compare-table tr,
+.theme-dark .ae-compare-table tr {
+  background: #18181b;
 }

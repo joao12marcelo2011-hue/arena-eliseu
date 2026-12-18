@@ -1,6 +1,42 @@
 (() => {
-  const KEY = "arena_eliseu_site_v2"; // Mantém compatibilidade total com v6.x
+  const KEY = "arena_eliseu_site_v2";
   const SCHEMA_VER = 7;
+  const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+  const isPlainObj = v => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+  const posInt = v => {
+    const n = Number(v);
+    return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  };
+
+  function normalizeExamRecord(raw) {
+    if (!isPlainObj(raw)) return null;
+    const hits = Number(raw.hits ?? raw.acertos);
+    const total = Number(raw.total ?? raw.totalQuestoes ?? raw.size ?? raw.questionsCount);
+    const sec = Number(raw.sec ?? raw.durationSec ?? raw.tempo ?? 0);
+    if (!Number.isFinite(hits) || !Number.isFinite(total) || total <= 0) return null;
+
+    const safeHits = Math.min(Math.floor(Math.max(0, hits)), Math.floor(total));
+    const safeTotal = Math.floor(total);
+    const safeSec = Number.isFinite(sec) && sec >= 0 ? Math.floor(sec) : 0;
+    const grade = Number(((safeHits / safeTotal) * 10).toFixed(1));
+    const rawDate = String(raw.date ?? raw.data ?? "");
+    const date = rawDate.match(/^(\d{4}-\d{2}-\d{2})/)?.[1] || rawDate.slice(0, 10);
+
+    return {
+      date,
+      hits: safeHits,
+      total: safeTotal,
+      sec: safeSec,
+      grade
+    };
+  }
+
+  function isValidBackupPayload(raw) {
+    if (!isPlainObj(raw)) return false;
+    const knownKeys = ["xp", "hits", "attempts", "srs", "errors", "chapterStats", "examHistory", "schema"];
+    return knownKeys.some(k => Object.prototype.hasOwnProperty.call(raw, k));
+  }
 
   function defaultState() {
     return {
@@ -11,6 +47,7 @@
       streak: 0,
       bestStreak: 0,
       gameWins: 0,
+      chronoWins: 0,
       bestGameSec: null,
       bestRoundSec: {},
       dailyStreak: 0,
@@ -20,45 +57,43 @@
       soundOn: true,
       vibrateOn: true,
       shuffleOpts: true,
-      // Preferências editoriais (v7)
-      theme: "dark",       // "dark" | "light" (pergaminho)
-      readingFont: "sans", // "sans" | "serif"
-      fontScale: 1,        // 0.92 | 1 | 1.08 | 1.16
+      theme: "dark",
+      readingFont: "sans",
+      fontScale: 1,
       errors: [],
       errorNotes: {},
       chapterStats: {},
       srs: {},
+      srsRewardDay: {}, // Novo: idempotência diária de XP por flashcard
       readChapters: [],
       rewardedChapters: [],
       doneSchedule: [],
       gameRewardDay: {},
       examHistory: [],
       activeExam: null,
-      chronoWins: 0,
       freeTimer: { totalSec: 3600, remainingSec: 3600, endTime: null, running: false }
     };
   }
 
-  function sanitizeState(raw, validQIds, validCaps, scheduleLen) {
+  function sanitizeState(raw, validQIds, validCaps, scheduleLen, validCardIds = null) {
     const base = defaultState();
-    const r = raw && typeof raw === "object" ? raw : {};
+    const r = isPlainObj(raw) ? raw : {};
     const { todayKey } = window.ArenaUtils;
 
     const chStats = {};
-    if (r.chapterStats && typeof r.chapterStats === "object") {
+    if (isPlainObj(r.chapterStats)) {
       Object.entries(r.chapterStats).forEach(([k, v]) => {
         const cap = Number(k);
-        if (validCaps.has(cap) && v && typeof v === "object") {
-          chStats[cap] = {
-            hits: Math.max(0, Math.floor(Number(v.hits) || 0)),
-            attempts: Math.max(0, Math.floor(Number(v.attempts) || 0))
-          };
+        if (validCaps.has(cap) && isPlainObj(v)) {
+          const attempts = posInt(v.attempts);
+          const hits = Math.min(attempts, posInt(v.hits));
+          chStats[cap] = { hits, attempts };
         }
       });
     }
 
     const errNotes = {};
-    if (r.errorNotes && typeof r.errorNotes === "object") {
+    if (isPlainObj(r.errorNotes)) {
       Object.entries(r.errorNotes).forEach(([k, v]) => {
         if (validQIds.has(k) && typeof v === "string" && v.trim()) {
           errNotes[k] = v.slice(0, 400);
@@ -67,42 +102,91 @@
     }
 
     const srs = {};
-    if (r.srs && typeof r.srs === "object") {
+    if (isPlainObj(r.srs)) {
       Object.entries(r.srs).forEach(([k, v]) => {
-        if (v && typeof v === "object") {
+        const idOk = !validCardIds || validCardIds.has(k) || validQIds.has(k);
+        if (idOk && isPlainObj(v)) {
+          const nextDue = Number(v.nextDue);
           srs[k] = {
             box: Math.min(4, Math.max(1, Math.floor(Number(v.box) || 1))),
-            nextDue: Math.max(0, Number(v.nextDue) || 0)
+            nextDue: Number.isFinite(nextDue) && nextDue > 0 ? nextDue : 0
           };
         }
       });
     }
 
-    const bestRoundSec = {};
-    if (r.bestRoundSec && typeof r.bestRoundSec === "object") {
-      Object.entries(r.bestRoundSec).forEach(([k, v]) => {
-        const n = Number(v);
-        if (n > 0) bestRoundSec[k] = Math.floor(n);
+    const srsRewardDay = {};
+    if (isPlainObj(r.srsRewardDay)) {
+      Object.entries(r.srsRewardDay).forEach(([k, v]) => {
+        if (typeof v === "string" && DAY_RE.test(v)) srsRewardDay[k] = v;
       });
     }
 
+    const gameRewardDay = {};
+    if (isPlainObj(r.gameRewardDay)) {
+      Object.entries(r.gameRewardDay).forEach(([k, v]) => {
+        if (typeof v === "string" && DAY_RE.test(v)) gameRewardDay[k] = v;
+      });
+    }
+
+    const bestRoundSec = {};
+    if (isPlainObj(r.bestRoundSec)) {
+      Object.entries(r.bestRoundSec).forEach(([k, v]) => {
+        const n = posInt(v);
+        if (n > 0) bestRoundSec[k] = n;
+      });
+    }
+
+    const rawTimer = isPlainObj(r.freeTimer) ? r.freeTimer : {};
+    const totalSec = Math.max(60, posInt(rawTimer.totalSec) || 3600);
+    const parsedRem = Number(rawTimer.remainingSec);
+    const remainingSec = Number.isFinite(parsedRem)
+      ? Math.min(totalSec, Math.max(0, Math.floor(parsedRem)))
+      : totalSec;
+    const endTime = typeof rawTimer.endTime === "number" && Number.isFinite(rawTimer.endTime)
+      ? rawTimer.endTime
+      : null;
+
+    let activeExam = null;
+    if (isPlainObj(r.activeExam) && Array.isArray(r.activeExam.qIds)) {
+      const qIds = [...new Set(r.activeExam.qIds.filter(id => validQIds.has(id)))];
+      if (qIds.length) {
+        activeExam = {
+          ...r.activeExam,
+          qIds,
+          answers: isPlainObj(r.activeExam.answers) ? r.activeExam.answers : {},
+          flags: Array.isArray(r.activeExam.flags) ? r.activeExam.flags : [],
+          idx: Math.min(qIds.length - 1, posInt(r.activeExam.idx)),
+          endTime: typeof r.activeExam.endTime === "number" && Number.isFinite(r.activeExam.endTime)
+            ? r.activeExam.endTime
+            : Date.now() + qIds.length * 90 * 1000
+        };
+      }
+    }
+
+    const attempts = posInt(r.attempts);
+    const hits = Math.min(attempts, posInt(r.hits));
+    const streak = posInt(r.streak);
+    const bestStreak = Math.max(streak, posInt(r.bestStreak));
     const validScales = [0.92, 1, 1.08, 1.16];
     const fScale = validScales.includes(Number(r.fontScale)) ? Number(r.fontScale) : 1;
 
     const s = {
       schema: SCHEMA_VER,
-      xp: Math.max(0, Math.floor(Number(r.xp) || 0)),
-      hits: Math.max(0, Math.floor(Number(r.hits) || 0)),
-      attempts: Math.max(0, Math.floor(Number(r.attempts) || 0)),
-      streak: Math.max(0, Math.floor(Number(r.streak) || 0)),
-      bestStreak: Math.max(0, Math.floor(Number(r.bestStreak) || 0)),
-      gameWins: Math.max(0, Math.floor(Number(r.gameWins) || 0)),
-      chronoWins: Math.max(0, Math.floor(Number(r.chronoWins) || 0)),
-      bestGameSec: typeof r.bestGameSec === "number" && r.bestGameSec > 0 ? Math.floor(r.bestGameSec) : null,
+      xp: posInt(r.xp),
+      hits,
+      attempts,
+      streak,
+      bestStreak,
+      gameWins: posInt(r.gameWins),
+      chronoWins: posInt(r.chronoWins),
+      bestGameSec: typeof r.bestGameSec === "number" && r.bestGameSec > 0 && Number.isFinite(r.bestGameSec)
+        ? Math.floor(r.bestGameSec)
+        : null,
       bestRoundSec,
-      dailyStreak: Math.max(0, Math.floor(Number(r.dailyStreak) || 0)),
-      lastStudyDay: typeof r.lastStudyDay === "string" ? r.lastStudyDay : "",
-      todayAnswered: Math.max(0, Math.floor(Number(r.todayAnswered) || 0)),
+      dailyStreak: posInt(r.dailyStreak),
+      lastStudyDay: typeof r.lastStudyDay === "string" && DAY_RE.test(r.lastStudyDay) ? r.lastStudyDay : "",
+      todayAnswered: posInt(r.todayAnswered),
       dailyGoal: [5, 10, 15, 20].includes(Number(r.dailyGoal)) ? Number(r.dailyGoal) : 10,
       soundOn: r.soundOn !== false,
       vibrateOn: r.vibrateOn !== false,
@@ -114,26 +198,22 @@
       errorNotes: errNotes,
       chapterStats: chStats,
       srs,
+      srsRewardDay,
       readChapters: Array.isArray(r.readChapters) ? [...new Set(r.readChapters.map(Number).filter(c => validCaps.has(c)))] : base.readChapters,
       rewardedChapters: Array.isArray(r.rewardedChapters) ? [...new Set(r.rewardedChapters.map(Number).filter(c => validCaps.has(c)))] : base.rewardedChapters,
       doneSchedule: Array.isArray(r.doneSchedule) ? [...new Set(r.doneSchedule.map(Number).filter(i => i >= 0 && i < scheduleLen))] : base.doneSchedule,
-      gameRewardDay: r.gameRewardDay && typeof r.gameRewardDay === "object" ? r.gameRewardDay : {},
-      examHistory: Array.isArray(r.examHistory) ? r.examHistory.slice(0, 15) : [],
-      activeExam: r.activeExam && Array.isArray(r.activeExam.qIds) ? r.activeExam : null,
-      freeTimer: r.freeTimer && typeof r.freeTimer === "object"
-        ? {
-            totalSec: Math.max(60, Number(r.freeTimer.totalSec) || 3600),
-            remainingSec: Math.max(0, Number(r.freeTimer.remainingSec) ?? 3600),
-            endTime: typeof r.freeTimer.endTime === "number" ? r.freeTimer.endTime : null,
-            running: Boolean(r.freeTimer.running)
-          }
-        : base.freeTimer
+      gameRewardDay,
+      examHistory: Array.isArray(r.examHistory)
+        ? r.examHistory.map(normalizeExamRecord).filter(Boolean).slice(0, 15)
+        : [],
+      activeExam,
+      freeTimer: {
+        totalSec,
+        remainingSec,
+        endTime,
+        running: Boolean(rawTimer.running && endTime)
+      }
     };
-
-    if (s.activeExam) {
-      s.activeExam.qIds = s.activeExam.qIds.filter(id => validQIds.has(id));
-      if (!s.activeExam.qIds.length) s.activeExam = null;
-    }
 
     const today = todayKey();
     if (s.lastStudyDay && s.lastStudyDay !== today && s.lastStudyDay !== todayKey(-1)) {
@@ -145,11 +225,11 @@
     return s;
   }
 
-  function load(validQIds, validCaps, scheduleLen) {
+  function load(validQIds, validCaps, scheduleLen, validCardIds = null) {
     try {
       const raw = localStorage.getItem(KEY);
       if (!raw) return defaultState();
-      return sanitizeState(JSON.parse(raw), validQIds, validCaps, scheduleLen);
+      return sanitizeState(JSON.parse(raw), validQIds, validCaps, scheduleLen, validCardIds);
     } catch (_) {
       return defaultState();
     }
@@ -165,11 +245,15 @@
   }
 
   function clear() {
-    localStorage.removeItem(KEY);
+    try { localStorage.removeItem(KEY); } catch (_) {}
   }
 
   function byteSize() {
-    return new Blob([localStorage.getItem(KEY) || ""]).size;
+    try {
+      return new Blob([localStorage.getItem(KEY) || ""]).size;
+    } catch (_) {
+      return 0;
+    }
   }
 
   window.ArenaStorage = {
@@ -177,6 +261,8 @@
     SCHEMA_VER,
     defaultState,
     sanitizeState,
+    normalizeExamRecord,
+    isValidBackupPayload,
     load,
     persist,
     clear,

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Arena Eliseu v8.0 — Controlador Principal (Editorial + PWA + Supabase)
+   Arena Eliseu v8.1 — Controlador Principal (Editorial + PWA + Supabase)
    Arquitetura modular sem bundler: compatível com GitHub Pages e offline.
    ===================================================================== */
 
@@ -44,6 +44,10 @@
   let toastTimer = null;
   let waitingWorker = null;
   let deferredInstall = null;
+  let isPersistingLocally = false;
+  let isHydratingRemote = false;
+  let lastPersistedFp = "";
+  let diagSwSeq = 0;
 
   // Estado de sessão (volátil)
   let ui = {
@@ -54,6 +58,8 @@
     charCat: "Todos",
     glossaryCat: "Todos",
     selectedMapId: "samaria",
+    quizInitialized: false,
+    mcCustomMode: false,
     qMode: "mc",
     chapterFilter: "all",
     typeFilter: "all",
@@ -80,11 +86,15 @@
     pairLeftOrder: [],
     pairRightOrder: [],
     pairStartMs: null,
+    pairElapsedMs: 0,
+    pairCompleted: false,
     pairTick: null,
     pairMismatchTimer: null,
     chronoRound: 0,
     chronoOrder: [],
     chronoChecked: null,
+    chronoAttemptWon: false,
+    chronoDailyRewarded: new Set(),
     // Prova
     provaMode: "exam",
     examSize: 10,
@@ -94,8 +104,106 @@
     freeTick: null
   };
 
+  function stableStringify(value) {
+    if (value === null || typeof value !== "object") {
+      return JSON.stringify(value);
+    }
+    if (Array.isArray(value)) {
+      return "[" + value.map(stableStringify).join(",") + "]";
+    }
+    const keys = Object.keys(value).sort();
+    return "{" + keys.map(k => JSON.stringify(k) + ":" + stableStringify(value[k])).join(",") + "}";
+  }
+
+  function stateFingerprint(obj) {
+    try {
+      return stableStringify(obj);
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function capturePersistedFp() {
+    try {
+      const disk = Store.load(validQIds, validCaps, SCHED_SAFE.length);
+      lastPersistedFp = stateFingerprint(disk);
+    } catch (_) {}
+  }
+
+  function stopAllTimers() {
+    clearInterval(ui.examClockTick);
+    ui.examClockTick = null;
+    clearInterval(ui.freeTick);
+    ui.freeTick = null;
+    clearInterval(ui.pairTick);
+    ui.pairTick = null;
+    clearTimeout(ui.pairMismatchTimer);
+    ui.pairMismatchTimer = null;
+    if (ui.pairStartMs !== null && !ui.pairCompleted) {
+      ui.pairElapsedMs += Math.max(0, Date.now() - ui.pairStartMs);
+      ui.pairStartMs = null;
+    }
+  }
+
+  function resetVolatileUi({ clearDailyChrono = false } = {}) {
+    ui.quizInitialized = false;
+    ui.mcCustomMode = false;
+    ui.mcIdx = 0;
+    ui.mcAnswered = {};
+    ui.mcPendingMs = [];
+    ui.mcOptOrder = {};
+    ui.shortIdx = 0;
+    ui.shortRevealed = {};
+    ui.cardIdx = 0;
+    ui.cardFlipped = false;
+    ui.pairSelectedLeft = null;
+    ui.pairSelectedRight = null;
+    ui.pairMatched = new Set();
+    ui.pairErrors = 0;
+    ui.pairLeftOrder = [];
+    ui.pairRightOrder = [];
+    ui.pairStartMs = null;
+    ui.pairElapsedMs = 0;
+    ui.pairCompleted = false;
+    ui.chronoOrder = [];
+    ui.chronoChecked = null;
+    ui.chronoAttemptWon = false;
+    if (clearDailyChrono) ui.chronoDailyRewarded = new Set();
+    ui.examResult = null;
+    ui.gabFilter = "all";
+    const ptEl = $("pairTimerChip");
+    if (ptEl) ptEl.textContent = "00:00";
+    const cfb = $("chronoFeedback");
+    if (cfb) cfb.classList.add("hidden");
+  }
+
+  function formatSyncStatusLabel(rawStatus) {
+    const map = {
+      idle: "Pronto",
+      loading: "Verificando…",
+      syncing: "Sincronizando…",
+      saving: "Salvando…",
+      pending: "Pendente",
+      pushing: "Enviando…",
+      pulling: "Baixando…",
+      synced: "Sincronizado",
+      offline: "Offline (fila local)",
+      error: "Erro ao sincronizar",
+      disabled: "Desativado"
+    };
+    const key = String(rawStatus || "").toLowerCase();
+    return map[key] || (rawStatus ? String(rawStatus) : "Local");
+  }
+
   function save() {
-    Store.persist(state);
+    if (isHydratingRemote) return;
+    isPersistingLocally = true;
+    try {
+      Store.persist(state);
+      capturePersistedFp();
+    } finally {
+      isPersistingLocally = false;
+    }
     refreshDiag();
     const auth = window.ArenaAuthDB;
     if (auth && typeof auth.getState === "function" && typeof auth.scheduleSync === "function") {
@@ -106,18 +214,92 @@
     }
   }
 
+  function applyLoadedState(nextState, { persist = false, notify = false, toastMsg = "", clearDailyChrono = false } = {}) {
+    isHydratingRemote = true;
+    try {
+      stopAllTimers();
+      state = nextState;
+      resetVolatileUi({ clearDailyChrono });
+      applyReadingPrefs();
+      normalizeAndStartFreeTimer(false);
+      rebuildQuizQueues();
+      renderHero();
+      renderTrilha();
+      renderErrors();
+      renderChapterStats();
+      renderPlano();
+      if (ui.tab === "quiz") {
+        renderQuizMode();
+      } else if (ui.tab === "jogo") {
+        if (ui.gameMode === "pairs") initPairRound(ui.pairRound, false);
+        else initChronoRound(ui.chronoRound);
+      } else if (ui.tab === "prova") {
+        renderExamArea();
+      }
+      if (!persist) capturePersistedFp();
+    } finally {
+      isHydratingRemote = false;
+    }
+    if (persist) save();
+    else refreshDiag();
+    if (notify && toastMsg) toast(toastMsg);
+  }
+
+  function reloadFromStorage({ notify = false, toastMsg = "Progresso atualizado com os dados salvos." } = {}) {
+    try {
+      const disk = Store.load(validQIds, validCaps, SCHED_SAFE.length);
+      applyLoadedState(disk, { persist: false, notify, toastMsg });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function maybeHydrateFromDisk(notifyUser = false) {
+    if (isPersistingLocally || isHydratingRemote) return false;
+    if (typeof Store.byteSize === "function" && Store.byteSize() === 0) return false;
+    let diskState;
+    try {
+      diskState = Store.load(validQIds, validCaps, SCHED_SAFE.length);
+    } catch (_) {
+      return false;
+    }
+    const diskFp = stateFingerprint(diskState);
+    if (!lastPersistedFp) {
+      lastPersistedFp = diskFp;
+      return false;
+    }
+    if (diskFp && diskFp !== lastPersistedFp) {
+      applyLoadedState(diskState, {
+        persist: false,
+        notify: notifyUser,
+        toastMsg: "Progresso atualizado a partir da nuvem."
+      });
+      return true;
+    }
+    return false;
+  }
+
   function bindCloudAuthSync() {
+    window.addEventListener("storage", () => {
+      maybeHydrateFromDisk(false);
+    });
     const auth = window.ArenaAuthDB;
     if (!auth || typeof auth.subscribe !== "function") return;
     auth.subscribe(snap => {
       const btn = $("btnAccount");
       if (btn) {
         const logged = Boolean(snap && snap.user);
+        const statusTxt = formatSyncStatusLabel(snap && snap.syncStatus);
         btn.title = logged
-          ? `Conta: ${snap.user.email || "Conectado"} (${snap.syncStatus})`
+          ? `Conta: ${snap.user.email || "Conectado"} (${statusTxt})`
           : "Conta e sincronização";
         btn.setAttribute("aria-label", btn.title);
         btn.classList.toggle("is-logged", logged);
+      }
+      const status = String((snap && snap.syncStatus) || "").toLowerCase();
+      if (!["syncing", "pushing", "pulling", "saving", "loading"].includes(status)) {
+        maybeHydrateFromDisk(Boolean(snap && snap.user));
       }
       refreshDiag();
     });
@@ -148,7 +330,7 @@
   function recordStudyDay(inc = 0) {
     const today = todayKey();
     if (state.lastStudyDay !== today) {
-      state.dailyStreak = state.lastStudyDay === todayKey(-1) ? state.dailyStreak + 1 : 1;
+      state.dailyStreak = state.lastStudyDay === todayKey(-1) ? (Number(state.dailyStreak) || 0) + 1 : 1;
       state.lastStudyDay = today;
       state.todayAnswered = 0;
     }
@@ -192,6 +374,7 @@
     if (fontBtn) {
       fontBtn.textContent = "Aa";
       fontBtn.title = state.readingFont === "serif" ? "Mudar para Sans-serif" : "Mudar para Serif";
+      fontBtn.setAttribute("aria-label", fontBtn.title);
     }
 
     const pg = $("prefGoal"); if (pg) pg.value = String(state.dailyGoal);
@@ -248,9 +431,13 @@
   }
 
   // ---------- Navegação Principal ----------
-  function switchTab(tabName) {
+  function switchTab(tabName, opts = {}) {
     const valid = ["trilha", "quiz", "jogo", "prova", "erros", "plano"];
+    const prevTab = ui.tab;
     const target = valid.includes(tabName) ? tabName : "trilha";
+    if (prevTab === "jogo" && target !== "jogo") {
+      pausePairClock();
+    }
     ui.tab = target;
     valid.forEach(t => {
       const panel = $(`tab-${t}`);
@@ -258,12 +445,26 @@
       if (panel) panel.classList.toggle("hidden", t !== target);
       if (btn) btn.setAttribute("aria-selected", String(t === target));
     });
-    if (target === "quiz") {
-      rebuildQuizQueues();
+    if (target === "trilha") {
+      renderTrilha();
+    } else if (target === "quiz") {
+      if (!ui.quizInitialized && !opts.preserveQuizQueue) {
+        rebuildQuizQueues();
+      }
       renderQuizMode();
     } else if (target === "jogo") {
-      if (ui.gameMode === "pairs") initPairRound(ui.pairRound, false);
-      else initChronoRound(ui.chronoRound);
+      if (ui.gameMode === "pairs") {
+        const expectedLen = (PAIRS_SAFE[ui.pairRound] || []).length;
+        if (!expectedLen || ui.pairLeftOrder.length !== expectedLen) {
+          initPairRound(ui.pairRound, false);
+        } else {
+          renderPairBoard();
+          resumePairClockIfActive();
+        }
+      } else {
+        if (!ui.chronoOrder.length) initChronoRound(ui.chronoRound);
+        else renderChrono();
+      }
     } else if (target === "prova") {
       renderExamArea();
       renderChapterStats();
@@ -404,13 +605,15 @@
     if (!q) return;
     ui.chapterFilter = "all";
     ui.typeFilter = "all";
+    ui.mcCustomMode = false;
+    ui.mcPendingMs = [];
     ui.qMode = "mc";
     $("chapterFilter").value = "all";
     $("typeFilter").value = "all";
-    switchTab("quiz");
+    rebuildQuizQueues();
     const pos = ui.mcQueue.findIndex(x => x.id === qId);
-    if (pos >= 0) ui.mcIdx = pos;
-    renderMc();
+    ui.mcIdx = pos >= 0 ? pos : 0;
+    switchTab("quiz", { preserveQuizQueue: true });
   }
 
   // ---------- Trilha (2 Reis 2–9) ----------
@@ -482,10 +685,14 @@
       btn.addEventListener("click", () => {
         ui.chapterFilter = btn.dataset.trainCap;
         ui.typeFilter = "all";
+        ui.mcCustomMode = false;
+        ui.mcPendingMs = [];
+        ui.mcIdx = 0;
         ui.qMode = "mc";
         $("chapterFilter").value = ui.chapterFilter;
         $("typeFilter").value = "all";
-        switchTab("quiz");
+        rebuildQuizQueues();
+        switchTab("quiz", { preserveQuizQueue: true });
       });
     });
 
@@ -661,9 +868,15 @@
       trainBtn.addEventListener("click", () => {
         closeModal("modalMiracle");
         ui.chapterFilter = String(m.cap);
+        ui.typeFilter = "all";
+        ui.mcCustomMode = false;
+        ui.mcPendingMs = [];
+        ui.mcIdx = 0;
         ui.qMode = "mc";
         $("chapterFilter").value = ui.chapterFilter;
-        switchTab("quiz");
+        $("typeFilter").value = "all";
+        rebuildQuizQueues();
+        switchTab("quiz", { preserveQuizQueue: true });
       });
     }
     $("modalMiracle").classList.remove("hidden");
@@ -809,24 +1022,38 @@
   }
 
   // ---------- QUIZ / CURTA / CARDS ----------
-  function rebuildQuizQueues(keepOrder = false) {
+  function rebuildQuizQueues(keepOrder = false, opts = {}) {
+    const { mcOnly = false, shortOnly = false, cardsOnly = false, skipMc = false } = opts;
     const cap = ui.chapterFilter;
     const type = ui.typeFilter;
-    let qs = QUESTIONS_SAFE.filter(q => cap === "all" || String(q.cap) === cap);
-    if (type !== "all") qs = qs.filter(q => q.tipo === type);
-    ui.mcQueue = keepOrder ? ui.mcQueue.filter(q => qs.some(x => x.id === q.id)) : qs;
-    if (ui.mcIdx >= ui.mcQueue.length) ui.mcIdx = 0;
+    const doMc = !skipMc && (mcOnly || (!shortOnly && !cardsOnly));
+    const doShort = shortOnly || (!mcOnly && !cardsOnly);
+    const doCards = cardsOnly || (!mcOnly && !shortOnly);
 
-    ui.shortQueue = SHORT_SAFE.filter(s => cap === "all" || String(s.cap) === cap);
-    if (ui.shortIdx >= ui.shortQueue.length) ui.shortIdx = 0;
+    if (doMc) {
+      let qs = QUESTIONS_SAFE.filter(q => cap === "all" || String(q.cap) === cap);
+      if (type !== "all") qs = qs.filter(q => q.tipo === type);
+      ui.mcQueue = keepOrder ? ui.mcQueue.filter(q => qs.some(x => x.id === q.id)) : qs;
+      ui.mcPendingMs = [];
+      if (ui.mcIdx >= ui.mcQueue.length) ui.mcIdx = 0;
+    }
 
-    const baseCards = ui.cardSrc === "fast"
-      ? FAST_SAFE.filter(c => cap === "all" || String(c.cap) === cap)
-      : QUESTIONS_SAFE.filter(q => cap === "all" || String(q.cap) === cap).map(q => ({
-          id: `Q_${q.id}`, cap: q.cap, front: q.q, back: formatCorrectText(q), ref: q.ref
-        }));
-    ui.cardQueue = baseCards;
-    if (ui.cardIdx >= ui.cardQueue.length) ui.cardIdx = 0;
+    if (doShort) {
+      ui.shortQueue = SHORT_SAFE.filter(s => cap === "all" || String(s.cap) === cap);
+      if (ui.shortIdx >= ui.shortQueue.length) ui.shortIdx = 0;
+    }
+
+    if (doCards) {
+      const baseCards = ui.cardSrc === "fast"
+        ? FAST_SAFE.filter(c => cap === "all" || String(c.cap) === cap)
+        : QUESTIONS_SAFE.filter(q => cap === "all" || String(q.cap) === cap).map(q => ({
+            id: `Q_${q.id}`, cap: q.cap, front: q.q, back: formatCorrectText(q), ref: q.ref
+          }));
+      ui.cardQueue = baseCards;
+      if (ui.cardIdx >= ui.cardQueue.length) ui.cardIdx = 0;
+    }
+
+    ui.quizInitialized = true;
   }
 
   function formatCorrectText(q) {
@@ -875,6 +1102,8 @@
       $("mcFeedback").classList.add("hidden");
       $("mcMsBanner").classList.add("hidden");
       $("btnMcConfirmMs").classList.add("hidden");
+      $("btnMcPrev").disabled = true;
+      $("btnMcNext").disabled = true;
       return;
     }
     const letters = ["A", "B", "C", "D", "E"];
@@ -963,6 +1192,7 @@
   }
 
   function submitMcAnswer(q, chosenArr) {
+    if (!q || ui.mcAnswered[q.id]) return;
     const expected = Array.isArray(q.ans) ? [...q.ans].sort((a, b) => a - b) : [q.ans];
     const got = [...new Set(chosenArr)].sort((a, b) => a - b);
     const ok = expected.length === got.length && expected.every((v, i) => v === got[i]);
@@ -1018,9 +1248,12 @@
     });
     fb.classList.remove("hidden", "ok", "bad");
     if (ok) {
+      const firstWin = !ui.shortRevealed[s.id];
       fb.classList.add("ok");
-      fb.innerHTML = `<strong>Excelente! +8 XP.</strong> Resposta correta: ${escapeHtml(s.answers[0])} ${refChipHtml(s.ref)}`;
-      if (!ui.shortRevealed[s.id]) {
+      fb.innerHTML = firstWin
+        ? `<strong>Excelente! +8 XP.</strong> Resposta correta: ${escapeHtml(s.answers[0])} ${refChipHtml(s.ref)}`
+        : `<strong>Excelente!</strong> (XP já contabilizado ou resposta já revelada.) Resposta correta: ${escapeHtml(s.answers[0])} ${refChipHtml(s.ref)}`;
+      if (firstWin) {
         ui.shortRevealed[s.id] = true;
         recordStudyDay(1);
         addXp(8);
@@ -1057,8 +1290,12 @@
 
     if (!c) {
       $("cardCounter").textContent = "0 / 0";
+      $("fcFrontMeta").innerHTML = "";
       $("fcFrontText").textContent = "Sem flashcards para este filtro.";
       $("fcBackText").textContent = "";
+      $("fcBackRef").innerHTML = "";
+      $("btnCardPrev").disabled = true;
+      $("btnCardNext").disabled = true;
       return;
     }
     const srs = getCardSrs(c.id);
@@ -1074,34 +1311,74 @@
   function gradeCard(grade) {
     const c = ui.cardQueue[ui.cardIdx];
     if (!c) return;
+    const now = Date.now();
     const cur = getCardSrs(c.id);
+    const curBox = Math.max(1, Math.min(4, Number(cur.box) || 1));
+    const wasDue = (Number(cur.nextDue) || 0) <= now;
+    let changed = true;
+
     if (grade === "again") {
-      state.srs[c.id] = { box: 1, nextDue: Date.now() + 5 * 60000 };
+      state.srs[c.id] = { box: 1, nextDue: now + 5 * 60000 };
       toast("Voltou para a Caixa 1.");
     } else if (grade === "hard") {
-      state.srs[c.id] = { box: cur.box, nextDue: Date.now() + 30 * 60000 };
+      state.srs[c.id] = { box: curBox, nextDue: now + 30 * 60000 };
       toast("Agendado para revisar em breve.");
     } else {
-      const nextBox = Math.min(4, cur.box + 1);
-      const intervals = [0, 1, 3, 7, 14];
-      state.srs[c.id] = { box: nextBox, nextDue: Date.now() + intervals[nextBox] * DAY_MS };
-      addXp(5);
-      recordStudyDay(0);
-      toast(`Subiu p/ Caixa ${nextBox}! (+5 XP)`);
+      if (!wasDue) {
+        changed = false;
+        toast("Revisão adiantada: este cartão ainda não venceu (sem XP extra).");
+      } else {
+        const nextBox = Math.min(4, curBox + 1);
+        const intervals = [0, 1, 3, 7, 14];
+        state.srs[c.id] = { box: nextBox, nextDue: now + intervals[nextBox] * DAY_MS };
+        addXp(5);
+        recordStudyDay(0);
+        toast(curBox < 4
+          ? `Subiu p/ Caixa ${nextBox}! (+5 XP)`
+          : "Revisão da Caixa 4 concluída! (+5 XP)");
+      }
     }
-    save();
-    renderHero();
+    if (changed) {
+      save();
+      renderHero();
+    }
     if (ui.cardIdx < ui.cardQueue.length - 1) ui.cardIdx++;
     renderCard(true);
   }
 
   // ---------- JOGO: Fato × Capítulo & Ordem Cronológica ----------
+  function getPairElapsedMs() {
+    return ui.pairElapsedMs + (ui.pairStartMs !== null ? Math.max(0, Date.now() - ui.pairStartMs) : 0);
+  }
+
+  function pausePairClock() {
+    clearTimeout(ui.pairMismatchTimer);
+    ui.pairMismatchTimer = null;
+    clearInterval(ui.pairTick);
+    ui.pairTick = null;
+    ui.pairSelectedLeft = null;
+    ui.pairSelectedRight = null;
+    if (ui.pairStartMs !== null && !ui.pairCompleted) {
+      ui.pairElapsedMs += Math.max(0, Date.now() - ui.pairStartMs);
+      ui.pairStartMs = null;
+    }
+    const timerChip = $("pairTimerChip");
+    if (timerChip) timerChip.textContent = formatSec(getPairElapsedMs() / 1000);
+  }
+
+  function resumePairClockIfActive() {
+    if (ui.pairCompleted || ui.pairElapsedMs <= 0) return;
+    if (ui.pairStartMs !== null) return;
+    ensurePairClock();
+  }
+
   function initPairRound(roundIdx, notify = false) {
     if (!PAIRS_SAFE.length) return;
     clearTimeout(ui.pairMismatchTimer);
     ui.pairMismatchTimer = null;
     ui.pairRound = (roundIdx + PAIRS_SAFE.length) % PAIRS_SAFE.length;
     const pairs = PAIRS_SAFE[ui.pairRound];
+    if (!Array.isArray(pairs) || !pairs.length) return;
     ui.pairSelectedLeft = null;
     ui.pairSelectedRight = null;
     ui.pairMatched = new Set();
@@ -1109,6 +1386,8 @@
     ui.pairLeftOrder = shuffle(pairs.map((p, i) => ({ i, text: p[0] })));
     ui.pairRightOrder = shuffle(pairs.map((p, i) => ({ i, text: p[1] })));
     ui.pairStartMs = null;
+    ui.pairElapsedMs = 0;
+    ui.pairCompleted = false;
     clearInterval(ui.pairTick);
     ui.pairTick = null;
     $("pairTimerChip").textContent = "00:00";
@@ -1128,6 +1407,7 @@
     for (let r = 0; r < pairs.length; r++) {
       const L = ui.pairLeftOrder[r];
       const R = ui.pairRightOrder[r];
+      if (!L || !R) continue;
       rows.push(`
         <button type="button" class="tile ${ui.pairMatched.has(L.i) ? "matched" : ""} ${ui.pairSelectedLeft === L.i ? "selected" : ""}" data-left="${L.i}" ${ui.pairMatched.has(L.i) ? "disabled" : ""}>${escapeHtml(L.text)}</button>
         <button type="button" class="tile ${ui.pairMatched.has(R.i) ? "matched" : ""} ${ui.pairSelectedRight === R.i ? "selected" : ""}" data-right="${R.i}" ${ui.pairMatched.has(R.i) ? "disabled" : ""}>${escapeHtml(R.text)}</button>
@@ -1156,12 +1436,15 @@
   }
 
   function ensurePairClock() {
-    if (ui.pairStartMs) return;
+    if (ui.pairCompleted || ui.pairStartMs !== null) return;
     ui.pairStartMs = Date.now();
-    ui.pairTick = setInterval(() => {
-      if (!ui.pairStartMs) return;
-      $("pairTimerChip").textContent = formatSec((Date.now() - ui.pairStartMs) / 1000);
-    }, 500);
+    clearInterval(ui.pairTick);
+    const tick = () => {
+      if (ui.pairStartMs === null) return;
+      $("pairTimerChip").textContent = formatSec(getPairElapsedMs() / 1000);
+    };
+    tick();
+    ui.pairTick = setInterval(tick, 500);
   }
 
   function checkPairMatch() {
@@ -1183,10 +1466,15 @@
       ui.pairSelectedRight = null;
       vibrate(20, state.vibrateOn);
       const total = PAIRS_SAFE[ui.pairRound].length;
-      if (ui.pairMatched.size === total) {
+      if (ui.pairMatched.size === total && !ui.pairCompleted) {
+        ui.pairCompleted = true;
+        const totalMs = getPairElapsedMs();
         clearInterval(ui.pairTick);
         ui.pairTick = null;
-        const sec = Math.max(1, Math.round((Date.now() - ui.pairStartMs) / 1000));
+        ui.pairStartMs = null;
+        ui.pairElapsedMs = 0;
+        const sec = Math.max(1, Math.round(totalMs / 1000));
+        $("pairTimerChip").textContent = formatSec(sec);
         state.gameWins++;
         if (!state.bestRoundSec[ui.pairRound] || sec < state.bestRoundSec[ui.pairRound]) {
           state.bestRoundSec[ui.pairRound] = sec;
@@ -1194,6 +1482,7 @@
         if (state.bestGameSec === null || sec < state.bestGameSec) state.bestGameSec = sec;
         const today = todayKey();
         const key = `${today}_r${ui.pairRound}`;
+        if (!state.gameRewardDay) state.gameRewardDay = {};
         const firstToday = !state.gameRewardDay[key];
         const pairXp = total * 10;
         const bonusXp = firstToday ? 30 : 0;
@@ -1234,6 +1523,7 @@
       [ui.chronoOrder[0], ui.chronoOrder[1]] = [ui.chronoOrder[1], ui.chronoOrder[0]];
     }
     ui.chronoChecked = null;
+    ui.chronoAttemptWon = false;
     $("chronoFeedback").classList.add("hidden");
     renderChrono();
   }
@@ -1292,11 +1582,26 @@
     fb.classList.remove("hidden", "ok", "bad");
     if (hits === total) {
       fb.classList.add("ok");
-      fb.innerHTML = `<strong>Perfeito! ${hits}/${total} na ordem correta (+25 XP).</strong>`;
-      state.chronoWins++;
-      addXp(25);
-      save();
-      renderHero();
+      const today = todayKey();
+      const chronoKey = `${today}_c${ui.chronoRound}`;
+      const alreadyRewardedToday = Boolean(state.gameRewardDay && state.gameRewardDay[chronoKey]) || ui.chronoDailyRewarded.has(chronoKey);
+      if (!ui.chronoAttemptWon) {
+        ui.chronoAttemptWon = true;
+        state.chronoWins++;
+        if (!alreadyRewardedToday) {
+          if (!state.gameRewardDay) state.gameRewardDay = {};
+          state.gameRewardDay[chronoKey] = true;
+          ui.chronoDailyRewarded.add(chronoKey);
+          addXp(25);
+          fb.innerHTML = `<strong>Perfeito! ${hits}/${total} na ordem correta (+25 XP).</strong>`;
+        } else {
+          fb.innerHTML = `<strong>Perfeito! ${hits}/${total} na ordem correta.</strong> (Bônus diário de +25 XP desta rodada já resgatado hoje.)`;
+        }
+        save();
+        renderHero();
+      } else {
+        fb.innerHTML = `<strong>Ordem correta! ${hits}/${total}.</strong> Esta rodada já foi contabilizada — avance ou embaralhe para treinar novamente.`;
+      }
     } else {
       fb.classList.add("bad");
       fb.innerHTML = `Você acertou <strong>${hits}/${total}</strong> posições. Os itens em vermelho estão fora de ordem — confira as referências e ajuste com ↑ / ↓.`;
@@ -1317,7 +1622,8 @@
       return;
     }
 
-    const active = state.activeExam;
+    const hasValidActive = sanitizeActiveExam();
+    const active = hasValidActive ? state.activeExam : null;
     $("btnResumeExam").classList.toggle("hidden", !active);
 
     if (active) {
@@ -1325,7 +1631,7 @@
       $("examResult").classList.add("hidden");
       $("examActive").classList.remove("hidden");
       startExamClockLoop();
-      renderActiveExamQ();
+      if (state.activeExam) renderActiveExamQ();
     } else if (ui.examResult) {
       $("examSetup").classList.add("hidden");
       $("examActive").classList.add("hidden");
@@ -1338,7 +1644,46 @@
     }
   }
 
+  function sanitizeActiveExam() {
+    const ex = state.activeExam;
+    if (!ex || !Array.isArray(ex.qIds)) {
+      if (state.activeExam) {
+        state.activeExam = null;
+        save();
+      }
+      return false;
+    }
+    const validIds = ex.qIds.filter(id => qById.has(id));
+    if (!validIds.length) {
+      clearInterval(ui.examClockTick);
+      ui.examClockTick = null;
+      state.activeExam = null;
+      save();
+      toast("Simulado anterior encerrado: as questões salvas não existem mais no banco atual.");
+      return false;
+    }
+    let changed = validIds.length !== ex.qIds.length;
+    if (changed) ex.qIds = validIds;
+    const maxIdx = validIds.length - 1;
+    const curIdx = Number.isInteger(ex.idx) ? ex.idx : 0;
+    if (curIdx < 0 || curIdx > maxIdx) {
+      ex.idx = Math.max(0, Math.min(maxIdx, curIdx));
+      changed = true;
+    }
+    if (!ex.answers || typeof ex.answers !== "object") { ex.answers = {}; changed = true; }
+    if (!Array.isArray(ex.flags)) { ex.flags = []; changed = true; }
+    if (!ex.optOrders || typeof ex.optOrders !== "object") { ex.optOrders = {}; changed = true; }
+    if (!Number.isFinite(Number(ex.startedAt))) { ex.startedAt = Date.now(); changed = true; }
+    if (!Number.isFinite(Number(ex.endAt))) { ex.endAt = Date.now() + validIds.length * 90 * 1000; changed = true; }
+    if (changed) save();
+    return true;
+  }
+
   function startNewExam() {
+    if (!QUESTIONS_SAFE.length) {
+      toast("Nenhuma questão carregada para iniciar o simulado.");
+      return;
+    }
     const pool = shuffle(QUESTIONS_SAFE).slice(0, Math.min(ui.examSize, QUESTIONS_SAFE.length));
     const limitSec = pool.length * 90;
     state.activeExam = {
@@ -1360,25 +1705,40 @@
 
   function startExamClockLoop() {
     clearInterval(ui.examClockTick);
+    ui.examClockTick = null;
+    if (!sanitizeActiveExam()) return;
     const update = () => {
       const ex = state.activeExam;
-      if (!ex) return clearInterval(ui.examClockTick);
+      if (!ex) {
+        clearInterval(ui.examClockTick);
+        ui.examClockTick = null;
+        return;
+      }
       const left = Math.max(0, Math.ceil((ex.endAt - Date.now()) / 1000));
       $("examClock").textContent = formatSec(left);
       if (left <= 0) {
         clearInterval(ui.examClockTick);
+        ui.examClockTick = null;
         finishExam(true);
       }
     };
     update();
-    ui.examClockTick = setInterval(update, 1000);
+    if (state.activeExam) {
+      ui.examClockTick = setInterval(update, 1000);
+    }
   }
 
   function renderActiveExamQ() {
+    if (!sanitizeActiveExam()) {
+      renderExamArea();
+      return;
+    }
     const ex = state.activeExam;
-    if (!ex) return;
     const q = qById.get(ex.qIds[ex.idx]);
-    if (!q) return;
+    if (!q) {
+      renderExamArea();
+      return;
+    }
     const letters = ["A", "B", "C", "D", "E"];
     $("examDots").innerHTML = ex.qIds.map((id, i) => {
       const cls = ["q-dot"];
@@ -1398,7 +1758,10 @@
     $("examQText").textContent = q.q;
 
     const chosen = ex.answers[q.id] || [];
-    const order = ex.optOrders[q.id] || q.opts.map((_, i) => i);
+    const rawOrder = ex.optOrders[q.id];
+    const order = Array.isArray(rawOrder) && rawOrder.length === q.opts.length && rawOrder.every(i => Number.isInteger(i) && i >= 0 && i < q.opts.length)
+      ? rawOrder
+      : q.opts.map((_, i) => i);
     $("examOpts").innerHTML = order.map((origIdx, dispIdx) => `
       <button type="button" class="opt-btn ${chosen.includes(origIdx) ? "selected" : ""}" data-eopt="${origIdx}">
         <span class="opt-key">${letters[dispIdx]}</span>
@@ -1434,13 +1797,13 @@
     const elapsed = Math.max(1, Math.round((Date.now() - ex.startedAt) / 1000));
     let hits = 0;
     const validQuestions = ex.qIds.map(id => qById.get(id)).filter(Boolean);
-    const details = validQuestions.map(q => {
+    const details = validQuestions.map((q, idx) => {
       const expected = Array.isArray(q.ans) ? [...q.ans].sort((a, b) => a - b) : [q.ans];
-      const got = [...new Set(ex.answers[q.id] || [])].sort((a, b) => a - b);
+      const got = [...new Set((ex.answers[q.id] || []).filter(i => Number.isInteger(i) && i >= 0 && i < q.opts.length))].sort((a, b) => a - b);
       const ok = expected.length === got.length && expected.every((v, i) => v === got[i]);
       if (ok) hits++;
       recordOutcome(q, ok, true, true);
-      return { q, got, ok };
+      return { origNum: idx + 1, q, got, ok };
     });
     const total = details.length;
     const grade = total > 0 ? Number(((hits / total) * 10).toFixed(1)) : 0;
@@ -1465,6 +1828,7 @@
       : `Simulado corrigido! Nota ${grade.toFixed(1).replace(".", ",")} (+${bonusXp} XP)`);
     renderExamArea();
     renderChapterStats();
+    renderTrilha();
   }
 
   function renderExamResult() {
@@ -1485,10 +1849,11 @@
     const shown = ui.gabFilter === "wrong" ? r.details.filter(d => !d.ok) : r.details;
     $("resGabarito").innerHTML = shown.length ? shown.map((d, i) => {
       const myAns = d.got.length ? d.got.map(x => d.q.opts[x]).join("; ") : "Em branco";
+      const displayNum = Number.isInteger(d.origNum) ? d.origNum : i + 1;
       return `
         <div class="gabarito-item ${d.ok ? "ok" : "bad"}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
-            <strong>${i + 1}. ${escapeHtml(d.q.q)}</strong>
+            <strong>${displayNum}. ${escapeHtml(d.q.q)}</strong>
             <span class="chip ${d.ok ? "ok" : "bad"}">${d.ok ? "✓ Acertou" : "✗ Errou"}</span>
           </div>
           <div style="font-size:0.86rem;margin-bottom:3px;"><strong>Sua resposta:</strong> ${escapeHtml(myAns)}</div>
@@ -1500,21 +1865,71 @@
   }
 
   // Cronômetro Livre
+  function normalizeAndStartFreeTimer(allowPersist = true) {
+    if (!state.freeTimer || typeof state.freeTimer !== "object") {
+      state.freeTimer = { totalSec: 600, remainingSec: 600, endTime: null, running: false };
+    }
+    const ft = state.freeTimer;
+    let normalized = false;
+    if (!Number.isFinite(Number(ft.totalSec)) || Number(ft.totalSec) <= 0) {
+      ft.totalSec = 600;
+      normalized = true;
+    } else {
+      ft.totalSec = Math.floor(Number(ft.totalSec));
+    }
+    if (!Number.isFinite(Number(ft.remainingSec)) || Number(ft.remainingSec) < 0) {
+      ft.remainingSec = ft.totalSec;
+      normalized = true;
+    }
+    clearInterval(ui.freeTick);
+    ui.freeTick = null;
+    if (ft.running) {
+      if (!Number.isFinite(Number(ft.endTime))) {
+        ft.running = false;
+        ft.endTime = null;
+        normalized = true;
+      } else {
+        ft.endTime = Number(ft.endTime);
+        syncFreeClockUi();
+        if (ft.running) {
+          ui.freeTick = setInterval(syncFreeClockUi, 500);
+        }
+        return;
+      }
+    } else if (ft.endTime !== null) {
+      ft.endTime = null;
+      normalized = true;
+    }
+    syncFreeClockUi();
+    if (normalized && allowPersist) save();
+  }
+
   function syncFreeClockUi() {
     const ft = state.freeTimer;
-    if (ft.running && ft.endTime) {
-      ft.remainingSec = Math.max(0, Math.ceil((ft.endTime - Date.now()) / 1000));
-      if (ft.remainingSec <= 0) {
+    if (!ft) return;
+    if (ft.running) {
+      if (!Number.isFinite(Number(ft.endTime))) {
         ft.running = false;
         ft.endTime = null;
         clearInterval(ui.freeTick);
-        save();
-        playChime(state.soundOn);
-        toast("Cronômetro encerrado!");
+        ui.freeTick = null;
+      } else {
+        ft.remainingSec = Math.max(0, Math.ceil((Number(ft.endTime) - Date.now()) / 1000));
+        if (ft.remainingSec <= 0) {
+          ft.running = false;
+          ft.endTime = null;
+          clearInterval(ui.freeTick);
+          ui.freeTick = null;
+          save();
+          playChime(state.soundOn);
+          toast("Cronômetro encerrado!");
+        }
       }
     }
-    $("freeClock").textContent = formatSec(ft.remainingSec);
-    $("btnFreeToggle").textContent = ft.running ? "Pausar" : "Iniciar";
+    const clockEl = $("freeClock");
+    if (clockEl) clockEl.textContent = formatSec(Number(ft.remainingSec) || 0);
+    const toggleBtn = $("btnFreeToggle");
+    if (toggleBtn) toggleBtn.textContent = ft.running ? "Pausar" : "Iniciar";
     document.querySelectorAll("[data-preset]").forEach(b => {
       b.classList.toggle("active", Number(b.dataset.preset) === ft.totalSec);
     });
@@ -1534,6 +1949,8 @@
       $("weakAdvice").textContent = minPct < 100
         ? `Prioridade de revisão (${minPct}%): ${joinCaps(worst)}.`
         : "Excelente! 100% de acerto nos capítulos respondidos até agora.";
+    } else {
+      $("weakAdvice").textContent = "Responda algumas questões ou faça um simulado para ver seus pontos de atenção.";
     }
     $("chapterStatsBox").innerHTML = rows.map(r => `
       <div style="margin-bottom:10px;">
@@ -1660,16 +2077,74 @@
   }
 
   function refreshDiag() {
+    const auth = window.ArenaAuthDB;
+    const snap = auth && typeof auth.getState === "function" ? auth.getState() : null;
+    const logged = Boolean(snap && snap.user);
+    const syncLabel = snap ? formatSyncStatusLabel(snap.syncStatus) : "Local";
+    const email = logged ? (snap.user.email || "Conectado") : "";
+
+    const cloudEl = $("diagCloud");
+    const authEl = $("diagAuth");
+    const syncEl = $("diagSync");
+    if (cloudEl) cloudEl.textContent = logged ? `${email} • ${syncLabel}` : "Modo local";
+    if (authEl) authEl.textContent = logged ? `Conectado (${email})` : "Não conectado";
+    if (syncEl) syncEl.textContent = logged ? syncLabel : "Local";
+
     const netEl = $("diagNet");
-    if (netEl) netEl.textContent = navigator.onLine ? "Online" : "Offline";
+    if (netEl) {
+      const onlineTxt = navigator.onLine ? "Online" : "Offline";
+      if (!cloudEl && !authEl && !syncEl && logged) {
+        netEl.textContent = `${onlineTxt} • Nuvem (${syncLabel})`;
+        netEl.title = `Conta: ${email} • Sincronização: ${syncLabel}`;
+      } else {
+        netEl.textContent = onlineTxt;
+        netEl.title = logged
+          ? `Conta: ${email} • Sincronização: ${syncLabel}`
+          : "Modo local (sem conta conectada)";
+      }
+    }
+
     const sizeEl = $("diagSize");
     if (sizeEl) sizeEl.textContent = `${(Store.byteSize() / 1024).toFixed(1)} KB`;
+
     const swEl = $("diagSw");
     if (swEl) {
+      const seq = ++diagSwSeq;
       if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.getRegistration().then(reg => {
-          swEl.textContent = reg && reg.active ? "Ativo (v8.0)" : "Aguardando";
-        }).catch(() => { swEl.textContent = "Indisponível"; });
+        navigator.serviceWorker.getRegistration().then(async reg => {
+          if (seq !== diagSwSeq) return;
+          if (!reg) {
+            swEl.textContent = "Aguardando";
+            return;
+          }
+          if (reg.waiting) {
+            swEl.textContent = "Atualização pronta";
+            return;
+          }
+          if (reg.active) {
+            let label = "Ativo";
+            if ("caches" in window) {
+              try {
+                const keys = await caches.keys();
+                const versions = keys
+                  .filter(k => /arena|eliseu/i.test(k))
+                  .map(k => (k.match(/v(\d+(?:\.\d+)*)/i) || [])[0])
+                  .filter(Boolean)
+                  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+                if (versions.length) label = `Ativo (${versions[versions.length - 1]})`;
+              } catch (_) {}
+            }
+            if (seq === diagSwSeq) swEl.textContent = label;
+            return;
+          }
+          if (reg.installing) {
+            swEl.textContent = "Instalando…";
+            return;
+          }
+          swEl.textContent = "Aguardando";
+        }).catch(() => {
+          if (seq === diagSwSeq) swEl.textContent = "Indisponível";
+        });
       } else {
         swEl.textContent = "Não suportado";
       }
@@ -1700,13 +2175,15 @@
   function importBackupJson(txt) {
     try {
       const parsed = JSON.parse(txt);
-      state = Store.sanitizeState(parsed, validQIds, validCaps, SCHED_SAFE.length);
-      save();
-      applyReadingPrefs();
-      renderHero();
-      renderTrilha();
-      renderPlano();
-      toast("Backup importado e migrado para v8!");
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new Error("invalid_backup");
+      }
+      const nextState = Store.sanitizeState(parsed, validQIds, validCaps, SCHED_SAFE.length);
+      applyLoadedState(nextState, {
+        persist: true,
+        notify: true,
+        toastMsg: "Backup importado e migrado para v8!"
+      });
     } catch (_) {
       toast("Arquivo ou texto de backup inválido.");
     }
@@ -1719,7 +2196,7 @@
     a.href = url;
     a.download = `arena-eliseu-backup-${todayKey()}.json`;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     toast("Backup .JSON baixado!");
   }
 
@@ -1754,17 +2231,20 @@
             waitingWorker = reg.waiting;
             if (updateBar) updateBar.classList.remove("hidden");
           }
+          refreshDiag();
           reg.addEventListener("updatefound", () => {
             const nw = reg.installing;
             if (!nw) return;
+            refreshDiag();
             nw.addEventListener("statechange", () => {
               if (nw.state === "installed" && navigator.serviceWorker.controller) {
                 waitingWorker = nw;
                 if (updateBar) updateBar.classList.remove("hidden");
               }
+              refreshDiag();
             });
           });
-        }).catch(() => {});
+        }).catch(() => { refreshDiag(); });
 
         let refreshing = false;
         navigator.serviceWorker.addEventListener("controllerchange", () => {
@@ -1863,8 +2343,20 @@
     document.querySelectorAll("[data-qmode]").forEach(b => {
       b.addEventListener("click", () => { ui.qMode = b.dataset.qmode; renderQuizMode(); });
     });
-    $("chapterFilter").addEventListener("change", e => { ui.chapterFilter = e.target.value; rebuildQuizQueues(); renderQuizMode(); });
-    $("typeFilter").addEventListener("change", e => { ui.typeFilter = e.target.value; rebuildQuizQueues(); renderQuizMode(); });
+    $("chapterFilter").addEventListener("change", e => {
+      ui.chapterFilter = e.target.value;
+      ui.mcCustomMode = false;
+      ui.mcIdx = 0; ui.shortIdx = 0; ui.cardIdx = 0;
+      rebuildQuizQueues();
+      renderQuizMode();
+    });
+    $("typeFilter").addEventListener("change", e => {
+      ui.typeFilter = e.target.value;
+      ui.mcCustomMode = false;
+      ui.mcIdx = 0;
+      rebuildQuizQueues(false, { mcOnly: true });
+      renderQuizMode();
+    });
     $("chkShuffleOpts").addEventListener("change", e => {
       state.shuffleOpts = e.target.checked;
       ui.mcOptOrder = {};
@@ -1873,7 +2365,7 @@
       renderMc();
     });
     $("btnShuffleQueue").addEventListener("click", () => {
-      if (ui.qMode === "mc") { ui.mcQueue = shuffle(ui.mcQueue); ui.mcIdx = 0; renderMc(); }
+      if (ui.qMode === "mc") { ui.mcQueue = shuffle(ui.mcQueue); ui.mcIdx = 0; ui.mcPendingMs = []; renderMc(); }
       else if (ui.qMode === "short") { ui.shortQueue = shuffle(ui.shortQueue); ui.shortIdx = 0; renderShort(); }
       else { ui.cardQueue = shuffle(ui.cardQueue); ui.cardIdx = 0; renderCard(true); }
       toast("Ordem embaralhada!");
@@ -1905,7 +2397,8 @@
     document.querySelectorAll("[data-cardsrc]").forEach(b => {
       b.addEventListener("click", () => {
         ui.cardSrc = b.dataset.cardsrc;
-        rebuildQuizQueues();
+        ui.cardIdx = 0;
+        rebuildQuizQueues(false, { cardsOnly: true });
         renderCard(true);
       });
     });
@@ -1926,12 +2419,24 @@
     // Jogos
     document.querySelectorAll("[data-gmode]").forEach(b => {
       b.addEventListener("click", () => {
-        ui.gameMode = b.dataset.gmode;
+        const nextMode = b.dataset.gmode;
+        if (ui.gameMode === "pairs" && nextMode !== "pairs") pausePairClock();
+        ui.gameMode = nextMode;
         document.querySelectorAll("[data-gmode]").forEach(x => x.classList.toggle("active", x === b));
         $("gamePairsPane").classList.toggle("hidden", ui.gameMode !== "pairs");
         $("gameChronoPane").classList.toggle("hidden", ui.gameMode !== "chrono");
-        if (ui.gameMode === "pairs") initPairRound(ui.pairRound, false);
-        else initChronoRound(ui.chronoRound);
+        if (ui.gameMode === "pairs") {
+          const expectedLen = (PAIRS_SAFE[ui.pairRound] || []).length;
+          if (!expectedLen || ui.pairLeftOrder.length !== expectedLen) {
+            initPairRound(ui.pairRound, false);
+          } else {
+            renderPairBoard();
+            resumePairClockIfActive();
+          }
+        } else {
+          if (!ui.chronoOrder.length) initChronoRound(ui.chronoRound);
+          else renderChrono();
+        }
       });
     });
     $("btnPairRestart").addEventListener("click", () => initPairRound(ui.pairRound, true));
@@ -1951,7 +2456,7 @@
       });
     });
     $("btnStartExam").addEventListener("click", startNewExam);
-    $("btnResumeExam").addEventListener("click", renderExamArea);
+    $("btnResumeExam").addEventListener("click", () => { ui.provaMode = "exam"; renderExamArea(); });
     $("btnExamFlag").addEventListener("click", () => {
       const ex = state.activeExam;
       if (!ex) return;
@@ -1963,6 +2468,7 @@
     $("btnExamPrev").addEventListener("click", () => { const ex = state.activeExam; if (ex && ex.idx > 0) { ex.idx--; save(); renderActiveExamQ(); } });
     $("btnExamNext").addEventListener("click", () => { const ex = state.activeExam; if (ex && ex.idx < ex.qIds.length - 1) { ex.idx++; save(); renderActiveExamQ(); } });
     $("btnExamFinish").addEventListener("click", () => {
+      if (!state.activeExam) return;
       if (window.confirm("Entregar e corrigir o simulado agora?")) finishExam(false);
     });
     $("btnNewExam").addEventListener("click", () => { ui.examResult = null; renderExamArea(); });
@@ -1982,19 +2488,27 @@
     document.querySelectorAll("[data-preset]").forEach(b => {
       b.addEventListener("click", () => {
         const sec = Number(b.dataset.preset);
+        if (!Number.isFinite(sec) || sec <= 0) return;
         state.freeTimer = { totalSec: sec, remainingSec: sec, endTime: null, running: false };
         clearInterval(ui.freeTick);
+        ui.freeTick = null;
         save(); syncFreeClockUi();
       });
     });
     $("btnFreeToggle").addEventListener("click", () => {
       const ft = state.freeTimer;
       if (ft.running) {
-        ft.remainingSec = Math.max(0, Math.ceil((ft.endTime - Date.now()) / 1000));
-        ft.running = false; ft.endTime = null; clearInterval(ui.freeTick);
+        ft.remainingSec = Number.isFinite(Number(ft.endTime))
+          ? Math.max(0, Math.ceil((Number(ft.endTime) - Date.now()) / 1000))
+          : Math.max(0, Number(ft.remainingSec) || ft.totalSec);
+        ft.running = false; ft.endTime = null;
+        clearInterval(ui.freeTick);
+        ui.freeTick = null;
       } else {
-        if (ft.remainingSec <= 0) ft.remainingSec = ft.totalSec;
-        ft.running = true; ft.endTime = Date.now() + ft.remainingSec * 1000;
+        if ((Number(ft.remainingSec) || 0) <= 0) ft.remainingSec = ft.totalSec;
+        ft.running = true;
+        ft.endTime = Date.now() + Number(ft.remainingSec) * 1000;
+        clearInterval(ui.freeTick);
         ui.freeTick = setInterval(syncFreeClockUi, 500);
       }
       save(); syncFreeClockUi();
@@ -2003,6 +2517,7 @@
       state.freeTimer.remainingSec = state.freeTimer.totalSec;
       state.freeTimer.running = false; state.freeTimer.endTime = null;
       clearInterval(ui.freeTick);
+      ui.freeTick = null;
       save(); syncFreeClockUi();
     });
 
@@ -2011,11 +2526,15 @@
     $("btnTrainErrors").addEventListener("click", () => {
       const errQs = state.errors.map(id => qById.get(id)).filter(q => q && (ui.errCap === "all" || String(q.cap) === ui.errCap));
       if (!errQs.length) return;
+      if (!ui.quizInitialized) rebuildQuizQueues(false, { skipMc: true });
       ui.qMode = "mc";
+      ui.mcCustomMode = true;
       ui.mcQueue = shuffle(errQs);
       ui.mcIdx = 0;
       ui.mcAnswered = {};
-      switchTab("quiz");
+      ui.mcPendingMs = [];
+      ui.mcOptOrder = {};
+      switchTab("quiz", { preserveQuizQueue: true });
       toast(`Treinando ${errQs.length} questão(ões) do Caderno de Erros!`);
     });
 
@@ -2027,6 +2546,7 @@
     $("prefVibrate").addEventListener("change", e => { state.vibrateOn = e.target.checked; save(); });
     $("prefShuffle").addEventListener("change", e => {
       state.shuffleOpts = e.target.checked; ui.mcOptOrder = {}; save(); applyReadingPrefs();
+      if (ui.tab === "quiz" && ui.qMode === "mc") renderMc();
     });
 
     // Backup
@@ -2034,7 +2554,7 @@
     $("btnPasteBackup").addEventListener("click", pasteBackup);
     $("btnExportJson").addEventListener("click", exportBackupFile);
     $("importJsonInput").addEventListener("change", e => {
-      const file = e.target.files[0];
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => importBackupJson(String(reader.result || ""));
@@ -2043,12 +2563,32 @@
     });
     $("btnResetAll").addEventListener("click", () => {
       if (!window.confirm("Apagar todo o progresso salvo neste dispositivo? Faça um backup antes se desejar.")) return;
+      const auth = window.ArenaAuthDB;
+      const snap = auth && typeof auth.getState === "function" ? auth.getState() : null;
+      const syncResetToCloud = Boolean(snap && snap.user) && window.confirm(
+        "Conta conectada à nuvem (Supabase). Deseja zerar também o progresso salvo na nuvem?\n\nOK = zerar neste dispositivo e na nuvem.\nCancelar = zerar apenas neste dispositivo agora."
+      );
+      stopAllTimers();
       Store.clear();
       state = Store.defaultState();
-      ui.mcAnswered = {}; ui.examResult = null;
+      resetVolatileUi({ clearDailyChrono: true });
+      lastPersistedFp = stateFingerprint(state);
       applyReadingPrefs();
-      renderHero(); renderTrilha(); renderPlano(); renderErrors(); renderChapterStats();
-      toast("Progresso resetado.");
+      normalizeAndStartFreeTimer(false);
+      rebuildQuizQueues();
+      renderHero(); renderTrilha(); renderPlano(); renderErrors(); renderChapterStats(); renderExamArea();
+      if (ui.tab === "quiz") renderQuizMode();
+      else if (ui.tab === "jogo") {
+        if (ui.gameMode === "pairs") initPairRound(0, false);
+        else initChronoRound(0);
+      }
+      if (syncResetToCloud) {
+        save();
+        toast("Progresso resetado neste dispositivo e enviado para a nuvem.");
+      } else {
+        refreshDiag();
+        toast("Progresso resetado neste dispositivo.");
+      }
     });
 
     // Atualização SW
@@ -2062,6 +2602,7 @@
         await reg.update();
         if (reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
         else toast("Você já está na versão mais recente!");
+        refreshDiag();
       } else {
         window.location.reload();
       }
@@ -2104,7 +2645,13 @@
     renderContexto();
     updateCountdown();
     setInterval(updateCountdown, 30000);
-    if (state.freeTimer.running) ui.freeTick = setInterval(syncFreeClockUi, 500);
+    normalizeAndStartFreeTimer(false);
+    capturePersistedFp();
+
+    window.ArenaApp = {
+      reloadFromStorage,
+      refreshDiag
+    };
 
     bindEvents();
     bindCloudAuthSync();

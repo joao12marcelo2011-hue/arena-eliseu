@@ -1,9 +1,10 @@
-const CACHE_NAME = "arena-eliseu-v8.0.1";
+const CACHE_NAME = "arena-eliseu-v8.2";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./css/estilo.css",
+  "./css/melhorias-arena-v8.2.css",
   "./js/utils.js",
   "./js/dados-eliseu.js",
   "./js/questoes.js",
@@ -11,6 +12,7 @@ const CORE_ASSETS = [
   "./js/storage.js",
   "./js/cloud-config.js",
   "./js/auth-db.js",
+  "./js/ui-motion-arena-v8.2.js",
   "./js/app.js",
   "./manifest.webmanifest",
   "./icon.svg",
@@ -66,14 +68,14 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match("./index.html"))
+        .catch(() => caches.match("./index.html", { ignoreSearch: true }))
     );
     return;
   }
 
-  // Assets estáticos: cache-first com atualização em segundo plano
+  // Assets estáticos: cache-first com atualização em segundo plano (ignoreSearch evita falha com ?v=8.2)
   event.respondWith(
-    caches.match(request).then((cached) => {
+    caches.match(request, { ignoreSearch: true }).then((cached) => {
       const networkFetch = fetch(request)
         .then((response) => {
           if (response && response.status === 200) {

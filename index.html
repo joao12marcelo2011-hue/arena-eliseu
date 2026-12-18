@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self';">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 
   <title>Arena Eliseu — Atlas Bíblico, Milagres e Vestibular Bíblico 2027 (2 Reis 2–9)</title>
   <meta name="description" content="Plataforma bíblica editorial sobre a vida, o ministério e os milagres do profeta Eliseu (2 Reis 2–9): linha do tempo interativa, mapa geográfico, estudo dos milagres, Elias × Eliseu, glossário hebraico, flashcards SRS, jogo e simulado cronometrado PWA.">
@@ -11,6 +14,7 @@
   <meta name="author" content="Arena Eliseu — Projeto Editorial Educacional">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0c0f14" id="metaThemeColor">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Arena Eliseu">
@@ -29,12 +33,15 @@
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://joao12marcelo2011-hue.github.io/arena-eliseu/">
   <meta name="twitter:title" content="Arena Eliseu — Atlas Bíblico &amp; Vestibular 2027">
   <meta name="twitter:description" content="Estudo completo de 2 Reis 2–9 com linha do tempo, mapa, milagres, Elias × Eliseu, quiz, jogo e simulado PWA.">
   <meta name="twitter:image" content="https://joao12marcelo2011-hue.github.io/arena-eliseu/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Arena Eliseu — Plataforma Bíblica Editorial sobre 2 Reis 2–9">
 
-  <!-- Canonical -->
+  <!-- Canonical & Idioma -->
   <link rel="canonical" href="https://joao12marcelo2011-hue.github.io/arena-eliseu/">
+  <link rel="alternate" hreflang="pt-BR" href="https://joao12marcelo2011-hue.github.io/arena-eliseu/">
 
   <!-- PWA & Ícones -->
   <link rel="manifest" href="./manifest.webmanifest">
@@ -42,12 +49,14 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
 
-  <!-- Tipografia editorial opcional (não-bloqueante; degrada suavemente offline) -->
+  <!-- Estilo local prioritário (evita atraso de primeiro paint offline) -->
+  <link rel="preload" href="./css/estilo.css" as="style">
+  <link rel="stylesheet" href="./css/estilo.css">
+
+  <!-- Tipografia editorial opcional (degrada suavemente offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="./css/estilo.css">
 
   <!-- Dados Estruturados JSON-LD (SEO orgânico) -->
   <script type="application/ld+json">
@@ -58,11 +67,22 @@
         "@type": "WebApplication",
         "name": "Arena Eliseu",
         "alternateName": "Atlas Bíblico & Vestibular Bíblico 2027",
+        "url": "https://joao12marcelo2011-hue.github.io/arena-eliseu/",
         "applicationCategory": "EducationalApplication",
+        "learningResourceType": "Study Guide, Quiz, Flashcards, Interactive Map",
         "operatingSystem": "Web, Android, iOS",
         "inLanguage": "pt-BR",
-        "description": "Plataforma bíblica editorial sobre a vida, o ministério e os milagres do profeta Eliseu (2 Reis 2–9) com estudo histórico, mapa, linha do tempo, glossário hebraico, flashcards SRS e simulado cronometrado offline.",
         "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        },
+        "description": "Plataforma bíblica editorial sobre a vida, o ministério e os milagres do profeta Eliseu (2 Reis 2–9) com estudo histórico, mapa, linha do tempo, glossário hebraico, flashcards SRS e simulado cronometrado offline.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Arena Eliseu — Projeto Editorial Educacional"
+        },
         "about": {
           "@type": "Person",
           "name": "Eliseu",
@@ -128,11 +148,11 @@
           <span class="brand-sub">Atlas Bíblico • 2 Reis 2–9</span>
         </span>
       </a>
-      <div class="top-controls" aria-label="Controles de leitura e compartilhamento">
-        <button type="button" class="icon-btn" id="btnFontDec" title="Diminuir fonte" aria-label="Diminuir tamanho do texto">A−</button>
-        <button type="button" class="icon-btn" id="btnFontInc" title="Aumentar fonte" aria-label="Aumentar tamanho do texto">A+</button>
-        <button type="button" class="icon-btn" id="btnFontToggle" title="Alternar fonte Serif/Sans" aria-label="Alternar fonte de leitura">Aa</button>
-        <button type="button" class="icon-btn" id="btnThemeToggle" title="Alternar tema Escuro/Pergaminho" aria-label="Alternar tema claro ou escuro">☀</button>
+      <div class="top-controls" role="toolbar" aria-label="Controles de leitura e compartilhamento">
+        <button type="button" class="icon-btn" id="btnFontDec" title="Diminuir fonte" aria-label="Diminuir tamanho do texto"><span aria-hidden="true">A−</span></button>
+        <button type="button" class="icon-btn" id="btnFontInc" title="Aumentar fonte" aria-label="Aumentar tamanho do texto"><span aria-hidden="true">A+</span></button>
+        <button type="button" class="icon-btn" id="btnFontToggle" title="Alternar fonte Serif/Sans" aria-label="Alternar fonte de leitura"><span aria-hidden="true">Aa</span></button>
+        <button type="button" class="icon-btn" id="btnThemeToggle" title="Alternar tema Escuro/Pergaminho" aria-label="Alternar tema claro ou escuro"><span aria-hidden="true">☀</span></button>
         <button type="button" class="icon-btn" id="btnAccount" title="Conta e sincronização" aria-label="Abrir conta">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
@@ -227,8 +247,14 @@
     </nav>
 
     <main id="mainContent">
+      <noscript>
+        <div class="card" role="alert">
+          <strong>JavaScript necessário:</strong> ative o JavaScript no navegador para carregar o Atlas interativo, o quiz, os flashcards SRS e o simulado cronometrado da Arena Eliseu.
+        </div>
+      </noscript>
+
       <!-- ==================== TAB 1: ATLAS & ENCICLOPÉDIA ==================== -->
-      <section id="tab-trilha" role="tabpanel" aria-labelledby="nav-trilha">
+      <section id="tab-trilha" role="tabpanel" aria-labelledby="nav-trilha" tabindex="0">
         <!-- Pesquisa Global Interna -->
         <div class="card card-gold">
           <div class="card-head">
@@ -240,10 +266,10 @@
           </div>
           <div class="search-row">
             <label for="globalSearch" class="sr-only">Pesquisar em toda a plataforma</label>
-            <input type="search" id="globalSearch" placeholder="Pesquisar: Dotã, sal, Naamã, pi shnayim, Estela de Mesa, Hazael…" autocomplete="off">
+            <input type="search" id="globalSearch" placeholder="Pesquisar: Dotã, sal, Naamã, pi shnayim, Estela de Mesa, Hazael…" autocomplete="off" enterkeyhint="search">
             <button type="button" class="btn btn-sm" id="btnClearSearch">Limpar</button>
           </div>
-          <div id="searchResults" class="search-results hidden" aria-live="polite"></div>
+          <div id="searchResults" class="search-results hidden" aria-live="polite" aria-atomic="true"></div>
         </div>
 
         <!-- Sub-navegação Editorial -->
@@ -278,7 +304,7 @@
                 <h3>Linha do Tempo da Vida de Eliseu</h3>
                 <p class="section-lead">Do chamado em 1 Reis 19 ao episódio póstumo em 2 Reis 13, destacando o recorte do Vestibular (2 Rs 2–9).</p>
               </div>
-              <div class="btn-row">
+              <div class="btn-row" role="group" aria-label="Filtrar linha do tempo">
                 <button type="button" class="seg-btn active" data-tl-filter="all">Todos (18)</button>
                 <button type="button" class="seg-btn" data-tl-filter="scope">Foco 2 Rs 2–9</button>
                 <button type="button" class="seg-btn" data-tl-filter="ctx">Complementares</button>
@@ -300,7 +326,10 @@
             </div>
             <div class="map-layout">
               <div class="map-frame">
-                <svg viewBox="0 0 360 410" class="map-svg" role="img" aria-label="Mapa esquemático dos lugares do ministério de Eliseu" id="eliseuMapSvg">
+                <svg viewBox="0 0 360 410" class="map-svg" role="img" aria-labelledby="mapSvgTitle mapSvgDesc" id="eliseuMapSvg">
+                  <title id="mapSvgTitle">Mapa esquemático do ministério de Eliseu</title>
+                  <desc id="mapSvgDesc">Ilustração geográfica simplificada mostrando o Mar Mediterrâneo, Mar da Galileia, Rio Jordão, Mar Morto, Israel, Arã, Moabe, Judá e a rota final de Elias e Eliseu.</desc>
+
                   <!-- Mar Mediterrâneo -->
                   <path d="M0 0 L108 0 Q96 76 92 122 Q70 184 52 270 Q34 330 22 410 L0 410 Z" fill="var(--map-water)" opacity="0.65"/>
                   <text x="16" y="210" fill="var(--text-soft)" font-size="11" opacity="0.72" transform="rotate(-82 16 210)" font-family="Georgia, serif">MAR MEDITERRÂNEO</text>
@@ -360,7 +389,7 @@
               <span class="chip gold" id="miracleCountChip">15 estudos</span>
             </div>
             <div class="hebrew-inline" id="miracleCountCaveat" style="margin-bottom:12px;"></div>
-            <div class="subrail" id="miracleFilters"></div>
+            <div class="subrail" id="miracleFilters" role="group" aria-label="Filtrar milagres"></div>
             <div class="grid-2" id="miraclesGrid"></div>
           </div>
         </div>
@@ -388,7 +417,7 @@
               </table>
             </div>
             <div class="hebrew-inline" style="margin-top:12px;">
-              <strong>Porção dobrada (<span class="hebrew-glyph">פִּי שְׁנַיִם</span> — <em>pi shnayim</em>):</strong> em <button type="button" class="ref-chip" data-open-ref="Dt 21:17">Dt 21:17</button>, designava a parte dupla da herança reservada ao filho primogênito. Assim, em <button type="button" class="ref-chip" data-open-ref="2 Rs 2:9–18">2 Rs 2:9</button>, Eliseu pede a confirmação de que herdaria a liderança espiritual do ministério de Elias.
+              <strong>Porção dobrada (<span class="hebrew-glyph" lang="he" dir="rtl">פִּי שְׁנַיִם</span> — <em>pi shnayim</em>):</strong> em <button type="button" class="ref-chip" data-open-ref="Dt 21:17">Dt 21:17</button>, designava a parte dupla da herança reservada ao filho primogênito. Assim, em <button type="button" class="ref-chip" data-open-ref="2 Rs 2:9–18">2 Rs 2:9</button>, Eliseu pede a confirmação de que herdaria a liderança espiritual do ministério de Elias.
             </div>
           </div>
         </div>
@@ -402,7 +431,7 @@
                 <p class="section-lead">Profetas, reis, discípulos, mulheres de fé e líderes estrangeiros no ciclo de Eliseu.</p>
               </div>
             </div>
-            <div class="subrail" id="charFilters"></div>
+            <div class="subrail" id="charFilters" role="group" aria-label="Filtrar personagens"></div>
             <div class="grid-2" id="charsGrid"></div>
           </div>
         </div>
@@ -418,9 +447,9 @@
             </div>
             <div class="search-row" style="margin-bottom:10px;">
               <label for="glossarySearch" class="sr-only">Filtrar glossário</label>
-              <input type="search" id="glossarySearch" placeholder="Filtrar termo ou transliteração (ex.: tzara'at, siclo, Estela…)">
+              <input type="search" id="glossarySearch" placeholder="Filtrar termo ou transliteração (ex.: tzara'at, siclo, Estela…)" autocomplete="off" enterkeyhint="search">
             </div>
-            <div class="subrail" id="glossaryFilters"></div>
+            <div class="subrail" id="glossaryFilters" role="group" aria-label="Filtrar categorias do glossário"></div>
             <div class="grid-2" id="glossaryGrid"></div>
           </div>
         </div>
@@ -440,7 +469,7 @@
       </section>
 
       <!-- ==================== TAB 2: QUIZ, CURTA & CARDS ==================== -->
-      <section id="tab-quiz" class="hidden" role="tabpanel" aria-labelledby="nav-quiz">
+      <section id="tab-quiz" class="hidden" role="tabpanel" aria-labelledby="nav-quiz" tabindex="0">
         <div class="card">
           <div class="card-head">
             <div>
@@ -490,7 +519,7 @@
             <div class="btn-row" style="margin-top:12px;">
               <button type="button" class="btn btn-primary hidden" id="btnMcConfirmMs">Confirmar seleção</button>
             </div>
-            <div id="mcFeedback" class="feedback-box hidden" aria-live="polite"></div>
+            <div id="mcFeedback" class="feedback-box hidden" aria-live="polite" aria-atomic="true"></div>
             <div class="btn-row" style="margin-top:14px;justify-content:space-between;">
               <button type="button" class="btn" id="btnMcPrev">Anterior</button>
               <button type="button" class="btn btn-primary" id="btnMcNext">Próxima</button>
@@ -503,18 +532,18 @@
               <div class="btn-row" id="shortMeta"></div>
               <span class="muted" id="shortCounter">0 / 0</span>
             </div>
-            <p class="muted" style="margin-top:0;font-size:0.86rem;">Digite a resposta curta (1–3 palavras ou número) sem olhar alternativas — tolerância leve a erros de digitação.</p>
+            <p class="muted" id="shortHelp" style="margin-top:0;font-size:0.86rem;">Digite a resposta curta (1–3 palavras ou número) sem olhar alternativas — tolerância leve a erros de digitação.</p>
             <div class="quiz-q" id="shortQuestion"></div>
             <form id="shortForm" class="search-row" autocomplete="off">
               <label for="shortInput" class="sr-only">Sua resposta curta</label>
-              <input type="text" id="shortInput" placeholder="Sua resposta…">
+              <input type="text" id="shortInput" placeholder="Sua resposta…" aria-describedby="shortHelp" enterkeyhint="send" autocorrect="off" spellcheck="false">
               <button type="submit" class="btn btn-primary">Verificar</button>
             </form>
             <div class="btn-row" style="margin-top:10px;">
               <button type="button" class="btn btn-sm" id="btnShortHint">Dica</button>
               <button type="button" class="btn btn-sm" id="btnShortReveal">Revelar resposta</button>
             </div>
-            <div id="shortFeedback" class="feedback-box hidden" aria-live="polite"></div>
+            <div id="shortFeedback" class="feedback-box hidden" aria-live="polite" aria-atomic="true"></div>
             <div class="btn-row" style="margin-top:14px;justify-content:space-between;">
               <button type="button" class="btn" id="btnShortPrev">Anterior</button>
               <button type="button" class="btn btn-primary" id="btnShortNext">Próximo desafio</button>
@@ -524,7 +553,7 @@
           <!-- Painel Flashcards SRS -->
           <div id="panelCards" class="hidden">
             <div class="quiz-head">
-              <div class="btn-row">
+              <div class="btn-row" role="group" aria-label="Origem dos flashcards">
                 <button type="button" class="seg-btn active" data-cardsrc="fast" id="cardSrcFast">Cards rápidos</button>
                 <button type="button" class="seg-btn" data-cardsrc="quiz" id="cardSrcQuiz">Do Quiz</button>
               </div>
@@ -561,14 +590,14 @@
       </section>
 
       <!-- ==================== TAB 3: JOGO ==================== -->
-      <section id="tab-jogo" class="hidden" role="tabpanel" aria-labelledby="nav-jogo">
+      <section id="tab-jogo" class="hidden" role="tabpanel" aria-labelledby="nav-jogo" tabindex="0">
         <div class="card">
           <div class="card-head">
             <div>
               <h2>Jogos de Fixação</h2>
               <p class="section-lead">Ligue fatos aos capítulos corretos ou organize os acontecimentos de 2 Reis 2–9 na ordem bíblica.</p>
             </div>
-            <div class="btn-row">
+            <div class="btn-row" role="group" aria-label="Modo de jogo">
               <button type="button" class="seg-btn active" data-gmode="pairs">Fato × Capítulo</button>
               <button type="button" class="seg-btn" data-gmode="chrono">Ordem Cronológica</button>
             </div>
@@ -581,7 +610,7 @@
                 <span class="chip gold" id="pairRoundChip">Rodada 1 / 5</span>
                 <span class="chip" id="pairScoreChip">Pares: 0/6</span>
                 <span class="chip" id="pairErrChip">Erros: 0</span>
-                <span class="chip teal" id="pairTimerChip">00:00</span>
+                <span class="chip teal" id="pairTimerChip" aria-live="off">00:00</span>
               </div>
               <span class="muted" id="pairBestChip">Recorde: —</span>
             </div>
@@ -602,7 +631,7 @@
               <span class="chip gold" id="chronoRoundChip">Rodada 1 / 3</span>
             </div>
             <div class="chrono-list" id="chronoList"></div>
-            <div id="chronoFeedback" class="feedback-box hidden" aria-live="polite"></div>
+            <div id="chronoFeedback" class="feedback-box hidden" aria-live="polite" aria-atomic="true"></div>
             <div class="btn-row" style="justify-content:space-between;margin-top:12px;">
               <button type="button" class="btn" id="btnChronoShuffle">Embaralhar</button>
               <div class="btn-row">
@@ -615,14 +644,14 @@
       </section>
 
       <!-- ==================== TAB 4: PROVA & SIMULADO ==================== -->
-      <section id="tab-prova" class="hidden" role="tabpanel" aria-labelledby="nav-prova">
+      <section id="tab-prova" class="hidden" role="tabpanel" aria-labelledby="nav-prova" tabindex="0">
         <div class="card">
           <div class="card-head">
             <div>
               <h2>Simulado &amp; Cronômetro</h2>
               <p class="section-lead">Simule o tempo real da prova (sem gabarito imediato) e acompanhe seu domínio por capítulo.</p>
             </div>
-            <div class="btn-row">
+            <div class="btn-row" role="group" aria-label="Modo de prova">
               <button type="button" class="seg-btn active" data-pmode="exam">Simulado com nota</button>
               <button type="button" class="seg-btn" data-pmode="timer">Cronômetro livre</button>
             </div>
@@ -632,7 +661,7 @@
           <div id="paneExam">
             <div id="examSetup">
               <p class="muted">Escolha o tamanho do simulado. O tempo limite é proporcional (1,5 min por questão) e o resultado traz gabarito comentado com filtro de erros.</p>
-              <div class="btn-row" style="margin:12px 0;" id="examSizeBtns">
+              <div class="btn-row" style="margin:12px 0;" id="examSizeBtns" role="group" aria-label="Tamanho do simulado">
                 <button type="button" class="seg-btn active" data-esize="10">10 questões (15 min)</button>
                 <button type="button" class="seg-btn" data-esize="20">20 questões (30 min)</button>
                 <button type="button" class="seg-btn" data-esize="30">30 questões (45 min)</button>
@@ -645,7 +674,7 @@
 
             <div id="examActive" class="hidden">
               <div class="quiz-head">
-                <span class="timer-display" id="examClock" style="font-size:1.65rem;">15:00</span>
+                <span class="timer-display" id="examClock" aria-live="off" style="font-size:1.65rem;">15:00</span>
                 <button type="button" class="btn btn-sm" id="btnExamFlag">Marcar p/ revisar</button>
               </div>
               <div class="q-dots" id="examDots"></div>
@@ -688,7 +717,7 @@
               </div>
               <div class="quiz-head">
                 <h3>Gabarito comentado</h3>
-                <div class="btn-row">
+                <div class="btn-row" role="group" aria-label="Filtrar gabarito">
                   <button type="button" class="seg-btn active" data-gabfilter="all">Todas</button>
                   <button type="button" class="seg-btn" data-gabfilter="wrong">Só erros</button>
                 </div>
@@ -700,8 +729,8 @@
           <!-- Cronômetro Livre -->
           <div id="paneTimer" class="hidden" style="text-align:center;">
             <p class="muted">Simule a leitura ou a duração oficial de 1 hora do Vestibular Bíblico 2027.</p>
-            <div class="timer-display" id="freeClock" style="margin:12px 0;">60:00</div>
-            <div class="btn-row" style="justify-content:center;margin-bottom:12px;">
+            <div class="timer-display" id="freeClock" aria-live="off" style="margin:12px 0;">60:00</div>
+            <div class="btn-row" role="group" aria-label="Atalhos de duração" style="justify-content:center;margin-bottom:12px;">
               <button type="button" class="seg-btn" data-preset="1800">30 min</button>
               <button type="button" class="seg-btn" data-preset="2700">45 min</button>
               <button type="button" class="seg-btn active" data-preset="3600">60 min (Oficial)</button>
@@ -727,7 +756,7 @@
       </section>
 
       <!-- ==================== TAB 5: CADERNO DE ERROS ==================== -->
-      <section id="tab-erros" class="hidden" role="tabpanel" aria-labelledby="nav-erros">
+      <section id="tab-erros" class="hidden" role="tabpanel" aria-labelledby="nav-erros" tabindex="0">
         <div class="card">
           <div class="card-head">
             <div>
@@ -748,7 +777,7 @@
       </section>
 
       <!-- ==================== TAB 6: PLANO, PREFERÊNCIAS & PWA ==================== -->
-      <section id="tab-plano" class="hidden" role="tabpanel" aria-labelledby="nav-plano">
+      <section id="tab-plano" class="hidden" role="tabpanel" aria-labelledby="nav-plano" tabindex="0">
         <div class="card">
           <div class="card-head">
             <div>
@@ -826,7 +855,7 @@
 
         <div class="card">
           <h3>Backup do progresso</h3>
-          <p class="section-lead" style="margin-bottom:10px;">Schema v7 — totalmente compatível com backups antigos (v6 ou anteriores). No celular, Copiar / Colar é mais rápido.</p>
+          <p class="section-lead" style="margin-bottom:10px;">Schema v7 — compatível com backups antigos (v6, v7 e v8). No celular, Copiar / Colar é mais rápido.</p>
           <div class="btn-row">
             <button type="button" class="btn btn-sm" id="btnCopyBackup">Copiar backup</button>
             <button type="button" class="btn btn-sm" id="btnPasteBackup">Colar backup</button>
@@ -842,7 +871,7 @@
         <div class="card">
           <h3>Diagnóstico do App (PWA)</h3>
           <div class="diag-grid">
-            <div class="diag-box"><span>Versão</span><strong>v7.0 Editorial</strong></div>
+            <div class="diag-box"><span>Versão</span><strong>v8.0 Editorial</strong></div>
             <div class="diag-box"><span>Rede</span><strong id="diagNet">Online</strong></div>
             <div class="diag-box"><span>Dados locais</span><strong id="diagSize">0 KB</strong></div>
             <div class="diag-box"><span>Cache Offline</span><strong id="diagSw">Verificando…</strong></div>
@@ -858,20 +887,20 @@
     </main>
 
     <footer class="site-footer">
-      <p><strong>Arena Eliseu v7.0</strong> — Plataforma bíblica editorial sobre 2 Reis 2–9 &amp; preparação para o Vestibular Bíblico 2027 (IEADPE Área 19).</p>
+      <p><strong>Arena Eliseu v8.0</strong> — Plataforma bíblica editorial sobre 2 Reis 2–9 &amp; preparação para o Vestibular Bíblico 2027 (IEADPE Área 19).</p>
       <p>Sem rastreadores intrusivos, sem anúncios, 100% offline-ready e respeitoso à privacidade local do estudante.</p>
     </footer>
   </div>
 
   <!-- Modal Editorial de Estudo Individual (Milagre) -->
   <div id="modalMiracle" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="miracleModalTitle">
-    <div class="modal-sheet">
+    <div class="modal-sheet" tabindex="-1">
       <div class="card-head">
         <div>
           <span class="kicker" id="miracleModalKicker">Milagre</span>
           <h2 id="miracleModalTitle" style="margin-top:6px;"></h2>
         </div>
-        <button type="button" class="icon-btn" id="btnCloseMiracle" aria-label="Fechar estudo">✕</button>
+        <button type="button" class="icon-btn" id="btnCloseMiracle" aria-label="Fechar estudo"><span aria-hidden="true">✕</span></button>
       </div>
       <div id="miracleModalBody"></div>
     </div>
@@ -879,13 +908,13 @@
 
   <!-- Drawer / Modal de Referência Bíblica Clicável -->
   <div id="modalRef" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="refModalTitle">
-    <div class="modal-sheet" style="max-width:520px;">
+    <div class="modal-sheet" style="max-width:520px;" tabindex="-1">
       <div class="card-head">
         <div>
           <span class="kicker" id="refModalType">Referência Bíblica</span>
           <h2 id="refModalTitle" style="margin-top:6px;"></h2>
         </div>
-        <button type="button" class="icon-btn" id="btnCloseRef" aria-label="Fechar referência">✕</button>
+        <button type="button" class="icon-btn" id="btnCloseRef" aria-label="Fechar referência"><span aria-hidden="true">✕</span></button>
       </div>
       <div id="refModalBody"></div>
     </div>
@@ -893,13 +922,13 @@
 
   <!-- Modal de Conta / Login / Perfil / Ranking / Admin -->
   <div id="modalAccount" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
-    <div class="modal-sheet" style="max-width:520px;">
+    <div class="modal-sheet" style="max-width:520px;" tabindex="-1">
       <div class="card-head">
         <div>
           <span class="kicker">Supabase • v8.0</span>
           <h2 id="accountModalTitle" style="margin-top:6px;">Conta &amp; Nuvem</h2>
         </div>
-        <button type="button" class="icon-btn" id="btnCloseAccountModal" aria-label="Fechar conta">✕</button>
+        <button type="button" class="icon-btn" id="btnCloseAccountModal" aria-label="Fechar conta"><span aria-hidden="true">✕</span></button>
       </div>
 
       <div id="accountStatusBox" class="hebrew-inline" style="margin-bottom:12px;"></div>
@@ -914,19 +943,25 @@
       <!-- Aba: Login / Cadastro / Perfil -->
       <div id="acc-pane-auth">
         <form id="accountAuthForm" style="display:grid;gap:10px;">
-          <input type="text" id="accName" placeholder="Seu nome (opcional no cadastro)">
-          <input type="email" id="accEmail" placeholder="E-mail" required>
-          <input type="password" id="accPassword" placeholder="Senha (mín. 6 caracteres)" required>
+          <label for="accName" class="sr-only">Nome (opcional no cadastro)</label>
+          <input type="text" id="accName" placeholder="Seu nome (opcional no cadastro)" autocomplete="name">
+          <label for="accEmail" class="sr-only">E-mail</label>
+          <input type="email" id="accEmail" placeholder="E-mail" autocomplete="email" spellcheck="false" required>
+          <label for="accPassword" class="sr-only">Senha (mínimo de 6 caracteres)</label>
+          <input type="password" id="accPassword" placeholder="Senha (mín. 6 caracteres)" autocomplete="current-password" minlength="6" required>
           <div class="btn-row">
             <button type="submit" class="btn btn-primary" id="btnAccSignIn">Entrar</button>
             <button type="button" class="btn" id="btnAccSignUp">Criar conta</button>
           </div>
         </form>
 
-        <div id="accountLoggedBox" class="hidden" style="display:grid;gap:10px;">
-          <div id="accountProfileInfo" class="muted" style="font-size:0.9rem;"></div>
-          <button type="button" class="btn btn-teal" id="btnAccSyncNow">Sincronizar agora</button>
-          <button type="button" class="btn btn-danger" id="btnAccSignOut">Sair da conta</button>
+        <!-- Wrapper sem inline display para nunca sobrescrever .hidden -->
+        <div id="accountLoggedBox" class="hidden">
+          <div style="display:grid;gap:10px;">
+            <div id="accountProfileInfo" class="muted" style="font-size:0.9rem;"></div>
+            <button type="button" class="btn btn-teal" id="btnAccSyncNow">Sincronizar agora</button>
+            <button type="button" class="btn btn-danger" id="btnAccSignOut">Sair da conta</button>
+          </div>
         </div>
       </div>
 
@@ -942,14 +977,15 @@
         <div id="accountAdminBox"></div>
       </div>
 
-      <p id="accountFeedback" class="muted" style="margin-top:10px;font-size:0.86rem;"></p>
+      <p id="accountFeedback" class="muted" role="status" aria-live="polite" aria-atomic="true" style="margin-top:10px;font-size:0.86rem;"></p>
     </div>
   </div>
-  
+
   <!-- Scripts modulares sem depender de bundler ou ES module CORS -->
   <script defer src="./js/utils.js"></script>
   <script defer src="./js/dados-eliseu.js"></script>
   <script defer src="./js/questoes.js"></script>
+  <script defer src="./js/data.js"></script>
   <script defer src="./js/storage.js"></script>
   <script defer src="./js/cloud-config.js"></script>
   <script defer src="./js/auth-db.js"></script>

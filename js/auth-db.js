@@ -1,3 +1,8 @@
+/* =====================================================================
+   Arena Eliseu v8.1 — Conta e sincronização (Supabase)
+   Corrigido: eventos do modal ligados ao elemento já existente no HTML;
+   pull com mesclagem (sem apagar o progresso local); abas removidas.
+   ===================================================================== */
 (() => {
   "use strict";
 
@@ -7,11 +12,15 @@
   const BASE = String(cfg.supabaseUrl || "").trim().replace(/\/+$/, "");
   const ANON = String(cfg.supabaseAnonKey || "").trim();
 
+  const $ = id => document.getElementById(id);
+
   let session = loadSession();
   let profile = null;
   let syncTimer = null;
   let syncStatus = isConfigured() ? "idle" : "unconfigured";
   let listeners = [];
+  let merger = null;      // definido pelo app.js: (localRaw, remoteRaw) => progresso mesclado
+  let modalBound = false;
 
   function isConfigured() {
     return /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(BASE) && ANON.length > 20;
@@ -39,10 +48,8 @@
 
   function emit() {
     const snapshot = getState();
-    listeners.forEach((fn) => {
-      try {
-        fn(snapshot);
-      } catch (_) {}
+    listeners.forEach(fn => {
+      try { fn(snapshot); } catch (_) {}
     });
   }
 
@@ -58,19 +65,16 @@
   function subscribe(fn) {
     listeners.push(fn);
     fn(getState());
-    return () => {
-      listeners = listeners.filter((item) => item !== fn);
-    };
+    return () => { listeners = listeners.filter(item => item !== fn); };
   }
 
   function authHeaders(useUserToken = true) {
-    const headers = {
-      "Content-Type": "application/json",
-      "apikey": ANON
-    };
     const token = useUserToken && session && session.access_token ? session.access_token : ANON;
-    headers["Authorization"] = `Bearer ${token}`;
-    return headers;
+    return {
+      "Content-Type": "application/json",
+      "apikey": ANON,
+      "Authorization": `Bearer ${token}`
+    };
   }
 
   async function requestAuth(path, payload) {
@@ -82,42 +86,54 @@
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      throw new Error(data.msg || data.error_description || data.message || "Falha na autenticação.");
+      throw new Error(traduzirErro(data.msg || data.error_description || data.message));
     }
     return data;
+  }
+
+  function traduzirErro(msg) {
+    const m = String(msg || "");
+    if (/invalid login credentials/i.test(m)) return "E-mail ou senha incorretos.";
+    if (/already registered|already been registered/i.test(m)) return "Este e-mail já tem uma conta. Tente entrar.";
+    if (/password.*(6|six)/i.test(m)) return "A senha precisa ter pelo menos 6 caracteres.";
+    if (/email not confirmed/i.test(m)) return "Confirme seu e-mail antes de entrar.";
+    return m || "Falha na autenticação.";
   }
 
   async function refreshSessionIfNeeded() {
     if (!session || !session.refresh_token) return session;
     const nowSec = Math.floor(Date.now() / 1000);
     if (session.expires_at && session.expires_at - nowSec > 60) return session;
-
-    const data = await requestAuth("/token?grant_type=refresh_token", {
-      refresh_token: session.refresh_token
-    });
-    const next = {
-      access_token: data.access_token,
-      refresh_token: data.refresh_token || session.refresh_token,
-      expires_at: data.expires_at || (nowSec + (data.expires_in || 3600)),
-      user: data.user || session.user
-    };
-    saveSession(next);
-    return next;
+    try {
+      const data = await requestAuth("/token?grant_type=refresh_token", {
+        refresh_token: session.refresh_token
+      });
+      const next = {
+        access_token: data.access_token,
+        refresh_token: data.refresh_token || session.refresh_token,
+        expires_at: data.expires_at || (nowSec + (data.expires_in || 3600)),
+        user: data.user || session.user
+      };
+      saveSession(next);
+      return next;
+    } catch (err) {
+      saveSession(null);   // refresh expirado: encerra a sessão com segurança
+      throw err;
+    }
   }
 
   async function signIn(email, password) {
     const data = await requestAuth("/token?grant_type=password", { email, password });
     const nowSec = Math.floor(Date.now() / 1000);
-    const next = {
+    saveSession({
       access_token: data.access_token,
       refresh_token: data.refresh_token,
       expires_at: data.expires_at || (nowSec + (data.expires_in || 3600)),
       user: data.user
-    };
-    saveSession(next);
+    });
     await recordLoginEvent();
     await loadProfile();
-    await pullProgressToLocal();
+    await pullAndMerge();
     return getState();
   }
 
@@ -137,6 +153,7 @@
       });
       await recordLoginEvent();
       await loadProfile();
+      await pullAndMerge();
     }
     return data;
   }
@@ -144,10 +161,7 @@
   async function signOut() {
     try {
       if (session && session.access_token) {
-        await fetch(`${BASE}/auth/v1/logout`, {
-          method: "POST",
-          headers: authHeaders(true)
-        });
+        await fetch(`${BASE}/auth/v1/logout`, { method: "POST", headers: authHeaders(true) });
       }
     } catch (_) {}
     profile = null;
@@ -171,14 +185,18 @@
 
   async function loadProfile() {
     if (!session || !session.user) return null;
-    await refreshSessionIfNeeded();
-    const url = `${BASE}/rest/v1/profiles?id=eq.${encodeURIComponent(session.user.id)}&select=*`;
-    const res = await fetch(url, { headers: authHeaders(true) });
-    if (!res.ok) return null;
-    const rows = await res.json().catch(() => []);
-    profile = rows[0] || null;
-    emit();
-    return profile;
+    try {
+      await refreshSessionIfNeeded();
+      const url = `${BASE}/rest/v1/profiles?id=eq.${encodeURIComponent(session.user.id)}&select=*`;
+      const res = await fetch(url, { headers: authHeaders(true) });
+      if (!res.ok) return null;
+      const rows = await res.json().catch(() => []);
+      profile = rows[0] || null;
+      emit();
+      return profile;
+    } catch (_) {
+      return null;
+    }
   }
 
   function readLocalProgress() {
@@ -191,9 +209,9 @@
   }
 
   async function pushProgressNow() {
-    if (!session || !session.user || !isConfigured()) return;
+    if (!session || !session.user || !isConfigured()) return false;
     const payloadData = readLocalProgress();
-    if (!payloadData) return;
+    if (!payloadData) return false;
 
     syncStatus = "syncing";
     emit();
@@ -201,10 +219,7 @@
       await refreshSessionIfNeeded();
       const res = await fetch(`${BASE}/rest/v1/user_progress?on_conflict=user_id`, {
         method: "POST",
-        headers: {
-          ...authHeaders(true),
-          "Prefer": "resolution=merge-duplicates,return=minimal"
-        },
+        headers: { ...authHeaders(true), "Prefer": "resolution=merge-duplicates,return=minimal" },
         body: JSON.stringify({
           user_id: session.user.id,
           progress_json: payloadData,
@@ -212,167 +227,167 @@
         })
       });
       syncStatus = res.ok ? "synced" : "error";
+      emit();
+      return res.ok;
     } catch (_) {
       syncStatus = "offline";
+      emit();
+      return false;
     }
-    emit();
   }
 
   function scheduleSync(delayMs = 1500) {
     if (!session || !session.user || !isConfigured()) return;
     clearTimeout(syncTimer);
-    syncTimer = setTimeout(() => {
-      pushProgressNow();
-    }, delayMs);
+    syncTimer = setTimeout(() => { pushProgressNow(); }, delayMs);
   }
 
-  async function pullProgressToLocal() {
-    if (!session || !session.user || !isConfigured()) return null;
+  async function fetchRemoteProgress() {
     await refreshSessionIfNeeded();
     const url = `${BASE}/rest/v1/user_progress?user_id=eq.${encodeURIComponent(session.user.id)}&select=progress_json,updated_at`;
     const res = await fetch(url, { headers: authHeaders(true) });
-    if (!res.ok) return null;
+    if (!res.ok) throw new Error("Falha ao baixar o progresso da nuvem.");
     const rows = await res.json().catch(() => []);
     const remote = rows[0] && rows[0].progress_json;
-    if (remote && typeof remote === "object") {
-      localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(remote));
-      syncStatus = "synced";
-      emit();
-      return remote;
-    }
-    return null;
+    return remote && typeof remote === "object" ? remote : null;
   }
 
-  function ensureModal() {
-    let backdrop = document.getElementById("modalAccount");
-    if (backdrop) return backdrop;
+  /* Baixa o progresso da nuvem e MESCLA com o local (nunca sobrescreve às cegas). */
+  async function pullAndMerge() {
+    syncStatus = "syncing";
+    emit();
+    let remote = null;
+    try {
+      remote = await fetchRemoteProgress();
+    } catch (_) {
+      syncStatus = "error";
+      emit();
+      return false;
+    }
 
-    backdrop = document.createElement("div");
-    backdrop.id = "modalAccount";
-    backdrop.className = "modal-backdrop hidden";
-    backdrop.setAttribute("role", "dialog");
-    backdrop.setAttribute("aria-modal", "true");
-    backdrop.innerHTML = `
-      <div class="modal-sheet" style="max-width:440px;">
-        <div class="card-head">
-          <div>
-            <span class="kicker">Supabase • v8.0</span>
-            <h2 style="margin-top:6px;">Conta &amp; Nuvem</h2>
-          </div>
-          <button type="button" class="icon-btn" id="btnCloseAccountModal" aria-label="Fechar">✕</button>
-        </div>
-        <div id="accountStatusBox" class="hebrew-inline" style="margin-bottom:12px;"></div>
-        <form id="accountAuthForm">
-          <div style="display:grid;gap:10px;">
-            <input type="text" id="accName" placeholder="Seu nome (opcional no cadastro)">
-            <input type="email" id="accEmail" placeholder="E-mail" required>
-            <input type="password" id="accPassword" placeholder="Senha (mín. 6 caracteres)" required>
-            <div class="btn-row">
-              <button type="submit" class="btn btn-primary" id="btnAccSignIn">Entrar</button>
-              <button type="button" class="btn" id="btnAccSignUp">Criar conta</button>
-            </div>
-          </div>
-        </form>
-        <div id="accountLoggedBox" class="hidden" style="display:grid;gap:10px;">
-          <button type="button" class="btn btn-teal" id="btnAccSyncNow">Sincronizar agora</button>
-          <button type="button" class="btn btn-danger" id="btnAccSignOut">Sair da conta</button>
-        </div>
-        <p id="accountFeedback" class="muted" style="margin-top:10px;font-size:0.86rem;"></p>
-      </div>
-    `;
-    document.body.appendChild(backdrop);
+    const local = readLocalProgress();
+    let merged;
+    if (remote && typeof merger === "function") {
+      merged = merger(local || {}, remote);
+    } else {
+      merged = remote || local;
+    }
+    if (merged) {
+      try { localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(merged)); } catch (_) {}
+    }
+    if (window.ArenaApp && typeof window.ArenaApp.reloadFromStorage === "function") {
+      window.ArenaApp.reloadFromStorage();
+    }
+    return pushProgressNow();
+  }
 
-    const close = () => backdrop.classList.add("hidden");
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) close();
-    });
-    backdrop.querySelector("#btnCloseAccountModal").addEventListener("click", close);
+  /* O app.js informa como mesclar (usa Store.mergeStates). */
+  function setMerger(fn) {
+    merger = typeof fn === "function" ? fn : null;
+  }
 
-    const feedback = backdrop.querySelector("#accountFeedback");
-    const form = backdrop.querySelector("#accountAuthForm");
+  /* ---------- Modal ---------- */
+  function bindModal() {
+    if (modalBound) return;
+    const modal = $("modalAccount");
+    if (!modal) return;
+    modalBound = true;
 
-    form.addEventListener("submit", async (e) => {
+    const setFeedback = msg => { const el = $("accountFeedback"); if (el) el.textContent = msg; };
+    const close = () => modal.classList.add("hidden");
+
+    $("btnCloseAccountModal").addEventListener("click", close);
+    modal.addEventListener("click", e => { if (e.target === modal) close(); });
+
+    $("accountAuthForm").addEventListener("submit", async e => {
       e.preventDefault();
-      feedback.textContent = "Entrando…";
+      setFeedback("Entrando…");
       try {
-        await signIn(
-          backdrop.querySelector("#accEmail").value.trim(),
-          backdrop.querySelector("#accPassword").value
-        );
-        feedback.textContent = "Sessão iniciada e progresso sincronizado.";
+        await signIn($("accEmail").value.trim(), $("accPassword").value);
+        setFeedback("Sessão iniciada e progresso sincronizado.");
+        $("accPassword").value = "";
         renderModalState();
       } catch (err) {
-        feedback.textContent = err.message;
+        setFeedback(err.message || "Não foi possível entrar.");
       }
     });
 
-    backdrop.querySelector("#btnAccSignUp").addEventListener("click", async () => {
-      const email = backdrop.querySelector("#accEmail").value.trim();
-      const password = backdrop.querySelector("#accPassword").value;
-      const name = backdrop.querySelector("#accName").value.trim();
+    $("btnAccSignUp").addEventListener("click", async () => {
+      const email = $("accEmail").value.trim();
+      const password = $("accPassword").value;
+      const name = $("accName").value.trim();
       if (!email || password.length < 6) {
-        feedback.textContent = "Informe e-mail e senha com pelo menos 6 caracteres.";
+        setFeedback("Informe um e-mail e uma senha com pelo menos 6 caracteres.");
         return;
       }
-      feedback.textContent = "Criando conta…";
+      setFeedback("Criando conta…");
       try {
         const res = await signUp(email, password, name);
-        feedback.textContent = res.access_token
+        setFeedback(res.access_token
           ? "Conta criada e conectada."
-          : "Conta criada. Verifique seu e-mail para confirmar o acesso.";
+          : "Conta criada. Confirme o e-mail antes de entrar.");
         renderModalState();
       } catch (err) {
-        feedback.textContent = err.message;
+        setFeedback(err.message || "Não foi possível criar a conta.");
       }
     });
 
-    backdrop.querySelector("#btnAccSyncNow").addEventListener("click", async () => {
-      feedback.textContent = "Sincronizando…";
-      await pushProgressNow();
-      feedback.textContent = `Estado da nuvem: ${syncStatus}.`;
+    $("btnAccSyncNow").addEventListener("click", async () => {
+      setFeedback("Sincronizando…");
+      await pullAndMerge();
+      setFeedback(`Estado da nuvem: ${syncStatus}.`);
       renderModalState();
     });
 
-    backdrop.querySelector("#btnAccSignOut").addEventListener("click", async () => {
+    $("btnAccSignOut").addEventListener("click", async () => {
       await signOut();
-      feedback.textContent = "Sessão encerrada.";
+      setFeedback("Sessão encerrada. O progresso continua salvo neste dispositivo.");
       renderModalState();
     });
-
-    return backdrop;
   }
 
   function renderModalState() {
-    const backdrop = ensureModal();
-    const statusBox = backdrop.querySelector("#accountStatusBox");
-    const form = backdrop.querySelector("#accountAuthForm");
-    const loggedBox = backdrop.querySelector("#accountLoggedBox");
-
-    if (!isConfigured()) {
-      statusBox.textContent = "Configure supabaseUrl e supabaseAnonKey em js/cloud-config.js.";
-    } else if (session && session.user) {
-      statusBox.textContent = `Conectado como ${session.user.email || session.user.id} • Status: ${syncStatus}`;
-    } else {
-      statusBox.textContent = `Modo local ativo • Nuvem: ${syncStatus}`;
-    }
+    bindModal();
+    const box = $("accountStatusBox");
+    const form = $("accountAuthForm");
+    const logged = $("accountLoggedBox");
+    const info = $("accountProfileInfo");
+    if (!box || !form || !logged) return;
 
     const isLogged = Boolean(session && session.user);
+    if (!isConfigured()) {
+      box.textContent = "Configure supabaseUrl e supabaseAnonKey em js/cloud-config.js.";
+    } else if (isLogged) {
+      box.textContent = `Conectado como ${session.user.email || session.user.id} • Nuvem: ${syncStatus}`;
+    } else {
+      box.textContent = `Modo local ativo • Nuvem: ${syncStatus}`;
+    }
     form.classList.toggle("hidden", isLogged);
-    loggedBox.classList.toggle("hidden", !isLogged);
+    logged.classList.toggle("hidden", !isLogged);
+    if (info) {
+      info.textContent = isLogged && profile && profile.full_name ? `Nome: ${profile.full_name}` : "";
+    }
   }
 
   function openAccountModal() {
+    bindModal();
     renderModalState();
-    ensureModal().classList.remove("hidden");
+    const modal = $("modalAccount");
+    if (modal) modal.classList.remove("hidden");
+    const email = $("accEmail");
+    if (email && !(session && session.user)) email.focus();
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    const btn = document.getElementById("btnAccount");
-    if (btn) btn.addEventListener("click", openAccountModal);
+  function ready(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
 
-    if (session && session.user && isConfigured()) {
-      loadProfile().catch(() => {});
-    }
+  ready(() => {
+    const btn = $("btnAccount");
+    if (btn) btn.addEventListener("click", openAccountModal);
+    bindModal();
+    if (session && session.user && isConfigured()) loadProfile().catch(() => {});
   });
 
   window.ArenaAuthDB = {
@@ -384,8 +399,9 @@
     signOut,
     loadProfile,
     pushProgressNow,
-    pullProgressToLocal,
+    pullAndMerge,
     scheduleSync,
+    setMerger,
     openAccountModal
   };
 })();

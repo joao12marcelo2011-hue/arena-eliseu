@@ -1,28 +1,392 @@
+======================================== ./arena-eliseu-v7/sitemap.xml ========================================
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Substitua SEU-REPOSITORIO pelo nome real do repositório no GitHub Pages -->
-  <url>
-    <loc>https://joao12marcelo2011-hue.github.io/SEU-REPOSITORIO/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://ao12marcelo2011-hue.github.io/SEU-REPOSITORIO/?tab=quiz</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ao12marcelo2011-hue.github.io/SEU-REPOSITORIO/?tab=jogo</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ao12marcelo2011-hue.github.io/SEU-REPOSITORIO/?tab=prova</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
+<!-- Substitua SEU-REPOSITORIO pelo nome real do repositório no GitHub Pages -->
+<url>
+<loc>https://ao12marcelo2011-hue.github.io/SEU-REPOSITORIO/</loc>
+<lastmod>2026-12-18</lastmod>
+<changefreq>weekly</changefreq>
+<priority>1.0</priority>
+</url>
+<url>
+<loc>https://ao12marcelo2011-hue.github.io/SEU-REPOSITORIO/?tab=quiz</loc>
+<lastmod>2026-12-18</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://ao12marcelo2011-hue.github.io/SEU-REPOSITORIO/?tab=jogo</loc>
+<lastmod>2026-12-18</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
+<loc>https://ao12marcelo2011-hue.github.io/SEU-REPOSITORIO/?tab=prova</loc>
+<lastmod>2026-12-18</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+</url>
 </urlset>
+​======================================== ./arena-eliseu-v7/sw.js ========================================
+const CACHE_NAME = "arena-eliseu-v7.0";
+const ASSETS = [
+"./",
+"./index.html",
+"./css/estilo.css",
+"./js/utils.js",
+"./js/dados-eliseu.js",
+"./js/questoes.js",
+"./js/storage.js",
+"./js/app.js",
+"./manifest.webmanifest",
+"./icon.svg",
+"./assets/icon-192.png",
+"./assets/icon-512.png",
+"./assets/apple-touch-icon.png",
+"./assets/og-image.png"
+];
+​self.addEventListener("install", event => {
+event.waitUntil(
+caches.open(CACHE_NAME)
+.then(cache => cache.addAll(ASSETS))
+.catch(() => {})
+);
+});
+​self.addEventListener("activate", event => {
+event.waitUntil(
+caches.keys().then(keys =>
+Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))
+)
+);
+self.clients.claim();
+});
+​self.addEventListener("message", event => {
+if (event.data && event.data.type === "SKIP_WAITING") {
+self.skipWaiting();
+}
+});
+​self.addEventListener("fetch", event => {
+if (event.request.method !== "GET") return;
+const url = new URL(event.request.url);
+if (url.origin !== self.location.origin) return;
+​const isNavigation = event.request.mode === "navigate";
+​// Network-first com fallback offline seguro
+event.respondWith(
+fetch(event.request, { cache: "no-cache" })
+.then(response => {
+if (response && response.ok) {
+const clone = response.clone();
+caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+}
+return response;
+})
+.catch(() =>
+caches.match(event.request, { ignoreSearch: true }).then(cached => {
+if (cached) return cached;
+if (isNavigation) return caches.match("./index.html", { ignoreSearch: true });
+return new Response("Offline", { status: 503, statusText: "Offline" });
+})
+)
+);
+});
+​======================================== ./arena-eliseu-v7/js/utils.js ========================================
+(() => {
+const DAY_MS = 86400000;
+​function escapeHtml(str) {
+return String(str ?? "").replace(/[&<>"']/g, ch => ({
+"&": "&",
+"<": "<",
+">": ">",
+'"': """,
+"'": "'"
+}[ch]));
+}
+​function normText(str) {
+return String(str ?? "")
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g, "")
+.toLowerCase()
+.replace(/[^a-z0-9\s-]/g, " ")
+.replace(/\s+/g, " ")
+.trim();
+}
+​function editDistance(a, b) {
+const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+for (let i = 1; i <= a.length; i++) {
+for (let j = 1; j <= b.length; j++) {
+const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+}
+}
+return dp[a.length][b.length];
+}
+​function todayKey(offsetDays = 0) {
+const d = new Date();
+d.setDate(d.getDate() + offsetDays);
+return ${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")};
+}
+​function formatDateBR(iso) {
+const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+return m ? ${m[3]}/${m[2]}/${m[1]} : String(iso || "");
+}
+​function formatSec(sec) {
+const s = Math.max(0, Math.floor(Number(sec) || 0));
+return ${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")};
+}
+​function joinCaps(list) {
+if (!Array.isArray(list) || !list.length) return "";
+if (list.length === 1) return String(list[0]);
+return ${list.slice(0, -1).join(", ")} e ${list[list.length - 1]};
+}
+​function shuffle(list) {
+const arr = [...list];
+for (let i = arr.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[arr[i], arr[j]] = [arr[j], arr[i]];
+}
+return arr;
+}
+​function playChime(soundOn = true) {
+if (!soundOn) return;
+try {
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+if (!AudioCtx) return;
+const ctx = new AudioCtx();
+[523.25, 659.25, 783.99].forEach((freq, i) => {
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = "sine";
+osc.frequency.value = freq;
+gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
+gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + i * 0.16 + 0.03);
+gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.45);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(ctx.currentTime + i * 0.16);
+osc.stop(ctx.currentTime + i * 0.16 + 0.5);
+});
+} catch (_) {}
+}
+​function vibrate(pattern, enabled = true) {
+if (enabled && navigator.vibrate) {
+try { navigator.vibrate(pattern); } catch (_) {}
+}
+}
+​async function shareContent({ title, text, url }, onFallbackMsg) {
+const cleanUrl = url || window.location.href;
+const payload = { title: title || "Arena Eliseu", text: text || "", url: cleanUrl };
+if (navigator.share) {
+try {
+await navigator.share(payload);
+return true;
+} catch (err) {
+if (err && err.name === "AbortError") return false;
+}
+}
+const copyStr = [title, text, cleanUrl].filter(Boolean).join("\n");
+try {
+await navigator.clipboard.writeText(copyStr);
+if (typeof onFallbackMsg === "function") onFallbackMsg("Conteúdo copiado para compartilhar!");
+return true;
+} catch (_) {
+if (typeof onFallbackMsg === "function") onFallbackMsg("Copie o link manualmente na barra do navegador.");
+return false;
+}
+}
+​function refChipHtml(refLabel) {
+const safe = escapeHtml(refLabel);
+return <button type="button" class="ref-chip" data-open-ref="${safe}" title="Abrir resumo bíblico de ${safe}">${safe}</button>;
+}
+​window.ArenaUtils = {
+DAY_MS,
+escapeHtml,
+normText,
+editDistance,
+todayKey,
+formatDateBR,
+formatSec,
+joinCaps,
+shuffle,
+playChime,
+vibrate,
+shareContent,
+refChipHtml
+};
+})();
+​======================================== ./arena-eliseu-v7/js/storage.js ========================================
+(() => {
+const KEY = "arena_eliseu_site_v2"; // Mantém compatibilidade total com v6.x
+const SCHEMA_VER = 7;
+​function defaultState() {
+return {
+schema: SCHEMA_VER,
+xp: 0,
+hits: 0,
+attempts: 0,
+streak: 0,
+bestStreak: 0,
+gameWins: 0,
+bestGameSec: null,
+bestRoundSec: {},
+dailyStreak: 0,
+lastStudyDay: "",
+todayAnswered: 0,
+dailyGoal: 10,
+soundOn: true,
+vibrateOn: true,
+shuffleOpts: true,
+// Preferências editoriais (v7)
+theme: "dark",       // "dark" | "light" (pergaminho)
+readingFont: "sans", // "sans" | "serif"
+fontScale: 1,        // 0.92 | 1 | 1.08 | 1.16
+errors: [],
+errorNotes: {},
+chapterStats: {},
+srs: {},
+readChapters: [],
+rewardedChapters: [],
+doneSchedule: [],
+gameRewardDay: {},
+examHistory: [],
+activeExam: null,
+chronoWins: 0,
+freeTimer: { totalSec: 3600, remainingSec: 3600, endTime: null, running: false }
+};
+}
+​function sanitizeState(raw, validQIds, validCaps, scheduleLen) {
+const base = defaultState();
+const r = raw && typeof raw === "object" ? raw : {};
+const { todayKey } = window.ArenaUtils;
+​const chStats = {};
+if (r.chapterStats && typeof r.chapterStats === "object") {
+Object.entries(r.chapterStats).forEach(([k, v]) => {
+const cap = Number(k);
+if (validCaps.has(cap) && v && typeof v === "object") {
+chStats[cap] = {
+hits: Math.max(0, Math.floor(Number(v.hits) || 0)),
+attempts: Math.max(0, Math.floor(Number(v.attempts) || 0))
+};
+}
+});
+}
+​const errNotes = {};
+if (r.errorNotes && typeof r.errorNotes === "object") {
+Object.entries(r.errorNotes).forEach(([k, v]) => {
+if (validQIds.has(k) && typeof v === "string" && v.trim()) {
+errNotes[k] = v.slice(0, 400);
+}
+});
+}
+​const srs = {};
+if (r.srs && typeof r.srs === "object") {
+Object.entries(r.srs).forEach(([k, v]) => {
+if (v && typeof v === "object") {
+srs[k] = {
+box: Math.min(4, Math.max(1, Math.floor(Number(v.box) || 1))),
+nextDue: Math.max(0, Number(v.nextDue) || 0)
+};
+}
+});
+}
+​const bestRoundSec = {};
+if (r.bestRoundSec && typeof r.bestRoundSec === "object") {
+Object.entries(r.bestRoundSec).forEach(([k, v]) => {
+const n = Number(v);
+if (n > 0) bestRoundSec[k] = Math.floor(n);
+});
+}
+​const validScales = [0.92, 1, 1.08, 1.16];
+const fScale = validScales.includes(Number(r.fontScale)) ? Number(r.fontScale) : 1;
+​const s = {
+schema: SCHEMA_VER,
+xp: Math.max(0, Math.floor(Number(r.xp) || 0)),
+hits: Math.max(0, Math.floor(Number(r.hits) || 0)),
+attempts: Math.max(0, Math.floor(Number(r.attempts) || 0)),
+streak: Math.max(0, Math.floor(Number(r.streak) || 0)),
+bestStreak: Math.max(0, Math.floor(Number(r.bestStreak) || 0)),
+gameWins: Math.max(0, Math.floor(Number(r.gameWins) || 0)),
+chronoWins: Math.max(0, Math.floor(Number(r.chronoWins) || 0)),
+bestGameSec: typeof r.bestGameSec === "number" && r.bestGameSec > 0 ? Math.floor(r.bestGameSec) : null,
+bestRoundSec,
+dailyStreak: Math.max(0, Math.floor(Number(r.dailyStreak) || 0)),
+lastStudyDay: typeof r.lastStudyDay === "string" ? r.lastStudyDay : "",
+todayAnswered: Math.max(0, Math.floor(Number(r.todayAnswered) || 0)),
+dailyGoal: [5, 10, 15, 20].includes(Number(r.dailyGoal)) ? Number(r.dailyGoal) : 10,
+soundOn: r.soundOn !== false,
+vibrateOn: r.vibrateOn !== false,
+shuffleOpts: r.shuffleOpts !== false,
+theme: r.theme === "light" ? "light" : "dark",
+readingFont: r.readingFont === "serif" ? "serif" : "sans",
+fontScale: fScale,
+errors: Array.isArray(r.errors) ? [...new Set(r.errors.filter(id => validQIds.has(id)))] : base.errors,
+errorNotes: errNotes,
+chapterStats: chStats,
+srs,
+readChapters: Array.isArray(r.readChapters) ? [...new Set(r.readChapters.map(Number).filter(c => validCaps.has(c)))] : base.readChapters,
+rewardedChapters: Array.isArray(r.rewardedChapters) ? [...new Set(r.rewardedChapters.map(Number).filter(c => validCaps.has(c)))] : base.rewardedChapters,
+doneSchedule: Array.isArray(r.doneSchedule) ? [...new Set(r.doneSchedule.map(Number).filter(i => i >= 0 && i < scheduleLen))] : base.doneSchedule,
+gameRewardDay: r.gameRewardDay && typeof r.gameRewardDay === "object" ? r.gameRewardDay : {},
+examHistory: Array.isArray(r.examHistory) ? r.examHistory.slice(0, 15) : [],
+activeExam: r.activeExam && Array.isArray(r.activeExam.qIds) ? r.activeExam : null,
+freeTimer: r.freeTimer && typeof r.freeTimer === "object"
+? {
+totalSec: Math.max(60, Number(r.freeTimer.totalSec) || 3600),
+remainingSec: Math.max(0, Number(r.freeTimer.remainingSec) ?? 3600),
+endTime: typeof r.freeTimer.endTime === "number" ? r.freeTimer.endTime : null,
+running: Boolean(r.freeTimer.running)
+}
+: base.freeTimer
+};
+​if (s.activeExam) {
+s.activeExam.qIds = s.activeExam.qIds.filter(id => validQIds.has(id));
+if (!s.activeExam.qIds.length) s.activeExam = null;
+}
+​const today = todayKey();
+if (s.lastStudyDay && s.lastStudyDay !== today && s.lastStudyDay !== todayKey(-1)) {
+s.dailyStreak = 0;
+}
+if (s.lastStudyDay !== today) {
+s.todayAnswered = 0;
+}
+return s;
+}
+​function load(validQIds, validCaps, scheduleLen) {
+try {
+const raw = localStorage.getItem(KEY);
+if (!raw) return defaultState();
+return sanitizeState(JSON.parse(raw), validQIds, validCaps, scheduleLen);
+} catch (_) {
+return defaultState();
+}
+}
+​function persist(state) {
+try {
+localStorage.setItem(KEY, JSON.stringify(state));
+return true;
+} catch (_) {
+return false;
+}
+}
+​function clear() {
+localStorage.removeItem(KEY);
+}
+​function byteSize() {
+return new Blob([localStorage.getItem(KEY) || ""]).size;
+}
+​window.ArenaStorage = {
+KEY,
+SCHEMA_VER,
+defaultState,
+sanitizeState,
+load,
+persist,
+clear,
+byteSize
+};
+})();
+  ```python?code_reference&code_event_index=3
+with open("./arena-eliseu-v7/js/app.js", encoding="utf-8") as fh:
+    lines = fh.readlines()
+print(f"app.js lines: {len(lines)}")
+print("".join(f"{i+1:4d}: {l}" for i, l in enumerate(lines[:400])))

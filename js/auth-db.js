@@ -2,6 +2,7 @@
   "use strict";
 
   const SESSION_KEY = "arena_eliseu_session_v8";
+  const LOCAL_PROGRESS_KEY = "arena_eliseu_site_v2";
   const cfg = window.ARENA_CLOUD_CONFIG || {};
   const BASE = String(cfg.supabaseUrl || "").trim().replace(/\/+$/, "");
   const ANON = String(cfg.supabaseAnonKey || "").trim();
@@ -37,350 +38,354 @@
   }
 
   function emit() {
-    const snap = getSnapshot();
-    listeners.forEach(fn => {
-      try { fn(snap); } catch (_) {}
+    const snapshot = getState();
+    listeners.forEach((fn) => {
+      try {
+        fn(snapshot);
+      } catch (_) {}
     });
   }
 
-  function onChange(fn) {
-    if (typeof fn === "function") listeners.push(fn);
-  }
-
-  function getSnapshot() {
+  function getState() {
     return {
       configured: isConfigured(),
-      authenticated: Boolean(session && session.user),
-      user: session ? session.user : null,
+      user: session && session.user ? session.user : null,
       profile,
-      isAdmin: Boolean(profile && profile.role === "admin"),
       syncStatus
     };
   }
 
-  function detectDeviceLabel() {
-    const ua = navigator.userAgent || "";
-    const os = /Android/i.test(ua) ? "Android"
-      : /iPhone|iPad|iPod/i.test(ua) ? "iOS"
-      : /Windows/i.test(ua) ? "Windows"
-      : /Mac/i.test(ua) ? "macOS"
-      : /Linux/i.test(ua) ? "Linux"
-      : "Dispositivo";
-    const br = /Edg\//i.test(ua) ? "Edge"
-      : /Chrome\//i.test(ua) ? "Chrome"
-      : /Firefox\//i.test(ua) ? "Firefox"
-      : /Safari\//i.test(ua) ? "Safari"
-      : "Navegador";
-    return `${br} • ${os}`;
-  }
-
-  function translateError(msg) {
-    const m = String(msg || "").toLowerCase();
-    if (m.includes("invalid login credentials")) return "E-mail ou senha incorretos.";
-    if (m.includes("user already registered") || m.includes("already been registered")) return "Este e-mail já está cadastrado.";
-    if (m.includes("email not confirmed")) return "Confirme seu e-mail pelo link enviado antes de entrar.";
-    if (m.includes("password should be at least")) return "A senha precisa ter pelo menos 6 caracteres.";
-    if (m.includes("rate limit") || m.includes("too many requests")) return "Muitas tentativas. Aguarde um minuto e tente novamente.";
-    if (m.includes("failed to fetch") || m.includes("network")) return "Sem conexão com o servidor no momento.";
-    if (m.includes("acesso restrito")) return "Acesso restrito ao administrador.";
-    return msg || "Não foi possível concluir a operação.";
-  }
-
-  async function rawFetch(path, opts = {}, useAuth = false) {
-    if (!isConfigured()) {
-      throw new Error("Banco na nuvem ainda não configurado em js/cloud-config.js.");
-    }
-    const headers = {
-      apikey: ANON,
-      "Content-Type": "application/json",
-      ...(opts.headers || {})
+  function subscribe(fn) {
+    listeners.push(fn);
+    fn(getState());
+    return () => {
+      listeners = listeners.filter((item) => item !== fn);
     };
-    if (useAuth) {
-      await ensureFreshToken();
-      if (!session || !session.access_token) {
-        throw new Error("Faça login para continuar.");
-      }
-      headers.Authorization = `Bearer ${session.access_token}`;
-    } else if (!headers.Authorization) {
-      headers.Authorization = `Bearer ${ANON}`;
-    }
-    const res = await fetch(`${BASE}${path}`, { ...opts, headers });
-    const text = await res.text();
-    let data = null;
-    try { data = text ? JSON.parse(text) : null; } catch (_) { data = text; }
+  }
 
+  function authHeaders(useUserToken = true) {
+    const headers = {
+      "Content-Type": "application/json",
+      "apikey": ANON
+    };
+    const token = useUserToken && session && session.access_token ? session.access_token : ANON;
+    headers["Authorization"] = `Bearer ${token}`;
+    return headers;
+  }
+
+  async function requestAuth(path, payload) {
+    if (!isConfigured()) throw new Error("Supabase não configurado em js/cloud-config.js.");
+    const res = await fetch(`${BASE}/auth/v1${path}`, {
+      method: "POST",
+      headers: authHeaders(false),
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      const errMsg = data && (data.error_description || data.msg || data.message || data.error) || `Erro ${res.status}`;
-      throw new Error(translateError(errMsg));
+      throw new Error(data.msg || data.error_description || data.message || "Falha na autenticação.");
     }
     return data;
   }
 
-  async function ensureFreshToken() {
-    if (!session || !session.refresh_token) return;
+  async function refreshSessionIfNeeded() {
+    if (!session || !session.refresh_token) return session;
     const nowSec = Math.floor(Date.now() / 1000);
-    if (session.expires_at && session.expires_at - nowSec > 90) return;
+    if (session.expires_at && session.expires_at - nowSec > 60) return session;
 
-    const data = await rawFetch("/auth/v1/token?grant_type=refresh_token", {
-      method: "POST",
-      body: JSON.stringify({ refresh_token: session.refresh_token })
-    }, false);
-    if (data && data.access_token) {
+    const data = await requestAuth("/token?grant_type=refresh_token", {
+      refresh_token: session.refresh_token
+    });
+    const next = {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token || session.refresh_token,
+      expires_at: data.expires_at || (nowSec + (data.expires_in || 3600)),
+      user: data.user || session.user
+    };
+    saveSession(next);
+    return next;
+  }
+
+  async function signIn(email, password) {
+    const data = await requestAuth("/token?grant_type=password", { email, password });
+    const nowSec = Math.floor(Date.now() / 1000);
+    const next = {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      expires_at: data.expires_at || (nowSec + (data.expires_in || 3600)),
+      user: data.user
+    };
+    saveSession(next);
+    await recordLoginEvent();
+    await loadProfile();
+    await pullProgressToLocal();
+    return getState();
+  }
+
+  async function signUp(email, password, fullName = "") {
+    const data = await requestAuth("/signup", {
+      email,
+      password,
+      data: fullName ? { full_name: fullName } : {}
+    });
+    if (data.access_token) {
+      const nowSec = Math.floor(Date.now() / 1000);
       saveSession({
         access_token: data.access_token,
         refresh_token: data.refresh_token,
         expires_at: data.expires_at || (nowSec + (data.expires_in || 3600)),
-        user: data.user || session.user
-      });
-    } else {
-      saveSession(null);
-      profile = null;
-    }
-  }
-
-  async function logEvent(eventType) {
-    if (!session || !isConfigured()) return;
-    try {
-      await rawFetch("/rest/v1/rpc/record_login_event", {
-        method: "POST",
-        body: JSON.stringify({
-          p_event_type: eventType,
-          p_device_label: detectDeviceLabel(),
-          p_user_agent: (navigator.userAgent || "").slice(0, 220)
-        })
-      }, true);
-    } catch (_) {
-      // Falha silenciosa de log nunca impede o estudo
-    }
-  }
-
-  async function fetchProfile() {
-    if (!session || !session.user) {
-      profile = null;
-      emit();
-      return null;
-    }
-    const rows = await rawFetch(
-      `/rest/v1/profiles?id=eq.${encodeURIComponent(session.user.id)}&select=id,email,display_name,church_area,role,daily_goal,login_count,last_login_at,created_at`,
-      { method: "GET" },
-      true
-    );
-    profile = Array.isArray(rows) && rows[0] ? rows[0] : null;
-    emit();
-    return profile;
-  }
-
-  async function signUp({ email, password, displayName, churchArea }) {
-    const cleanEmail = String(email || "").trim().toLowerCase();
-    const cleanName = String(displayName || "").trim();
-    if (cleanName.length < 2) throw new Error("Informe seu nome (mínimo 2 letras).");
-    if (!cleanEmail.includes("@")) throw new Error("Informe um e-mail válido.");
-    if (String(password || "").length < 6) throw new Error("A senha deve ter pelo menos 6 caracteres.");
-
-    const data = await rawFetch("/auth/v1/signup", {
-      method: "POST",
-      body: JSON.stringify({
-        email: cleanEmail,
-        password,
-        data: {
-          display_name: cleanName.slice(0, 60),
-          church_area: String(churchArea || "IEADPE Área 19").trim().slice(0, 60)
-        }
-      })
-    }, false);
-
-    if (data && data.access_token) {
-      saveSession({
-        access_token: data.access_token,
-        refresh_token: data.refresh_token,
-        expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600)),
         user: data.user
       });
-      await logEvent("signup");
-      await fetchProfile();
-      return { needsEmailConfirm: false };
+      await recordLoginEvent();
+      await loadProfile();
     }
-    return { needsEmailConfirm: true };
-  }
-
-  async function signIn({ email, password }) {
-    const cleanEmail = String(email || "").trim().toLowerCase();
-    const data = await rawFetch("/auth/v1/token?grant_type=password", {
-      method: "POST",
-      body: JSON.stringify({ email: cleanEmail, password })
-    }, false);
-
-    if (!data || !data.access_token) {
-      throw new Error("Resposta inválida do servidor de autenticação.");
-    }
-    saveSession({
-      access_token: data.access_token,
-      refresh_token: data.refresh_token,
-      expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600)),
-      user: data.user
-    });
-    await logEvent("login");
-    await fetchProfile();
-    return profile;
-  }
-
-  async function sendPasswordReset(email) {
-    const cleanEmail = String(email || "").trim().toLowerCase();
-    if (!cleanEmail.includes("@")) throw new Error("Digite seu e-mail cadastrado.");
-    await rawFetch("/auth/v1/recover", {
-      method: "POST",
-      body: JSON.stringify({ email: cleanEmail })
-    }, false);
-    return true;
+    return data;
   }
 
   async function signOut() {
-    if (session && isConfigured()) {
-      await logEvent("logout");
-      try {
-        await rawFetch("/auth/v1/logout", { method: "POST" }, true);
-      } catch (_) {}
-    }
+    try {
+      if (session && session.access_token) {
+        await fetch(`${BASE}/auth/v1/logout`, {
+          method: "POST",
+          headers: authHeaders(true)
+        });
+      }
+    } catch (_) {}
     profile = null;
     syncStatus = isConfigured() ? "idle" : "unconfigured";
     saveSession(null);
   }
 
-  async function updateProfile({ displayName, churchArea, dailyGoal }) {
-    if (!session || !session.user) throw new Error("Faça login primeiro.");
-    const patch = {
-      display_name: String(displayName || "").trim().slice(0, 60),
-      church_area: String(churchArea || "IEADPE Área 19").trim().slice(0, 60),
-      daily_goal: [5, 10, 15, 20].includes(Number(dailyGoal)) ? Number(dailyGoal) : 10
-    };
-    const rows = await rawFetch(`/rest/v1/profiles?id=eq.${encodeURIComponent(session.user.id)}`, {
-      method: "PATCH",
-      headers: { Prefer: "return=representation" },
-      body: JSON.stringify(patch)
-    }, true);
-    if (Array.isArray(rows) && rows[0]) profile = rows[0];
+  async function recordLoginEvent() {
+    if (!session || !session.user) return;
+    try {
+      await fetch(`${BASE}/rest/v1/login_events`, {
+        method: "POST",
+        headers: { ...authHeaders(true), "Prefer": "return=minimal" },
+        body: JSON.stringify({
+          user_id: session.user.id,
+          user_agent: navigator.userAgent.slice(0, 240)
+        })
+      });
+    } catch (_) {}
+  }
+
+  async function loadProfile() {
+    if (!session || !session.user) return null;
+    await refreshSessionIfNeeded();
+    const url = `${BASE}/rest/v1/profiles?id=eq.${encodeURIComponent(session.user.id)}&select=*`;
+    const res = await fetch(url, { headers: authHeaders(true) });
+    if (!res.ok) return null;
+    const rows = await res.json().catch(() => []);
+    profile = rows[0] || null;
     emit();
     return profile;
   }
 
-  async function pullProgress() {
-    if (!session || !session.user) return null;
-    const rows = await rawFetch(
-      `/rest/v1/user_progress?user_id=eq.${encodeURIComponent(session.user.id)}&select=state_json,xp,updated_at`,
-      { method: "GET" },
-      true
-    );
-    return Array.isArray(rows) && rows[0] ? rows[0] : null;
-  }
-
-  async function pushProgress(state, summary) {
-    if (!isConfigured() || !session || !session.user) return false;
-    if (!navigator.onLine) {
-      syncStatus = "offline";
-      emit();
-      return false;
-    }
-    syncStatus = "syncing";
-    emit();
+  function readLocalProgress() {
     try {
-      await rawFetch("/rest/v1/user_progress?on_conflict=user_id", {
-        method: "POST",
-        headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-        body: JSON.stringify({
-          user_id: session.user.id,
-          schema_version: state.schema || 8,
-          xp: Math.max(0, Math.floor(Number(state.xp) || 0)),
-          level: Math.max(1, Math.floor(Number(summary.level) || 1)),
-          hits: Math.max(0, Math.floor(Number(state.hits) || 0)),
-          attempts: Math.max(0, Math.floor(Number(state.attempts) || 0)),
-          best_streak: Math.max(0, Math.floor(Number(state.bestStreak) || 0)),
-          read_chapters_count: Array.isArray(state.readChapters) ? state.readChapters.length : 0,
-          readiness: Math.min(100, Math.max(0, Math.floor(Number(summary.readiness) || 0))),
-          state_json: state,
-          updated_at: new Date().toISOString()
-        })
-      }, true);
-      syncStatus = "synced";
-      emit();
-      return true;
+      const raw = localStorage.getItem(LOCAL_PROGRESS_KEY);
+      return raw ? JSON.parse(raw) : null;
     } catch (_) {
-      syncStatus = "pending";
-      emit();
-      return false;
-    }
-  }
-
-  function scheduleSync(getPayload) {
-    if (!isConfigured() || !session || !session.user) return;
-    clearTimeout(syncTimer);
-    syncStatus = "pending";
-    emit();
-    syncTimer = setTimeout(() => {
-      const { state, summary } = getPayload();
-      pushProgress(state, summary);
-    }, 2500);
-  }
-
-  async function getMyLoginHistory(limit = 15) {
-    return rawFetch(
-      `/rest/v1/login_events?user_id=eq.${encodeURIComponent(session.user.id)}&order=created_at.desc&limit=${limit}&select=event_type,device_label,created_at`,
-      { method: "GET" },
-      true
-    );
-  }
-
-  async function getLeaderboard(limit = 25) {
-    return rawFetch("/rest/v1/rpc/get_leaderboard", {
-      method: "POST",
-      body: JSON.stringify({ p_limit: limit })
-    }, true);
-  }
-
-  async function adminListUsers() {
-    return rawFetch("/rest/v1/rpc/admin_list_users", {
-      method: "POST",
-      body: JSON.stringify({})
-    }, true);
-  }
-
-  async function adminRecentLogins(limit = 40) {
-    return rawFetch(
-      `/rest/v1/login_events?order=created_at.desc&limit=${limit}&select=email,event_type,device_label,created_at`,
-      { method: "GET" },
-      true
-    );
-  }
-
-  async function resumeSession() {
-    if (!isConfigured() || !session) return null;
-    try {
-      await ensureFreshToken();
-      await fetchProfile();
-      await logEvent("session_resume");
-      return profile;
-    } catch (_) {
-      // Se offline, mantém sessão local sem deslogar
-      if (navigator.onLine) saveSession(null);
       return null;
     }
   }
 
-  window.ArenaAuth = {
+  async function pushProgressNow() {
+    if (!session || !session.user || !isConfigured()) return;
+    const payloadData = readLocalProgress();
+    if (!payloadData) return;
+
+    syncStatus = "syncing";
+    emit();
+    try {
+      await refreshSessionIfNeeded();
+      const res = await fetch(`${BASE}/rest/v1/user_progress?on_conflict=user_id`, {
+        method: "POST",
+        headers: {
+          ...authHeaders(true),
+          "Prefer": "resolution=merge-duplicates,return=minimal"
+        },
+        body: JSON.stringify({
+          user_id: session.user.id,
+          progress_json: payloadData,
+          updated_at: new Date().toISOString()
+        })
+      });
+      syncStatus = res.ok ? "synced" : "error";
+    } catch (_) {
+      syncStatus = "offline";
+    }
+    emit();
+  }
+
+  function scheduleSync(delayMs = 1500) {
+    if (!session || !session.user || !isConfigured()) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => {
+      pushProgressNow();
+    }, delayMs);
+  }
+
+  async function pullProgressToLocal() {
+    if (!session || !session.user || !isConfigured()) return null;
+    await refreshSessionIfNeeded();
+    const url = `${BASE}/rest/v1/user_progress?user_id=eq.${encodeURIComponent(session.user.id)}&select=progress_json,updated_at`;
+    const res = await fetch(url, { headers: authHeaders(true) });
+    if (!res.ok) return null;
+    const rows = await res.json().catch(() => []);
+    const remote = rows[0] && rows[0].progress_json;
+    if (remote && typeof remote === "object") {
+      localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(remote));
+      syncStatus = "synced";
+      emit();
+      return remote;
+    }
+    return null;
+  }
+
+  function ensureModal() {
+    let backdrop = document.getElementById("modalAccount");
+    if (backdrop) return backdrop;
+
+    backdrop = document.createElement("div");
+    backdrop.id = "modalAccount";
+    backdrop.className = "modal-backdrop hidden";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.innerHTML = `
+      <div class="modal-sheet" style="max-width:440px;">
+        <div class="card-head">
+          <div>
+            <span class="kicker">Supabase • v8.0</span>
+            <h2 style="margin-top:6px;">Conta &amp; Nuvem</h2>
+          </div>
+          <button type="button" class="icon-btn" id="btnCloseAccountModal" aria-label="Fechar">✕</button>
+        </div>
+        <div id="accountStatusBox" class="hebrew-inline" style="margin-bottom:12px;"></div>
+        <form id="accountAuthForm">
+          <div style="display:grid;gap:10px;">
+            <input type="text" id="accName" placeholder="Seu nome (opcional no cadastro)">
+            <input type="email" id="accEmail" placeholder="E-mail" required>
+            <input type="password" id="accPassword" placeholder="Senha (mín. 6 caracteres)" required>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary" id="btnAccSignIn">Entrar</button>
+              <button type="button" class="btn" id="btnAccSignUp">Criar conta</button>
+            </div>
+          </div>
+        </form>
+        <div id="accountLoggedBox" class="hidden" style="display:grid;gap:10px;">
+          <button type="button" class="btn btn-teal" id="btnAccSyncNow">Sincronizar agora</button>
+          <button type="button" class="btn btn-danger" id="btnAccSignOut">Sair da conta</button>
+        </div>
+        <p id="accountFeedback" class="muted" style="margin-top:10px;font-size:0.86rem;"></p>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const close = () => backdrop.classList.add("hidden");
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) close();
+    });
+    backdrop.querySelector("#btnCloseAccountModal").addEventListener("click", close);
+
+    const feedback = backdrop.querySelector("#accountFeedback");
+    const form = backdrop.querySelector("#accountAuthForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      feedback.textContent = "Entrando…";
+      try {
+        await signIn(
+          backdrop.querySelector("#accEmail").value.trim(),
+          backdrop.querySelector("#accPassword").value
+        );
+        feedback.textContent = "Sessão iniciada e progresso sincronizado.";
+        renderModalState();
+      } catch (err) {
+        feedback.textContent = err.message;
+      }
+    });
+
+    backdrop.querySelector("#btnAccSignUp").addEventListener("click", async () => {
+      const email = backdrop.querySelector("#accEmail").value.trim();
+      const password = backdrop.querySelector("#accPassword").value;
+      const name = backdrop.querySelector("#accName").value.trim();
+      if (!email || password.length < 6) {
+        feedback.textContent = "Informe e-mail e senha com pelo menos 6 caracteres.";
+        return;
+      }
+      feedback.textContent = "Criando conta…";
+      try {
+        const res = await signUp(email, password, name);
+        feedback.textContent = res.access_token
+          ? "Conta criada e conectada."
+          : "Conta criada. Verifique seu e-mail para confirmar o acesso.";
+        renderModalState();
+      } catch (err) {
+        feedback.textContent = err.message;
+      }
+    });
+
+    backdrop.querySelector("#btnAccSyncNow").addEventListener("click", async () => {
+      feedback.textContent = "Sincronizando…";
+      await pushProgressNow();
+      feedback.textContent = `Estado da nuvem: ${syncStatus}.`;
+      renderModalState();
+    });
+
+    backdrop.querySelector("#btnAccSignOut").addEventListener("click", async () => {
+      await signOut();
+      feedback.textContent = "Sessão encerrada.";
+      renderModalState();
+    });
+
+    return backdrop;
+  }
+
+  function renderModalState() {
+    const backdrop = ensureModal();
+    const statusBox = backdrop.querySelector("#accountStatusBox");
+    const form = backdrop.querySelector("#accountAuthForm");
+    const loggedBox = backdrop.querySelector("#accountLoggedBox");
+
+    if (!isConfigured()) {
+      statusBox.textContent = "Configure supabaseUrl e supabaseAnonKey em js/cloud-config.js.";
+    } else if (session && session.user) {
+      statusBox.textContent = `Conectado como ${session.user.email || session.user.id} • Status: ${syncStatus}`;
+    } else {
+      statusBox.textContent = `Modo local ativo • Nuvem: ${syncStatus}`;
+    }
+
+    const isLogged = Boolean(session && session.user);
+    form.classList.toggle("hidden", isLogged);
+    loggedBox.classList.toggle("hidden", !isLogged);
+  }
+
+  function openAccountModal() {
+    renderModalState();
+    ensureModal().classList.remove("hidden");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("btnAccount");
+    if (btn) btn.addEventListener("click", openAccountModal);
+
+    if (session && session.user && isConfigured()) {
+      loadProfile().catch(() => {});
+    }
+  });
+
+  window.ArenaAuthDB = {
     isConfigured,
-    getSnapshot,
-    onChange,
-    resumeSession,
-    signUp,
+    getState,
+    subscribe,
     signIn,
+    signUp,
     signOut,
-    sendPasswordReset,
-    updateProfile,
-    pullProgress,
-    pushProgress,
+    loadProfile,
+    pushProgressNow,
+    pullProgressToLocal,
     scheduleSync,
-    getMyLoginHistory,
-    getLeaderboard,
-    adminListUsers,
-    adminRecentLogins
+    openAccountModal
   };
 })();

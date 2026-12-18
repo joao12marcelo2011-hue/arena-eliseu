@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0c111d" />
-  <meta name="description" content="Arena Eliseu — Estudo gamificado de 2 Reis 2–9 para o Vestibular Bíblico 2027 (IEADPE Área 19)." />
+  <meta name="theme-color" content="#080d18" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Arena Eliseu — Plataforma PWA de estudo gamificado de 2 Reis 2–9 para o Vestibular Bíblico 2027 (IEADPE Área 19)." />
   <title>Arena Eliseu — 2 Reis 2–9</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
@@ -20,28 +23,64 @@
         <span class="badge">Vestibular Bíblico 2027 • IEADPE Área 19</span>
         <span class="badge countdown" id="countdown">--d --h --m</span>
       </div>
-      <h1>A Vida do Profeta Eliseu (2 Reis 2–9)</h1>
-      <p class="meta">23/01/2027 às 14h • Rio Doce Cohab • Prova: 1h (tolerância 20 min)</p>
 
-      <div class="xp-box">
-        <div class="row">
-          <strong id="rankLabel">Nível 1 • Iniciante</strong>
-          <span class="xp-text" id="xpLabel">0 / 1000 XP</span>
+      <div class="hero-main">
+        <div class="hero-title-wrap">
+          <h1>Arena Eliseu</h1>
+          <p class="meta">2 Reis 2–9 • 23/01/2027 às 14h • Rio Doce Cohab</p>
+        </div>
+
+        <div class="level-ring" aria-label="Progresso do nível">
+          <svg viewBox="0 0 60 60" class="ring-svg" aria-hidden="true">
+            <circle cx="30" cy="30" r="25" class="ring-bg" />
+            <circle cx="30" cy="30" r="25" class="ring-progress" id="ringProgress" />
+          </svg>
+          <div class="ring-text">
+            <span class="ring-label">NV</span>
+            <strong id="levelNum">1</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-panel">
+        <div class="row hud-row">
+          <div>
+            <strong id="rankLabel">Iniciante</strong>
+            <span class="hud-sub" id="nextLevelLabel">Carregando progresso...</span>
+          </div>
+          <div class="hud-right">
+            <span class="xp-text" id="xpLabel">0 XP</span>
+            <span class="readiness-pill" id="readinessLabel">Prontidão: 0%</span>
+          </div>
         </div>
         <div class="xp-track">
           <div class="xp-fill" id="xpFill"></div>
         </div>
-        <div class="mini-stats">
-          <span>Acertos: <strong id="statHits">0</strong></span>
-          <span>Precisão: <strong id="statAccuracy">0%</strong></span>
-          <span>Sequência: <strong id="statStreak">0</strong></span>
+
+        <div class="hud-chips">
+          <div class="chip">
+            <span class="chip-label">Acertos</span>
+            <strong id="statHits">0</strong>
+          </div>
+          <div class="chip">
+            <span class="chip-label">Precisão</span>
+            <strong id="statAccuracy">0%</strong>
+          </div>
+          <div class="chip">
+            <span class="chip-label">Sequência</span>
+            <strong id="statStreak">0</strong>
+          </div>
+          <div class="chip chip-goal">
+            <span class="chip-label" id="dailyGoalText">Meta: 0/10</span>
+            <div class="mini-bar"><div id="dailyGoalFill"></div></div>
+          </div>
         </div>
       </div>
     </header>
 
     <nav class="desktop-tabs" aria-label="Navegação principal">
       <button type="button" class="tab-btn active" data-tab="trilha">Trilha</button>
-      <button type="button" class="tab-btn" data-tab="quiz">Quiz</button>
+      <button type="button" class="tab-btn" data-tab="quiz">Quiz &amp; Cards</button>
       <button type="button" class="tab-btn" data-tab="jogo">Jogo</button>
       <button type="button" class="tab-btn" data-tab="prova">Prova</button>
       <button type="button" class="tab-btn" data-tab="erros">Erros <span class="tab-badge err-badge hidden">0</span></button>
@@ -54,69 +93,190 @@
         <div class="card">
           <div class="row">
             <div>
-              <h2>Trilha (2 Reis 2–9)</h2>
-              <p class="muted">Marque os capítulos lidos e toque em <strong>Treinar</strong> para revisar o quiz.</p>
+              <h2>Trilha de 2 Reis 2–9</h2>
+              <p class="muted">Pesquise fatos, consulte números-chave e acompanhe sua leitura por capítulo.</p>
             </div>
             <span class="pill" id="trilhaProgressLabel">0 / 8 lidos</span>
           </div>
           <div class="xp-track track-sm">
             <div class="xp-fill" id="trilhaProgressFill"></div>
           </div>
+
+          <div class="search-bar">
+            <input type="search" id="globalSearchInput" placeholder="Buscar no estudo (ex: Dotã, 42, sal, Nabote, Geazi)..." aria-label="Buscar capítulos, questões e cards" />
+            <button type="button" class="btn-small hidden" id="clearSearchBtn">Limpar</button>
+          </div>
+          <div id="searchResultsBox" class="search-results hidden"></div>
+
+          <details class="ref-details">
+            <summary>Rota geográfica e Números-Chave (consulta rápida) ▾</summary>
+            <div class="route-strip" aria-label="Sequência geográfica de 2 Reis 2–9">
+              <span>Gilgal</span><span class="route-arrow">→</span>
+              <span>Betel</span><span class="route-arrow">→</span>
+              <span>Jericó</span><span class="route-arrow">→</span>
+              <span>Jordão</span><span class="route-arrow">→</span>
+              <span>Suném</span><span class="route-arrow">→</span>
+              <span>Dotã</span><span class="route-arrow">→</span>
+              <span>Samaria</span><span class="route-arrow">→</span>
+              <span>Ramote-Gileade</span>
+            </div>
+            <div class="numbers-grid" id="numbersRefBox"></div>
+          </details>
+
           <div class="grid" id="trilhaGrid"></div>
         </div>
       </section>
 
-      <!-- QUIZ -->
+      <!-- QUIZ / RESPOSTA CURTA / FLASHCARDS -->
       <section id="tab-quiz" class="panel">
         <div class="card">
-          <div class="quiz-controls">
-            <select id="capFilter" aria-label="Filtrar questões">
-              <option value="all">Todos os capítulos</option>
-              <option value="errors">Caderno de Erros</option>
-              <option value="2">2 Reis 2</option>
-              <option value="3">2 Reis 3</option>
-              <option value="4">2 Reis 4</option>
-              <option value="5">2 Reis 5</option>
-              <option value="6">2 Reis 6</option>
-              <option value="7">2 Reis 7</option>
-              <option value="8">2 Reis 8</option>
-              <option value="9">2 Reis 9</option>
+          <div class="segmented seg-3" role="tablist" aria-label="Modo de estudo">
+            <button type="button" class="seg-btn active" id="modeQuizBtn" role="tab" aria-selected="true">Quiz</button>
+            <button type="button" class="seg-btn" id="modeShortBtn" role="tab" aria-selected="false">Resposta curta</button>
+            <button type="button" class="seg-btn" id="modeFlashBtn" role="tab" aria-selected="false">Flashcards</button>
+          </div>
+
+          <div class="quiz-controls" id="quizControlsBar">
+            <select id="capFilter" aria-label="Filtrar por capítulo"></select>
+            <select id="typeFilter" aria-label="Filtrar por tipo de questão">
+              <option value="all">Todos os tipos</option>
+              <option value="me">Múltipla escolha</option>
+              <option value="vf">Verdadeiro / Falso</option>
+              <option value="ms">Múltipla seleção</option>
             </select>
-            <button type="button" id="shuffleQBtn">Embaralhar</button>
+            <button type="button" class="icon-btn" id="shuffleQBtn" aria-label="Embaralhar" title="Embaralhar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            </button>
           </div>
 
-          <div id="emptyQuizBox" class="empty-box hidden">
-            <strong>Nenhum erro pendente!</strong>
-            <p class="muted">Você não tem questões salvas no Caderno de Erros agora.</p>
-            <button type="button" class="primary" id="backToAllBtn">Treinar todos os capítulos</button>
+          <!-- SUBMODO 1: QUIZ -->
+          <div id="quizPanelBody">
+            <label class="inline-toggle">
+              <input type="checkbox" id="shuffleOptsChk" checked />
+              <span>Embaralhar ordem das alternativas (A–D)</span>
+            </label>
+
+            <div id="emptyQuizBox" class="empty-box hidden">
+              <strong>Nenhuma questão nesse filtro!</strong>
+              <p class="muted">Ajuste o capítulo/tipo ou volte para todas as questões.</p>
+              <button type="button" class="primary" id="backToAllBtn">Treinar todos os capítulos</button>
+            </div>
+
+            <div id="quizCardBody">
+              <div class="round-progress"><div id="qRoundFill"></div></div>
+
+              <div class="row quiz-meta">
+                <div class="pill-group">
+                  <span class="pill" id="qBadge">Q001 • ME</span>
+                  <span class="pill subtle" id="qChapter">2 Reis 2</span>
+                </div>
+                <div class="pill-group">
+                  <span class="pill streak-pill hidden" id="qStreak">2 seguidas</span>
+                  <span class="muted counter-mono" id="qCounter">1 / 1</span>
+                </div>
+              </div>
+
+              <h2 class="question-text" id="qText"></h2>
+              <p class="hint hidden" id="qHint">Marque TODAS as opções corretas e toque em Confirmar.</p>
+
+              <div id="qOpts"></div>
+
+              <div class="action-row">
+                <button type="button" class="primary full-w hidden" id="confirmMsBtn" disabled>Confirmar resposta</button>
+              </div>
+
+              <div id="qFeedback" class="feedback hidden" aria-live="polite"></div>
+
+              <div class="nav-row">
+                <button type="button" id="prevQBtn">Anterior</button>
+                <button type="button" class="primary" id="nextQBtn">Próxima</button>
+              </div>
+              <p class="kb-hint">Teclado: 1–4 para marcar, Enter para avançar e ← / → para navegar.</p>
+            </div>
+
+            <div id="quizResultBox" class="result-box hidden">
+              <span class="badge">Rodada finalizada</span>
+              <h2 id="resTitle">Bom trabalho!</h2>
+              <p class="muted" id="resSubtitle">Confira o desempenho desta sessão.</p>
+              <div class="stats-grid result-grid">
+                <div class="stat-tile"><span class="muted">Acertos</span><strong id="resHits">0</strong></div>
+                <div class="stat-tile"><span class="muted">Erros</span><strong id="resErrs">0</strong></div>
+                <div class="stat-tile"><span class="muted">Precisão</span><strong id="resAcc">0%</strong></div>
+                <div class="stat-tile"><span class="muted">XP ganho</span><strong id="resXp">+0</strong></div>
+              </div>
+              <div class="action-row wrap center-row">
+                <button type="button" class="primary hidden" id="resPracticeErrBtn">Treinar erros da rodada</button>
+                <button type="button" class="primary" id="resRestartBtn">Nova rodada</button>
+                <button type="button" id="resTrilhaBtn">Voltar à Trilha</button>
+              </div>
+            </div>
           </div>
 
-          <div id="quizCardBody">
+          <!-- SUBMODO 2: RESPOSTA CURTA (RECUPERAÇÃO ATIVA) -->
+          <div id="shortPanelBody" class="hidden">
             <div class="row quiz-meta">
-              <div class="pill-group">
-                <span class="pill" id="qBadge">Q001 • ME</span>
-                <span class="pill subtle" id="qChapter">2 Reis 2</span>
-              </div>
-              <div class="pill-group">
-                <span class="pill streak-pill hidden" id="qStreak">0 seguidas</span>
-                <span class="muted" id="qCounter">1 / 30</span>
-              </div>
+              <span class="pill subtle" id="saChapter">2 Reis 2</span>
+              <span class="muted counter-mono" id="saCounter">1 / 1</span>
             </div>
+            <p class="muted">Digite a resposta curta (1–2 palavras ou número). Sem alternativas para treinar memória pura.</p>
+            <h2 class="question-text sa-prompt" id="saPrompt"></h2>
 
-            <h2 class="question-text" id="qText"></h2>
-            <p class="hint hidden" id="qHint">Marque TODAS as opções corretas e toque em Confirmar.</p>
+            <form id="saForm" class="sa-form" autocomplete="off">
+              <input type="text" id="saInput" placeholder="Sua resposta..." aria-label="Digite sua resposta curta" />
+              <div class="nav-row compact-top">
+                <button type="button" id="saRevealBtn">Revelar resposta</button>
+                <button type="submit" class="primary" id="saSubmitBtn">Verificar</button>
+              </div>
+            </form>
 
-            <div id="qOpts"></div>
-
-            <div class="action-row">
-              <button type="button" class="primary hidden" id="confirmMsBtn" disabled>Confirmar resposta</button>
-            </div>
-
-            <div id="qFeedback" class="feedback hidden"></div>
+            <div id="saFeedback" class="feedback hidden" aria-live="polite"></div>
 
             <div class="nav-row">
-              <button type="button" id="prevQBtn">Anterior</button>
-              <button type="button" class="primary" id="nextQBtn">Próxima</button>
+              <button type="button" id="saPrevBtn">Anterior</button>
+              <button type="button" class="primary" id="saNextBtn">Próximo desafio</button>
+            </div>
+          </div>
+
+          <!-- SUBMODO 3: FLASHCARDS COM REPETIÇÃO ESPAÇADA (LEITNER) -->
+          <div id="flashPanelBody" class="hidden">
+            <div class="fc-toolbar">
+              <div class="pill-group">
+                <button type="button" class="preset-btn active" id="fcSourceQuickBtn">Cards rápidos</button>
+                <button type="button" class="preset-btn" id="fcSourceQuizBtn">Do Quiz</button>
+              </div>
+              <div class="pill-group">
+                <span class="pill warn-pill" id="fcDuePill">0 p/ hoje</span>
+                <span class="muted counter-mono" id="fcCounter">1 / 1</span>
+              </div>
+            </div>
+
+            <div class="flashcard-stage">
+              <div class="flashcard" id="fcCard" role="button" tabindex="0" aria-label="Virar flashcard">
+                <div class="fc-face fc-front">
+                  <div class="row">
+                    <span class="pill subtle" id="fcChapter">2 Reis 2</span>
+                    <span class="pill" id="fcBoxPill">Caixa 1</span>
+                  </div>
+                  <p class="fc-question" id="fcFrontText"></p>
+                  <span class="fc-tap-hint">Toque (ou Espaço) para revelar</span>
+                </div>
+                <div class="fc-face fc-back">
+                  <span class="badge">Resposta</span>
+                  <strong class="fc-answer" id="fcBackAnswer"></strong>
+                  <p class="muted" id="fcBackExp"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="fc-rate-row">
+              <button type="button" class="btn-danger-outline" id="fcMissBtn">Errei<small>Caixa 1</small></button>
+              <button type="button" class="btn-warn-outline" id="fcHardBtn">Difícil<small>Repetir</small></button>
+              <button type="button" class="btn-ok" id="fcHitBtn">Lembrei<small>+5 XP</small></button>
+            </div>
+
+            <div class="nav-row compact-top">
+              <button type="button" id="fcPrevBtn">Anterior</button>
+              <button type="button" id="fcNextBtn">Próximo card</button>
             </div>
           </div>
         </div>
@@ -127,15 +287,25 @@
         <div class="card">
           <div class="row">
             <div>
-              <h2>Jogo: Fato × Capítulo</h2>
-              <p class="muted">Toque em um fato e no capítulo correspondente (em qualquer ordem).</p>
+              <h2>Fato × Capítulo</h2>
+              <p class="muted">Ligue cada fato ao capítulo correspondente. Toque de novo para desmarcar.</p>
             </div>
-            <span class="pill" id="gameRoundLabel">Rodada 1 / 3</span>
+            <span class="pill" id="gameRoundLabel">Rodada 1 / 5</span>
           </div>
 
           <div class="game-stats">
             <span id="matchStatus">Pares: <strong>0 / 6</strong></span>
             <span id="matchMisses">Erros: <strong>0</strong></span>
+            <span id="gameTimer" class="counter-mono">00:00</span>
+            <span id="gameBestLabel" class="best-pill hidden">Recorde: --</span>
+          </div>
+
+          <div id="gameCompleteBox" class="win-banner hidden">
+            <div>
+              <strong id="gameCompleteTitle">Rodada concluída!</strong>
+              <p class="muted" id="gameCompleteText"></p>
+            </div>
+            <button type="button" class="primary btn-small" id="gameNextAfterWinBtn">Próxima</button>
           </div>
 
           <div class="match-grid" id="matchGrid"></div>
@@ -147,59 +317,118 @@
         </div>
       </section>
 
-      <!-- PROVA -->
+      <!-- PROVA (SIMULADO REAL + CRONÔMETRO + DOMÍNIO POR CAPÍTULO) -->
       <section id="tab-prova" class="panel">
         <div class="card">
-          <div class="row">
-            <div>
-              <h2>Simulador de Prova</h2>
-              <p class="muted">Controle seu tempo como no dia oficial (1h) ou faça um treino rápido (15 min).</p>
+          <div class="segmented" role="tablist" aria-label="Modo de prova">
+            <button type="button" class="seg-btn active" id="examSubModeSimBtn" role="tab" aria-selected="true">Simulado com nota</button>
+            <button type="button" class="seg-btn" id="examSubModeTimerBtn" role="tab" aria-selected="false">Cronômetro livre</button>
+          </div>
+
+          <!-- SIMULADO COM NOTA -->
+          <div id="examSimPanel">
+            <div id="examSetupView">
+              <h2>Simulado Cronometrado</h2>
+              <p class="muted">Sem feedback durante a prova — igual ao dia oficial. Ao terminar, você recebe a nota (0 a 10) e o gabarito comentado.</p>
+
+              <div class="preset-row">
+                <button type="button" class="preset-btn active" id="examSize10">10 questões</button>
+                <button type="button" class="preset-btn" id="examSize20">20 questões</button>
+                <button type="button" class="preset-btn" id="examSize30">30 questões</button>
+              </div>
+              <p class="meta" id="examTimeLabel">Tempo limite sugerido: 15 minutos.</p>
+              <div class="action-row">
+                <button type="button" class="primary full-w" id="startExamBtn">Iniciar Simulado agora</button>
+              </div>
             </div>
-            <div class="pill-group">
-              <button type="button" class="preset-btn active" id="preset60Btn">60 min</button>
+
+            <div id="examActiveView" class="hidden">
+              <div class="exam-topbar">
+                <span class="timer-inline counter-mono" id="examTimerDisplay">15:00</span>
+                <button type="button" class="preset-btn" id="examFlagBtn">Marcar p/ revisar</button>
+              </div>
+              <div class="xp-track track-sm"><div class="xp-fill timer-fill" id="examTimerFill"></div></div>
+
+              <div class="exam-palette" id="examPalette" aria-label="Mapa de questões"></div>
+
+              <div class="row quiz-meta">
+                <span class="pill" id="examQMeta">Questão 1</span>
+              </div>
+              <h2 class="question-text" id="examQText"></h2>
+              <div id="examQOpts"></div>
+
+              <div class="nav-row">
+                <button type="button" id="examPrevBtn">Anterior</button>
+                <button type="button" class="primary" id="examNextBtn">Próxima</button>
+              </div>
+              <div class="action-row">
+                <button type="button" class="btn-danger-outline full-w" id="examFinishBtn">Entregar e corrigir prova</button>
+              </div>
+            </div>
+
+            <div id="examResultView" class="hidden">
+              <div class="exam-score-hero">
+                <span class="badge">Resultado do Simulado</span>
+                <div class="score-big" id="examScoreVal">0,0</div>
+                <p class="muted" id="examScoreMsg"></p>
+              </div>
+              <div class="stats-grid">
+                <div class="stat-tile"><span class="muted">Acertos</span><strong id="examResHits">0</strong></div>
+                <div class="stat-tile"><span class="muted">Erros</span><strong id="examResErrs">0</strong></div>
+                <div class="stat-tile"><span class="muted">Tempo gasto</span><strong id="examResTime">00:00</strong></div>
+                <div class="stat-tile"><span class="muted">Média/questão</span><strong id="examResAvg">0s</strong></div>
+              </div>
+              <div class="action-row">
+                <button type="button" class="primary full-w" id="examNewBtn">Fazer novo Simulado</button>
+              </div>
+              <h3 class="sub-heading">Gabarito comentado</h3>
+              <div id="examReviewList"></div>
+            </div>
+          </div>
+
+          <!-- CRONÔMETRO LIVRE -->
+          <div id="examFreeTimerPanel" class="hidden">
+            <div class="row">
+              <div>
+                <h2>Cronômetro Livre</h2>
+                <p class="muted">Salvo automaticamente — continua exato mesmo se fechar a aba.</p>
+              </div>
+              <button type="button" class="preset-btn" id="soundToggleBtn" aria-pressed="true">Som: Ligado</button>
+            </div>
+
+            <div class="preset-row">
+              <button type="button" class="preset-btn active" id="preset60Btn">60 min (Oficial)</button>
+              <button type="button" class="preset-btn" id="preset30Btn">30 min</button>
               <button type="button" class="preset-btn" id="preset15Btn">15 min</button>
             </div>
-          </div>
 
-          <div class="timer-box">
-            <div class="timer" id="timerDisplay">60:00</div>
-            <div class="xp-track">
-              <div class="xp-fill timer-fill" id="timerProgressFill"></div>
+            <div class="timer-box">
+              <div class="timer" id="timerDisplay">60:00</div>
+              <div class="xp-track"><div class="xp-fill timer-fill" id="timerProgressFill"></div></div>
+              <p class="muted" id="timerStatus">Pronto para iniciar.</p>
             </div>
-            <p class="muted" id="timerStatus">Pronto para iniciar.</p>
-          </div>
 
-          <div class="action-row wrap">
-            <button type="button" class="primary" id="startTimerBtn">Iniciar</button>
-            <button type="button" id="pauseTimerBtn">Pausar</button>
-            <button type="button" id="resetTimerBtn">Resetar</button>
+            <div class="action-row wrap">
+              <button type="button" class="primary" id="startTimerBtn">Iniciar</button>
+              <button type="button" id="pauseTimerBtn">Pausar</button>
+              <button type="button" id="resetTimerBtn">Resetar</button>
+            </div>
           </div>
         </div>
 
         <div class="card card-gap">
-          <h2>Seu desempenho geral</h2>
+          <h2>Desempenho geral e por capítulo</h2>
           <div class="stats-grid">
-            <div class="stat-tile">
-              <span class="muted">Acertos</span>
-              <strong id="sumHits">0</strong>
-            </div>
-            <div class="stat-tile">
-              <span class="muted">Erros pendentes</span>
-              <strong id="sumErrs">0</strong>
-            </div>
-            <div class="stat-tile">
-              <span class="muted">Precisão</span>
-              <strong id="sumAcc">0%</strong>
-            </div>
-            <div class="stat-tile">
-              <span class="muted">Melhor sequência</span>
-              <strong id="sumBestStreak">0</strong>
-            </div>
-            <div class="stat-tile">
-              <span class="muted">Rodadas no jogo</span>
-              <strong id="sumWins">0</strong>
-            </div>
+            <div class="stat-tile"><span class="muted">Acertos</span><strong id="sumHits">0</strong></div>
+            <div class="stat-tile"><span class="muted">Erros ativos</span><strong id="sumErrs">0</strong></div>
+            <div class="stat-tile"><span class="muted">Precisão</span><strong id="sumAcc">0%</strong></div>
+            <div class="stat-tile"><span class="muted">Melhor sequência</span><strong id="sumBestStreak">0</strong></div>
+            <div class="stat-tile"><span class="muted">Dias seguidos</span><strong id="sumDailyStreak">0d</strong></div>
+            <div class="stat-tile"><span class="muted">Vitórias Jogo</span><strong id="sumWins">0</strong></div>
+            <div class="stat-tile"><span class="muted">Melhor tempo</span><strong id="sumBestTime">--</strong></div>
           </div>
+          <p class="focus-hint" id="weakestCapHint"></p>
+          <div class="mastery-list" id="chapterMasteryList"></div>
         </div>
       </section>
 
@@ -212,6 +441,20 @@
               <p class="muted" id="errosCountLabel">0 questões para revisar.</p>
             </div>
           </div>
+          <div class="quiz-controls err-controls">
+            <input type="search" id="errSearchInput" placeholder="Buscar erro..." aria-label="Buscar no caderno de erros" />
+            <select id="errCapFilter" aria-label="Filtrar erros por capítulo">
+              <option value="all">Todos cap.</option>
+              <option value="2">2 Reis 2</option>
+              <option value="3">2 Reis 3</option>
+              <option value="4">2 Reis 4</option>
+              <option value="5">2 Reis 5</option>
+              <option value="6">2 Reis 6</option>
+              <option value="7">2 Reis 7</option>
+              <option value="8">2 Reis 8</option>
+              <option value="9">2 Reis 9</option>
+            </select>
+          </div>
           <div class="action-row wrap">
             <button type="button" class="primary" id="practiceErrorsBtn">Treinar erros no Quiz</button>
             <button type="button" class="btn-danger-outline" id="clearErrorsBtn">Limpar todos</button>
@@ -220,39 +463,94 @@
         </div>
       </section>
 
-      <!-- PLANO & BACKUP -->
+      <!-- PLANO, CONQUISTAS, DIAGNÓSTICO & BACKUP -->
       <section id="tab-plano" class="panel">
         <div class="card">
           <div class="row">
             <div>
               <h2>Cronograma até 23/01/2027</h2>
-              <p class="muted">Marque cada etapa concluída na sua preparação.</p>
+              <p class="muted">Marque cada etapa concluída na preparação.</p>
             </div>
             <span class="pill" id="schedProgressLabel">0 / 6</span>
           </div>
-          <div class="xp-track track-sm">
-            <div class="xp-fill" id="schedProgressFill"></div>
-          </div>
+          <div class="xp-track track-sm"><div class="xp-fill" id="schedProgressFill"></div></div>
           <div id="scheduleList"></div>
         </div>
 
         <div class="card card-gap">
-          <h2>Checklist do Dia D</h2>
+          <h2>Conquistas</h2>
+          <p class="muted">Desbloqueie medalhas conforme avança nos estudos.</p>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+
+        <div class="card card-gap">
+          <h2>Histórico de Simulados</h2>
+          <div id="examHistoryList"></div>
+        </div>
+
+        <div class="card card-gap">
+          <h2>Preferências e Dia D</h2>
+          <div class="settings-list">
+            <label class="setting-row">
+              <span>Meta diária de questões</span>
+              <select id="goalSelect" aria-label="Meta diária">
+                <option value="5">5 / dia</option>
+                <option value="10">10 / dia</option>
+                <option value="15">15 / dia</option>
+                <option value="20">20 / dia</option>
+              </select>
+            </label>
+            <label class="setting-row">
+              <span>Som ao concluir cronômetro</span>
+              <input type="checkbox" id="settingSound" />
+            </label>
+            <label class="setting-row">
+              <span>Vibração háptica (celular)</span>
+              <input type="checkbox" id="settingVibrate" />
+            </label>
+            <label class="setting-row">
+              <span>Embaralhar alternativas no Quiz</span>
+              <input type="checkbox" id="settingShuffleOpts" />
+            </label>
+          </div>
           <div class="info-list">
-            <p><strong>Data e horário:</strong> 23/01/2027 às 14h (tolerância de 20 min)</p>
-            <p><strong>Local:</strong> Rio Doce Cohab • IEADPE Área 19</p>
-            <p><strong>Material:</strong> caneta azul ou preta • duração: 1 hora</p>
+            <p><strong>Prova:</strong> 23/01/2027 às 14h (tolerância de 20 min) • duração: 1 hora</p>
+            <p><strong>Local:</strong> Rio Doce Cohab • IEADPE Área 19 • caneta azul ou preta</p>
           </div>
         </div>
 
         <div class="card card-gap">
           <h2>Backup do progresso</h2>
-          <p class="muted">Salve uma cópia em JSON se for trocar de celular ou limpar o navegador.</p>
+          <p class="muted">Schema v6 — compatível com backups antigos. No celular, <strong>Copiar / Colar</strong> é mais rápido.</p>
           <div class="action-row wrap">
-            <button type="button" id="exportBtn">Exportar (JSON)</button>
-            <label class="btn-label" for="importInput">Importar (JSON)</label>
+            <button type="button" class="primary" id="copyBackupBtn">Copiar backup</button>
+            <button type="button" id="pasteBackupBtn">Colar backup</button>
+            <button type="button" id="exportBtn">Baixar .JSON</button>
+            <label class="btn-label" for="importInput">Importar .JSON</label>
             <input type="file" id="importInput" accept="application/json,.json" hidden />
             <button type="button" class="btn-danger-outline" id="resetBtn">Resetar tudo</button>
+          </div>
+
+          <div id="pasteBackupBox" class="paste-box hidden">
+            <textarea id="pasteBackupInput" rows="4" placeholder="Cole aqui o texto do backup JSON..."></textarea>
+            <div class="nav-row compact-top">
+              <button type="button" id="cancelBackupBtn">Cancelar</button>
+              <button type="button" class="primary" id="applyBackupBtn">Restaurar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-gap">
+          <h2>Diagnóstico do App (PWA)</h2>
+          <div class="diag-grid">
+            <div><span class="muted">Versão</span><strong>v6.0</strong></div>
+            <div><span class="muted">Rede</span><strong id="diagStatus">Online</strong></div>
+            <div><span class="muted">Dados locais</span><strong id="diagStorage">0 KB</strong></div>
+            <div><span class="muted">Cache Offline</span><strong id="diagSw">Verificando...</strong></div>
+          </div>
+          <div class="action-row wrap">
+            <button type="button" class="primary hidden" id="installAppBtn">Instalar App no celular</button>
+            <button type="button" id="forceUpdateBtn">Forçar atualização</button>
           </div>
         </div>
       </section>
@@ -287,14 +585,11 @@
     </button>
   </nav>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="updateBanner" class="update-banner hidden" role="alert">
+    <span>Nova versão disponível!</span>
+    <button type="button" class="primary btn-small" id="updateNowBtn">Atualizar</button>
+  </div>
 
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
-  </script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

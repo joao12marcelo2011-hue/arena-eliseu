@@ -1,0 +1,62 @@
+:root {
+  --bg: #0c111d;
+  --card: #151d2e;
+  --card-2: #1c273d;
+  --text: #eef2ff;
+  --muted: #9fb0d0;
+  --accent: #38bdf8;
+  --ok: #22c55e;
+  --err: #ef4444;
+  --warn: #f59e0b;
+  --border: rgba(255, 255, 255, 0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 16px; padding-bottom: 92px; }
+.app-shell { max-width: 980px; margin: 0 auto; }
+.hero, .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+.hero { background: linear-gradient(135deg, #13223b, #1d3557); margin-bottom: 14px; }
+.badge { display: inline-block; background: rgba(56,189,248,.18); color: var(--accent); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.countdown { background: rgba(245,158,11,.18); color: var(--warn); }
+h1 { font-size: 1.45rem; }
+h2 { font-size: 1.15rem; }
+.meta, .muted { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+.xp-box { margin-top: 12px; background: rgba(0,0,0,.25); padding: 10px 12px; border-radius: 10px; }
+.xp-track { height: 10px; background: #090e18; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--ok)); transition: width .3s; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.desktop-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+button, select, .btn-label {
+  background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 10px; padding: 9px 13px; font-weight: 600; cursor: pointer; font-size: 0.9rem;
+}
+button.active, button.primary { background: var(--accent); color: #06131f; border-color: transparent; }
+button:disabled { opacity: 0.45; cursor: default; }
+.panel { display: none; }
+.panel.active { display: block; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+.tile { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.opt { display: block; width: 100%; text-align: left; margin-top: 8px; }
+.opt.selected { border-color: var(--accent); background: rgba(56,189,248,.18); }
+.opt.ok { border-color: var(--ok); background: rgba(34,197,94,.2); }
+.opt.err { border-color: var(--err); background: rgba(239,68,68,.2); }
+.feedback { margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(56,189,248,.12); font-size: 0.92rem; }
+.pill { background: rgba(56,189,248,.18); color: var(--accent); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.timer { font-size: 2.2rem; font-weight: 800; color: var(--warn); margin-top: 8px; font-variant-numeric: tabular-nums; }
+.mobile-nav {
+  display: none;
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: rgba(12, 17, 29, 0.96);
+  border-top: 1px solid var(--border);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(6, 1fr); gap: 4px; z-index: 999;
+}
+.nav-item { padding: 8px 4px; font-size: 12px; border-radius: 8px; }
+.nav-item.active { background: var(--accent); color: #06131f; }
+@media (max-width: 768px) {
+  .desktop-tabs { display: none; }
+  .mobile-nav { display: grid; }
+}
+```[span_0](start_span)[span_0](end_span)
+
+Se quiseres, a seguir mando o `js/questoes.js` ou o `js/app.js` no mesmo formato.

@@ -1,5 +1,6 @@
 (() => {
   const DAY_MS = 86400000;
+  let sharedAudioCtx = null;
 
   function escapeHtml(str) {
     return String(str ?? "").replace(/[&<>"']/g, ch => ({
@@ -40,7 +41,7 @@
   }
 
   function formatDateBR(iso) {
-    const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})(?!\d)/);
     return m ? `${m[3]}/${m[2]}/${m[1]}` : String(iso || "");
   }
 
@@ -64,25 +65,44 @@
     return arr;
   }
 
+  function scheduleChime(ctx) {
+    try {
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const start = now + i * 0.16;
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.16, start + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.5);
+      });
+    } catch (_) {}
+  }
+
   function playChime(soundOn = true) {
     if (!soundOn) return;
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      [523.25, 659.25, 783.99].forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
-        gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + i * 0.16 + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.45);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(ctx.currentTime + i * 0.16);
-        osc.stop(ctx.currentTime + i * 0.16 + 0.5);
-      });
+      if (!sharedAudioCtx || sharedAudioCtx.state === "closed") {
+        sharedAudioCtx = new AudioCtx();
+      }
+      const ctx = sharedAudioCtx;
+      if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+        Promise.resolve(ctx.resume())
+          .then(() => {
+            if (ctx.state === "running") scheduleChime(ctx);
+          })
+          .catch(() => {});
+      } else {
+        scheduleChime(ctx);
+      }
     } catch (_) {}
   }
 

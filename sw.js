@@ -1,4 +1,4 @@
-const CACHE_NAME = "arena-eliseu-v7.0";
+const CACHE_NAME = "arena-eliseu-v7.1";
 const ASSETS = [
   "./",
   "./index.html",
@@ -18,19 +18,29 @@ const ASSETS = [
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(ASSETS))
-      .catch(() => {})
+    caches.open(CACHE_NAME).then(async cache => {
+      const results = await Promise.allSettled(
+        ASSETS.map(async asset => {
+          const res = await fetch(asset, { cache: "no-cache" });
+          if (!res.ok || res.status !== 200) throw new Error(`${asset}: ${res.status}`);
+          await cache.put(asset, res);
+        })
+      );
+      results
+        .filter(r => r.status === "rejected")
+        .forEach(r => console.warn("[SW] Falha no precache:", r.reason));
+    })
   );
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))
-    )
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)));
+      await self.clients.claim();
+    })()
   );
-  self.clients.claim();
 });
 
 self.addEventListener("message", event => {
@@ -46,11 +56,10 @@ self.addEventListener("fetch", event => {
 
   const isNavigation = event.request.mode === "navigate";
 
-  // Network-first com fallback offline seguro
   event.respondWith(
     fetch(event.request, { cache: "no-cache" })
       .then(response => {
-        if (response && response.ok) {
+        if (response && response.ok && response.status === 200) {
           const clone = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
         }

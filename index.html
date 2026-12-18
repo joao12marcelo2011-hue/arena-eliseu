@@ -891,6 +891,61 @@
     </div>
   </div>
 
+  <!-- Modal de Conta / Login / Perfil / Ranking / Admin -->
+  <div id="modalAccount" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+    <div class="modal-sheet" style="max-width:520px;">
+      <div class="card-head">
+        <div>
+          <span class="kicker">Supabase • v8.0</span>
+          <h2 id="accountModalTitle" style="margin-top:6px;">Conta &amp; Nuvem</h2>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseAccountModal" aria-label="Fechar conta">✕</button>
+      </div>
+
+      <div id="accountStatusBox" class="hebrew-inline" style="margin-bottom:12px;"></div>
+
+      <!-- Abas internas do modal -->
+      <div class="subrail" role="group" aria-label="Seções da conta" style="margin-bottom:12px;">
+        <button type="button" class="seg-btn active" data-acc-tab="auth">Login / Perfil</button>
+        <button type="button" class="seg-btn" data-acc-tab="ranking">Ranking</button>
+        <button type="button" class="seg-btn" data-acc-tab="admin">Admin</button>
+      </div>
+
+      <!-- Aba: Login / Cadastro / Perfil -->
+      <div id="acc-pane-auth">
+        <form id="accountAuthForm" style="display:grid;gap:10px;">
+          <input type="text" id="accName" placeholder="Seu nome (opcional no cadastro)">
+          <input type="email" id="accEmail" placeholder="E-mail" required>
+          <input type="password" id="accPassword" placeholder="Senha (mín. 6 caracteres)" required>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary" id="btnAccSignIn">Entrar</button>
+            <button type="button" class="btn" id="btnAccSignUp">Criar conta</button>
+          </div>
+        </form>
+
+        <div id="accountLoggedBox" class="hidden" style="display:grid;gap:10px;">
+          <div id="accountProfileInfo" class="muted" style="font-size:0.9rem;"></div>
+          <button type="button" class="btn btn-teal" id="btnAccSyncNow">Sincronizar agora</button>
+          <button type="button" class="btn btn-danger" id="btnAccSignOut">Sair da conta</button>
+        </div>
+      </div>
+
+      <!-- Aba: Ranking -->
+      <div id="acc-pane-ranking" class="hidden">
+        <p class="muted" style="font-size:0.88rem;">Ranking sincronizado com o Supabase.</p>
+        <div id="accountRankingList"></div>
+      </div>
+
+      <!-- Aba: Admin -->
+      <div id="acc-pane-admin" class="hidden">
+        <p class="muted" style="font-size:0.88rem;">Painel exclusivo para contas administradoras.</p>
+        <div id="accountAdminBox"></div>
+      </div>
+
+      <p id="accountFeedback" class="muted" style="margin-top:10px;font-size:0.86rem;"></p>
+    </div>
+  </div>
+  
   <!-- Scripts modulares sem depender de bundler ou ES module CORS -->
   <script defer src="./js/utils.js"></script>
   <script defer src="./js/dados-eliseu.js"></script>

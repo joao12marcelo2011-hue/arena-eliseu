@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c111d" />
+  <meta property="og:title" content="Arena Eliseu — Vestibular Bíblico 2027" />
+  <meta property="og:description" content="Hub gamificado de estudo sobre 2 Reis 2–9 (IEADPE Área 19) com quiz, simulador, caderno de erros e modo offline." />
+  <title>Arena Eliseu — Vestibular Bíblico 2027</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="row">
+        <span class="badge">Vestibular Bíblico 2027 • IEADPE Área 19</span>
+        <span class="pill countdown" id="countdown">--d --h --m</span>
+      </div>
+      <h1>A Vida do Profeta Eliseu (2 Reis 2–9)</h1>
+      <p class="meta">23/01/2027 às 14h • Rio Doce Cohab • Prova: 1h (tolerância 20 min)</p>
+      <div class="xp-box">
+        <div class="row">
+          <strong id="rankLabel">Nível 1 • Iniciante</strong>
+          <span id="xpLabel">0 / 1000 XP</span>
+        </div>
+        <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+      </div>
+    </header>
+
+    <nav class="desktop-tabs" aria-label="Navegação principal">
+      <button type="button" class="tab-btn active" data-tab="trilha" onclick="goToTab('trilha')">Trilha</button>
+      <button type="button" class="tab-btn" data-tab="quiz" onclick="goToTab('quiz')">Quiz</button>
+      <button type="button" class="tab-btn" data-tab="jogo" onclick="goToTab('jogo')">Jogo</button>
+      <button type="button" class="tab-btn" data-tab="simulador" onclick="goToTab('simulador')">Simulador</button>
+      <button type="button" class="tab-btn" data-tab="erros" onclick="goToTab('erros')">Erros (<span id="errCountTop">0</span>)</button>
+      <button type="button" class="tab-btn" data-tab="cronograma" onclick="goToTab('cronograma')">Cronograma</button>
+    </nav>
+
+    <main class="panels">
+      <section id="tab-trilha" class="panel card active">
+        <div class="row">
+          <h2>Trilha (2 Reis 2–9)</h2>
+          <span class="muted" id="trilhaStats">8 capítulos</span>
+        </div>
+        <div class="grid" id="trilhaGrid"></div>
+      </section>
+
+      <section id="tab-quiz" class="panel card">
+        <div class="row">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="pill" id="qBadge">Q001 • ME</span>
+            <span class="muted" id="qCounter">1 / 24</span>
+          </div>
+          <select id="capFilter" aria-label="Filtrar por capítulo">
+            <option value="all">Todos os capítulos</option>
+            <option value="2">2 Reis 2</option>
+            <option value="3">2 Reis 3</option>
+            <option value="4">2 Reis 4</option>
+            <option value="5">2 Reis 5</option>
+            <option value="6">2 Reis 6</option>
+            <option value="7">2 Reis 7</option>
+            <option value="8">2 Reis 8</option>
+            <option value="9">2 Reis 9</option>
+          </select>
+        </div>
+        <h3 id="qText" style="margin-top:12px;"></h3>
+        <div id="qOpts"></div>
+        <div id="qFeedback" class="feedback" style="display:none;"></div>
+        <div class="row" style="margin-top:14px;">
+          <button type="button" class="primary" id="confirmMsBtn" style="display:none;">Confirmar seleção</button>
+          <button type="button" id="nextQBtn">Próxima questão</button>
+        </div>
+      </section>
+
+      <section id="tab-jogo" class="panel card">
+        <div class="row">
+          <h2>Jogo: Fato × Capítulo</h2>
+          <button type="button" id="resetGameBtn">Embaralhar</button>
+        </div>
+        <p class="muted">Combine cada fato bíblico ao capítulo correspondente.</p>
+        <div class="match-grid" id="matchGrid"></div>
+        <div class="feedback" id="matchStatus" style="margin-top:12px;">Pares concluídos: 0 / 6</div>
+      </section>
+
+      <section id="tab-simulador" class="panel card">
+        <h2>Simulador de Prova (60m)</h2>
+        <p class="muted">Treine gestão de tempo no mesmo formato da prova oficial (1h).</p>
+        <div class="timer" id="timerDisplay">60:00</div>
+        <div class="row" style="margin-top:10px;justify-content:flex-start;">
+          <button type="button" class="primary" id="startTimerBtn">Iniciar</button>
+          <button type="button" id="pauseTimerBtn">Pausar</button>
+          <button type="button" id="resetTimerBtn">Resetar</button>
+        </div>
+        <div class="tile" style="margin-top:14px;">
+          <strong>Resumo rápido da sessão</strong>
+          <p class="muted" id="sessionSummary" style="margin-top:6px;">Acertos: 0 • Erros registrados: 0</p>
+        </div>
+      </section>
+
+      <section id="tab-erros" class="panel card">
+        <div class="row">
+          <h2>Caderno de Erros</h2>
+          <button type="button" id="clearErrorsBtn">Limpar</button>
+        </div>
+        <div id="errorsList" style="margin-top:10px;"></div>
+      </section>
+
+      <section id="tab-cronograma" class="panel card">
+        <h2>Cronograma até 23/01/2027</h2>
+        <div id="scheduleList" style="margin-top:10px;"></div>
+      </section>
+    </main>
+
+    <div class="row card" style="margin-top:16px;justify-content:flex-start;">
+      <button type="button" id="exportBtn">Exportar progresso (JSON)</button>
+      <label class="btn-label">
+        Importar progresso (JSON)
+        <input type="file" id="importInput" accept="application/json" style="display:none;" />
+      </label>
+      <button type="button" id="resetBtn">Resetar tudo</button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navegação mobile">
+    <button type="button" class="nav-item active" data-tab="trilha" onclick="goToTab('trilha')">Trilha</button>
+    <button type="button" class="nav-item" data-tab="quiz" onclick="goToTab('quiz')">Quiz</button>
+    <button type="button" class="nav-item" data-tab="jogo" onclick="goToTab('jogo')">Jogo</button>
+    <button type="button" class="nav-item" data-tab="simulador" onclick="goToTab('simulador')">Prova</button>
+    <button type="button" class="nav-item" data-tab="erros" onclick="goToTab('erros')">Erros</button>
+    <button type="button" class="nav-item" data-tab="cronograma" onclick="goToTab('cronograma')">Plano</button>
+  </nav>
+
+  <script src="js/questoes.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>

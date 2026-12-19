@@ -1719,3 +1719,62 @@ footer, .site-footer, .app-footer {
     border: 1px solid var(--border); padding: 6px; box-shadow: var(--shadow-sm); z-index: 35;
   }
 }
+
+
+/* ===== Arena Eliseu — Leitor de Texto em Áudio e Timestamps ===== */
+.tts-panel {
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.tts-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tts-select {
+  background: var(--bg2, #161b26);
+  color: inherit;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.18));
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 0.82rem;
+  max-width: 220px;
+}
+.tts-status {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+}
+.verse-row {
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  line-height: 1.55;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.verse-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.verse-active {
+  background: rgba(45, 212, 191, 0.16);
+  outline: 1px solid rgba(45, 212, 191, 0.45);
+}
+.verse-num {
+  font-weight: 700;
+  color: var(--teal, #2dd4bf);
+  margin-right: 4px;
+  font-size: 0.82rem;
+}
+.chapter-jump-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.chapter-jump-btn {
+  font-size: 0.78rem;
+  padding: 4px 8px;
+}

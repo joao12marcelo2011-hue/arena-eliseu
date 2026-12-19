@@ -6,10 +6,10 @@
   <meta name="color-scheme" content="dark light">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="format-detection" content="telephone=no">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 
   <title>Arena Eliseu — Atlas Bíblico, Milagres e Vestibular Bíblico 2027 (2 Reis 2–9)</title>
-  <meta name="description" content="Plataforma bíblica editorial sobre a vida, o ministério e os milagres do profeta Eliseu (2 Reis 2–9): linha do tempo interativa, mapa geográfico, estudo dos milagres, Elias × Eliseu, glossário hebraico, flashcards SRS, jogo e simulado cronometrado PWA.">
+  <meta name="description" content="Plataforma bíblica editorial sobre a vida, o ministério e os milagres do profeta Eliseu (2 Reis 2–9): linha do tempo interativa, mapa geográfico, estudo dos milagres, textos, áudio, vídeo, Elias × Eliseu, glossário hebraico, flashcards SRS, jogo e simulado cronometrado PWA.">
   <meta name="keywords" content="profeta Eliseu, 2 Reis 2-9, milagres de Eliseu, Elias e Eliseu, estudo bíblico, atlas bíblico, Vestibular Bíblico 2027, IEADPE Área 19, Naamã, Sunamita, Dotã, Jeú">
   <meta name="author" content="Arena Eliseu — Projeto Editorial Educacional">
   <meta name="robots" content="index, follow">
@@ -24,7 +24,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Arena Eliseu">
   <meta property="og:title" content="Arena Eliseu — Vida, Ministério e Milagres de Eliseu (2 Reis 2–9)">
-  <meta property="og:description" content="Atlas bíblico editorial com linha do tempo, mapa interativo, estudo de milagres, glossário hebraico, flashcards SRS e simulado cronometrado offline.">
+  <meta property="og:description" content="Atlas bíblico editorial com linha do tempo, mapa interativo, estudo de milagres, textos, áudio, vídeo, glossário hebraico, flashcards SRS e simulado cronometrado offline.">
   <meta property="og:url" content="https://joao12marcelo2011-hue.github.io/arena-eliseu/">
   <meta property="og:image" content="https://joao12marcelo2011-hue.github.io/arena-eliseu/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://joao12marcelo2011-hue.github.io/arena-eliseu/">
   <meta name="twitter:title" content="Arena Eliseu — Atlas Bíblico &amp; Vestibular 2027">
-  <meta name="twitter:description" content="Estudo completo de 2 Reis 2–9 com linha do tempo, mapa, milagres, Elias × Eliseu, quiz, jogo e simulado PWA.">
+  <meta name="twitter:description" content="Estudo completo de 2 Reis 2–9 com linha do tempo, mapa, milagres, textos, áudio, vídeo, Elias × Eliseu, quiz, jogo e simulado PWA.">
   <meta name="twitter:image" content="https://joao12marcelo2011-hue.github.io/arena-eliseu/assets/og-image.png">
   <meta name="twitter:image:alt" content="Arena Eliseu — Plataforma Bíblica Editorial sobre 2 Reis 2–9">
 
@@ -78,7 +78,7 @@
           "price": "0",
           "priceCurrency": "BRL"
         },
-        "description": "Plataforma bíblica editorial sobre a vida, o ministério e os milagres do profeta Eliseu (2 Reis 2–9) com estudo histórico, mapa, linha do tempo, glossário hebraico, flashcards SRS e simulado cronometrado offline.",
+        "description": "Plataforma bíblica editorial sobre a vida, o ministério e os milagres do profeta Eliseu (2 Reis 2–9) com estudo histórico, mapa, linha do tempo, textos, áudios, vídeos, glossário hebraico, flashcards SRS e simulado cronometrado offline.",
         "publisher": {
           "@type": "Organization",
           "name": "Arena Eliseu — Projeto Editorial Educacional"
@@ -260,7 +260,7 @@
           <div class="card-head">
             <div>
               <h2>Atlas &amp; Estudo de Eliseu</h2>
-              <p class="section-lead">Explore a narrativa bíblica de 2 Reis 2–9, contexto histórico, mapa, milagres, glossário hebraico e questões.</p>
+              <p class="section-lead">Explore a narrativa bíblica de 2 Reis 2–9, contexto histórico, mapa, milagres, textos, áudio, vídeo, glossário hebraico e questões.</p>
             </div>
             <span class="chip ok" id="readCountChip">0/8 lidos</span>
           </div>
@@ -282,6 +282,7 @@
           <button type="button" class="seg-btn" data-atlas="personagens">Personagens</button>
           <button type="button" class="seg-btn" data-atlas="glossario">Glossário &amp; Hebraico</button>
           <button type="button" class="seg-btn" data-atlas="contexto">Contexto Histórico</button>
+          <button type="button" class="seg-btn" data-atlas="midia">Textos &amp; Mídia</button>
         </div>
 
         <!-- Painel: Trilha -->
@@ -464,6 +465,54 @@
               </div>
             </div>
             <div class="grid-2" id="contextGrid"></div>
+          </div>
+        </div>
+
+        <!-- Painel: Textos de Estudo, Áudio & Vídeo (v8.2) -->
+        <div id="atlas-midia" class="atlas-pane hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Textos de Estudo, Áudio &amp; Vídeo</h3>
+                <p class="section-lead">Leitura bíblica guiada em áudio, áudios explicativos, textos de estudo em JSON e resumos em vídeo (como os do NotebookLM), carregados sob demanda.</p>
+              </div>
+              <span class="chip teal" id="mediaCountChip">Sob demanda</span>
+            </div>
+
+            <div class="subrail" id="mediaTypeFilters" role="group" aria-label="Filtrar tipos de material">
+              <button type="button" class="seg-btn active" data-media-type="all">Todos</button>
+              <button type="button" class="seg-btn" data-media-type="texto">Textos de estudo</button>
+              <button type="button" class="seg-btn" data-media-type="leitura">Leitura bíblica (áudio)</button>
+              <button type="button" class="seg-btn" data-media-type="explicacao">Áudios explicativos</button>
+              <button type="button" class="seg-btn" data-media-type="video">Resumos em vídeo</button>
+            </div>
+
+            <div class="quiz-filters" style="margin-top:10px;">
+              <div>
+                <label for="mediaChapterFilter" class="sr-only">Filtrar materiais por capítulo</label>
+                <select id="mediaChapterFilter">
+                  <option value="all">Todos os capítulos (2 Rs 2–9)</option>
+                  <option value="2">2 Reis 2</option>
+                  <option value="3">2 Reis 3</option>
+                  <option value="4">2 Reis 4</option>
+                  <option value="5">2 Reis 5</option>
+                  <option value="6">2 Reis 6</option>
+                  <option value="7">2 Reis 7</option>
+                  <option value="8">2 Reis 8</option>
+                  <option value="9">2 Reis 9</option>
+                </select>
+              </div>
+              <div>
+                <label for="mediaSearch" class="sr-only">Buscar textos, áudios ou vídeos</label>
+                <input type="search" id="mediaSearch" placeholder="Buscar: Naamã, Dotã, resumo, leitura…" autocomplete="off" enterkeyhint="search">
+              </div>
+            </div>
+
+            <div class="hebrew-inline" style="margin:10px 0 12px;">
+              <strong>PWA leve:</strong> arquivos de áudio e vídeo <strong>não</strong> entram no cache inicial do app — eles só são carregados quando você aperta play. Os textos em JSON ficam disponíveis offline após a primeira leitura.
+            </div>
+
+            <div class="grid-2" id="mediaLibraryGrid" aria-live="polite"></div>
           </div>
         </div>
       </section>
@@ -871,7 +920,7 @@
         <div class="card">
           <h3>Diagnóstico do App (PWA)</h3>
           <div class="diag-grid">
-            <div class="diag-box"><span>Versão</span><strong>v8.0 Editorial</strong></div>
+            <div class="diag-box"><span>Versão</span><strong>v8.2 Editorial</strong></div>
             <div class="diag-box"><span>Rede</span><strong id="diagNet">Online</strong></div>
             <div class="diag-box"><span>Dados locais</span><strong id="diagSize">0 KB</strong></div>
             <div class="diag-box"><span>Cache Offline</span><strong id="diagSw">Verificando…</strong></div>
@@ -887,7 +936,7 @@
     </main>
 
     <footer class="site-footer">
-      <p><strong>Arena Eliseu v8.0</strong> — Plataforma bíblica editorial sobre 2 Reis 2–9 &amp; preparação para o Vestibular Bíblico 2027 (IEADPE Área 19).</p>
+      <p><strong>Arena Eliseu v8.2</strong> — Plataforma bíblica editorial sobre 2 Reis 2–9 &amp; preparação para o Vestibular Bíblico 2027 (IEADPE Área 19).</p>
       <p>Sem rastreadores intrusivos, sem anúncios, 100% offline-ready e respeitoso à privacidade local do estudante.</p>
     </footer>
   </div>
@@ -920,12 +969,27 @@
     </div>
   </div>
 
+  <!-- Modal de Texto de Estudo & Leitura Guiada em Áudio (v8.2) -->
+  <div id="modalStudyText" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="studyTextModalTitle">
+    <div class="modal-sheet" tabindex="-1">
+      <div class="card-head">
+        <div>
+          <span class="kicker" id="studyTextModalKicker">Texto de Estudo</span>
+          <h2 id="studyTextModalTitle" style="margin-top:6px;"></h2>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseStudyText" aria-label="Fechar texto de estudo"><span aria-hidden="true">✕</span></button>
+      </div>
+      <div id="studyTextAudioSlot" style="margin-bottom:12px;"></div>
+      <div id="studyTextModalBody"></div>
+    </div>
+  </div>
+
   <!-- Modal de Conta / Login / Perfil / Ranking / Admin -->
   <div id="modalAccount" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
     <div class="modal-sheet" style="max-width:520px;" tabindex="-1">
       <div class="card-head">
         <div>
-          <span class="kicker">Supabase • v8.0</span>
+          <span class="kicker">Supabase • v8.2</span>
           <h2 id="accountModalTitle" style="margin-top:6px;">Conta &amp; Nuvem</h2>
         </div>
         <button type="button" class="icon-btn" id="btnCloseAccountModal" aria-label="Fechar conta"><span aria-hidden="true">✕</span></button>
@@ -990,5 +1054,6 @@
   <script defer src="./js/cloud-config.js"></script>
   <script defer src="./js/auth-db.js"></script>
   <script defer src="./js/app.js"></script>
+  <script defer src="./js/midia.js"></script>
 </body>
 </html>

@@ -1,0 +1,1570 @@
+{
+  "versao": "8.2.1",
+  "fonteTexto": "Tradução dos PDFs enviados (2 Reis 2–9, Almeida Revista e Corrigida)",
+  "itens": [
+    {
+      "id": "txt-2rs-2",
+      "tipo": "texto",
+      "capitulo": "2",
+      "referencia": "2 Reis 2:1–25",
+      "titulo": "2 Reis 2 — Elias elevado ao céu, a porção dobrada e as águas de Jericó",
+      "resumo": "Rota Gilgal → Betel → Jericó → Jordão, o pedido de porção dobrada, a abertura do rio com a capa, a cura das águas com sal numa salva nova e o juízo em Betel.",
+      "duracao": "25 versículos • 5 min de leitura",
+      "palavrasChave": [
+        "Elias",
+        "porção dobrada",
+        "Gilgal",
+        "Betel",
+        "Jericó",
+        "Jordão",
+        "redemoinho",
+        "carro de fogo",
+        "capa",
+        "50 profetas",
+        "3 dias",
+        "salva nova",
+        "sal",
+        "calvo",
+        "42 rapazes",
+        "duas ursas",
+        "Carmelo",
+        "Samaria"
+      ],
+      "versiculos": [
+        {
+          "v": 1,
+          "texto": "Sucedeu, pois, que, havendo o Senhor de elevar a Elias num redemoinho ao céu, Elias partiu com Eliseu de Gilgal."
+        },
+        {
+          "v": 2,
+          "texto": "E disse Elias a Eliseu: Fica-te aqui, porque o Senhor me enviou a Betel. Porém Eliseu disse: Vive o Senhor, e vive a tua alma, que te não deixarei. E assim foram a Betel."
+        },
+        {
+          "v": 3,
+          "texto": "Então, os filhos dos profetas que estavam em Betel saíram a Eliseu e lhe disseram: Sabes que o Senhor, hoje, tomará o teu senhor por de cima da tua cabeça? E ele disse: Também eu bem o sei; calai-vos."
+        },
+        {
+          "v": 4,
+          "texto": "E Elias lhe disse: Eliseu, fica-te aqui, porque o Senhor me enviou a Jericó. Porém ele disse: Vive o Senhor, e vive a tua alma, que te não deixarei. E assim vieram a Jericó."
+        },
+        {
+          "v": 5,
+          "texto": "Então, os filhos dos profetas que estavam em Jericó se chegaram a Eliseu e lhe disseram: Sabes que o Senhor, hoje, tomará o teu senhor por de cima da tua cabeça? E ele disse: Também eu bem o sei; calai-vos."
+        },
+        {
+          "v": 6,
+          "texto": "E Elias disse: Fica-te aqui, porque o Senhor me enviou ao Jordão. Mas ele disse: Vive o Senhor, e vive a tua alma, que te não deixarei. E assim ambos foram juntos."
+        },
+        {
+          "v": 7,
+          "texto": "E foram cinquenta homens dos filhos dos profetas e, de longe, pararam defronte; e eles ambos pararam junto ao Jordão."
+        },
+        {
+          "v": 8,
+          "texto": "Então Elias tomou a sua capa, e a dobrou, e feriu as águas, as quais se dividiram para as duas bandas; e passaram ambos em seco."
+        },
+        {
+          "v": 9,
+          "texto": "Sucedeu, pois, que, havendo eles passado, Elias disse a Eliseu: Pede-me o que queres que te faça, antes que seja tomado de ti. E disse Eliseu: Peço-te que haja porção dobrada de teu espírito sobre mim."
+        },
+        {
+          "v": 10,
+          "texto": "E disse: Coisa dura pediste; se me vires quando for tomado de ti, assim se te fará; porém, se não, não se fará."
+        },
+        {
+          "v": 11,
+          "texto": "E sucedeu que, indo eles andando e falando, eis que um carro de fogo, com cavalos de fogo, os separou um do outro; e Elias subiu ao céu num redemoinho."
+        },
+        {
+          "v": 12,
+          "texto": "O que vendo Eliseu, clamou: Meu pai, meu pai, carros de Israel e seus cavaleiros! E nunca mais o viu; e, tomando das suas vestes, as rasgou em duas partes."
+        },
+        {
+          "v": 13,
+          "texto": "Também levantou a capa de Elias, que lhe caíra; e voltou-se e parou à borda do Jordão."
+        },
+        {
+          "v": 14,
+          "texto": "E tomou a capa de Elias, que lhe caíra, e feriu as águas, e disse: Onde está o Senhor, Deus de Elias? Então, feriu as águas, e se dividiram elas para uma e outra banda; e Eliseu passou."
+        },
+        {
+          "v": 15,
+          "texto": "Vendo-o, pois, os filhos dos profetas que estavam defronte em Jericó, disseram: O espírito de Elias repousa sobre Eliseu. E vieram-lhe ao encontro e se prostraram diante dele em terra."
+        },
+        {
+          "v": 16,
+          "texto": "E disseram-lhe: Eis que, com teus servos, há cinquenta homens valentes; ora, deixa-os ir para buscar teu senhor; pode ser que o elevasse o Espírito do Senhor e o lançasse em algum dos montes ou em algum dos vales. Porém ele disse: Não os envieis."
+        },
+        {
+          "v": 17,
+          "texto": "Mas eles apertaram com ele, até se enfastiar; e disse-lhes: Enviai. E enviaram cinquenta homens, que o buscaram três dias, porém não o acharam."
+        },
+        {
+          "v": 18,
+          "texto": "Então, voltaram para ele, tendo ele ficado em Jericó; e disse-lhes: Eu não vos disse que não fôsseis?"
+        },
+        {
+          "v": 19,
+          "texto": "E os homens da cidade disseram a Eliseu: Eis que boa é a habitação desta cidade, como o meu senhor vê; porém as águas são más, e a terra é estéril."
+        },
+        {
+          "v": 20,
+          "texto": "E ele disse: Trazei-me uma salva nova e ponde nela sal. E lha trouxeram."
+        },
+        {
+          "v": 21,
+          "texto": "Então, saiu ele ao manancial das águas e deitou sal nele; e disse: Assim diz o Senhor: Sararei estas águas; não haverá mais nelas morte nem esterilidade."
+        },
+        {
+          "v": 22,
+          "texto": "Ficaram, pois, sãs aquelas águas até ao dia de hoje, conforme a palavra que Eliseu tinha dito."
+        },
+        {
+          "v": 23,
+          "texto": "Então, subiu dali a Betel; e, subindo ele pelo caminho, uns rapazes pequenos saíram da cidade, e zombavam dele, e diziam-lhe: Sobe, calvo, sobe, calvo!"
+        },
+        {
+          "v": 24,
+          "texto": "E, virando-se ele para trás, os viu e os amaldiçoou no nome do Senhor; então, duas ursas saíram do bosque e despedaçaram quarenta e dois daqueles pequenos."
+        },
+        {
+          "v": 25,
+          "texto": "E foi-se dali para o monte Carmelo e dali voltou para Samaria."
+        }
+      ],
+      "pontosChave": [
+        "Rota exata: Gilgal → Betel → Jericó → Rio Jordão → volta a Jericó → Betel → Monte Carmelo → Samaria.",
+        "Números: 50 homens dos filhos dos profetas (de longe e depois na busca), 3 dias procurando Elias, 2 ursas e 42 rapazes pequenos em Betel.",
+        "Citação-chave de Eliseu: \"Meu pai, meu pai, carros de Israel e seus cavaleiros!\" (v. 12).",
+        "Objeto do milagre em Jericó: sal em uma salva nova (v. 20–21)."
+      ],
+      "audioUrl": "./media/audio/2rs-02-leitura.mp3",
+      "disponivel": true
+    },
+    {
+      "id": "lei-2rs-2",
+      "tipo": "leitura",
+      "capitulo": "2",
+      "referencia": "2 Reis 2:1–25",
+      "titulo": "Leitura em áudio — 2 Reis 2",
+      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-02-leitura.mp3.",
+      "duracao": "5 min aprox.",
+      "palavrasChave": [
+        "áudio",
+        "leitura",
+        "voz",
+        "capítulo 2",
+        "Elias",
+        "porção dobrada",
+        "Gilgal",
+        "Betel",
+        "Jericó",
+        "Jordão"
+      ],
+      "textoId": "txt-2rs-2",
+      "url": "./media/audio/2rs-02-leitura.mp3",
+      "disponivel": false
+    },
+    {
+      "id": "txt-2rs-3",
+      "tipo": "texto",
+      "capitulo": "3",
+      "referencia": "2 Reis 3:1–27",
+      "titulo": "2 Reis 3 — Guerra contra Moabe e as covas cheias de água",
+      "resumo": "Jorão (Israel), Josafá (Judá) e o rei de Edom marcham por sete dias sem água. Eliseu pede um tangedor, manda cavar covas no vale e anuncia água sem vento nem chuva.",
+      "duracao": "27 versículos • 5 min de leitura",
+      "palavrasChave": [
+        "Jorão",
+        "Acabe",
+        "Josafá",
+        "Edom",
+        "Mesa",
+        "Moabe",
+        "100 mil cordeiros",
+        "100 mil carneiros",
+        "lã",
+        "7 dias",
+        "tangedor",
+        "covas",
+        "sangue",
+        "Quir-Haresete",
+        "700 homens",
+        "primogênito"
+      ],
+      "versiculos": [
+        {
+          "v": 1,
+          "texto": "E Jorão, filho de Acabe, começou a reinar sobre Israel, em Samaria, no décimo oitavo ano de Josafá, rei de Judá; e reinou doze anos."
+        },
+        {
+          "v": 2,
+          "texto": "E fez o que era mau aos olhos do Senhor; porém não como seu pai, nem como sua mãe; porque tirou a estátua de Baal, que seu pai fizera."
+        },
+        {
+          "v": 3,
+          "texto": "Contudo, aderiu aos pecados de Jeroboão, filho de Nebate, que fizera pecar a Israel; não se apartou deles."
+        },
+        {
+          "v": 4,
+          "texto": "Então, Mesa, rei dos moabitas, era contratador de gado e pagava ao rei de Israel cem mil cordeiros, e cem mil carneiros com a sua lã."
+        },
+        {
+          "v": 5,
+          "texto": "Sucedeu, porém, que, morrendo Acabe, se revoltou o rei dos moabitas contra o rei de Israel."
+        },
+        {
+          "v": 6,
+          "texto": "Por isso, Jorão, ao mesmo tempo, saiu de Samaria e fez revista de todo o Israel."
+        },
+        {
+          "v": 7,
+          "texto": "E foi e enviou a Josafá, rei de Judá, dizendo: O rei dos moabitas se revoltou contra mim; irás tu comigo à guerra contra os moabitas? E disse ele: Subirei e eu serei como tu, o meu povo, como o teu povo, e os meus cavalos, como os teus cavalos."
+        },
+        {
+          "v": 8,
+          "texto": "E ele disse: Por que caminho subiremos? Então disse ele: Pelo caminho do deserto de Edom."
+        },
+        {
+          "v": 9,
+          "texto": "E partiu o rei de Israel, e o rei de Judá, e o rei de Edom; e andaram rodeando com uma marcha de sete dias, e o exército e o gado que os seguia não tinham água."
+        },
+        {
+          "v": 10,
+          "texto": "Então, disse o rei de Israel: Ah! Que o Senhor chamou a estes três reis, para os entregar nas mãos dos moabitas."
+        },
+        {
+          "v": 11,
+          "texto": "E disse Josafá: Não há aqui algum profeta do Senhor, para que consultemos ao Senhor por ele? Então, respondeu um dos servos do rei de Israel e disse: Aqui está Eliseu, filho de Safate, que deitava água sobre as mãos de Elias."
+        },
+        {
+          "v": 12,
+          "texto": "E disse Josafá: Está com ele a palavra do Senhor. Então, o rei de Israel, e Josafá, e o rei de Edom desceram a ele."
+        },
+        {
+          "v": 13,
+          "texto": "Mas Eliseu disse ao rei de Israel: Que tenho eu contigo? Vai aos profetas de teu pai e aos profetas de tua mãe. Porém o rei de Israel lhe disse: Não, porque o Senhor chamou estes três reis para os entregar nas mãos dos moabitas."
+        },
+        {
+          "v": 14,
+          "texto": "E disse Eliseu: Vive o Senhor dos Exércitos, em cuja presença estou, que, se eu não respeitasse a presença de Josafá, rei de Judá, não olharia para ti nem te veria."
+        },
+        {
+          "v": 15,
+          "texto": "Ora, pois, trazei-me um tangedor. E sucedeu que, tangendo o tangedor, veio sobre ele a mão do Senhor."
+        },
+        {
+          "v": 16,
+          "texto": "E disse: Assim diz o Senhor: Fazei neste vale muitas covas."
+        },
+        {
+          "v": 17,
+          "texto": "Porque assim diz o Senhor: Não vereis vento e não vereis chuva; todavia, este vale se encherá de tanta água, que bebereis vós e o vosso gado e os vossos animais."
+        },
+        {
+          "v": 18,
+          "texto": "E ainda isto é pouco aos olhos do Senhor; também entregará ele os moabitas nas vossas mãos."
+        },
+        {
+          "v": 19,
+          "texto": "E ferireis todas as cidades fortes, e todas as cidades escolhidas, e todas as boas árvores cortareis, e tapareis todas as fontes de água, e danificareis com pedras todos os bons campos."
+        },
+        {
+          "v": 20,
+          "texto": "E sucedeu que, pela manhã, oferecendo-se a oferta de manjares, eis que vinham as águas pelo caminho de Edom; e a terra se encheu de água."
+        },
+        {
+          "v": 21,
+          "texto": "Ouvindo, pois, todos os moabitas que os reis tinham subido para pelejarem contra eles, convocaram a todos os que cingiam cinto e daí para cima e puseram-se às fronteiras."
+        },
+        {
+          "v": 22,
+          "texto": "E, levantando-se de madrugada, e saindo o sol sobre as águas, viram os moabitas defronte deles as águas vermelhas como sangue."
+        },
+        {
+          "v": 23,
+          "texto": "E disseram: Isto é sangue; certamente que os reis se destruíram à espada e se mataram um ao outro! Agora, pois, à presa, moabitas!"
+        },
+        {
+          "v": 24,
+          "texto": "Porém, chegando eles ao arraial de Israel, os israelitas se levantaram, e feriram os moabitas, os quais fugiram diante deles; e ainda os feriram nas suas terras, ferindo ali também os moabitas."
+        },
+        {
+          "v": 25,
+          "texto": "E arrasaram as cidades, e cada um lançou a sua pedra em todos os bons campos, e os entulharam, e taparam todas as fontes de águas, e cortaram todas as boas árvores, até que só em Quir-Haresete deixaram ficar as pedras, mas os fundeiros a cercaram e a feriram."
+        },
+        {
+          "v": 26,
+          "texto": "Mas, vendo o rei dos moabitas que a peleja prevalecia contra ele, tomou consigo setecentos homens que arrancavam espada, para romperem contra o rei de Edom, porém não puderam."
+        },
+        {
+          "v": 27,
+          "texto": "Então, tomou a seu filho primogênito, que havia de reinar em seu lugar, e o ofereceu em holocausto sobre o muro; pelo que houve grande indignação em Israel; por isso, retiraram-se dele e voltaram para a sua terra."
+        }
+      ],
+      "pontosChave": [
+        "Jorão, filho de Acabe, reinou em Samaria 12 anos (no 18º ano de Josafá); tirou a estátua de Baal, mas manteve os pecados de Jeroboão.",
+        "Tributo de Mesa, rei dos moabitas: 100.000 cordeiros e 100.000 carneiros com a sua lã (v. 4).",
+        "Marcha pelo deserto de Edom: 7 dias sem água (v. 9). Eliseu só atendeu em respeito a Josafá (v. 14) e pediu um tangedor (v. 15).",
+        "Moabitas confundiram o reflexo do sol nas águas com sangue (v. 22). No cerco de Quir-Haresete, Mesa tentou romper com 700 homens e depois sacrificou o filho primogênito (v. 26–27)."
+      ],
+      "audioUrl": "./media/audio/2rs-03-leitura.mp3",
+      "disponivel": true
+    },
+    {
+      "id": "lei-2rs-3",
+      "tipo": "leitura",
+      "capitulo": "3",
+      "referencia": "2 Reis 3:1–27",
+      "titulo": "Leitura em áudio — 2 Reis 3",
+      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-03-leitura.mp3.",
+      "duracao": "5 min aprox.",
+      "palavrasChave": [
+        "áudio",
+        "leitura",
+        "voz",
+        "capítulo 3",
+        "Jorão",
+        "Acabe",
+        "Josafá",
+        "Edom",
+        "Mesa",
+        "Moabe"
+      ],
+      "textoId": "txt-2rs-3",
+      "url": "./media/audio/2rs-03-leitura.mp3",
+      "disponivel": false
+    },
+    {
+      "id": "txt-2rs-4",
+      "tipo": "texto",
+      "capitulo": "4",
+      "referencia": "2 Reis 4:1–44",
+      "titulo": "2 Reis 4 — O azeite da viúva, a sunamita, a panela e os 20 pães",
+      "resumo": "Quatro sinais de provisão e vida: azeite multiplicado para pagar dívida, nascimento e ressurreição do filho da sunamita (7 espirros), farinha na panela com coloquíntidas em Gilgal e 20 pães de cevada para 100 homens.",
+      "duracao": "44 versículos • 8 min de leitura",
+      "palavrasChave": [
+        "viúva",
+        "botija de azeite",
+        "vasos vazios",
+        "Suném",
+        "sunamita",
+        "cama",
+        "mesa",
+        "cadeira",
+        "candeeiro",
+        "Geazi",
+        "bordão",
+        "monte Carmelo",
+        "espirrou sete vezes",
+        "Gilgal",
+        "coloquíntidas",
+        "morte na panela",
+        "farinha",
+        "Baal-Salisa",
+        "20 pães de cevada",
+        "100 homens"
+      ],
+      "versiculos": [
+        {
+          "v": 1,
+          "texto": "E uma mulher das mulheres dos filhos dos profetas, clamou a Eliseu dizendo: Meu marido, teu servo, morreu; e tu sabes que o teu servo temia ao Senhor; e veio o credor a levar-me os meus dois filhos para serem servos."
+        },
+        {
+          "v": 2,
+          "texto": "E Eliseu lhe disse: Que te hei de eu fazer? Declara-me que é o que tens em casa. E ela disse: Tua serva não tem nada em casa, senão uma botija de azeite."
+        },
+        {
+          "v": 3,
+          "texto": "Então, disse ele: Vai, pede para ti vasos emprestados a todos os teus vizinhos, vasos vazios, não poucos."
+        },
+        {
+          "v": 4,
+          "texto": "Então, entra, e fecha a porta sobre ti e sobre teus filhos, e deita o azeite em todos aqueles vasos, e põe à parte o que estiver cheio."
+        },
+        {
+          "v": 5,
+          "texto": "Partiu, pois, dele e fechou a porta sobre si e sobre seus filhos; e eles lhe traziam os vasos, e ela os enchia."
+        },
+        {
+          "v": 6,
+          "texto": "E sucedeu que, cheios que foram os vasos, disse a seu filho: Traze-me ainda um vaso. Porém ele lhe disse: Não há mais vaso nenhum. Então, o azeite parou."
+        },
+        {
+          "v": 7,
+          "texto": "Então, veio ela e o fez saber ao homem de Deus; e disse ele: Vai, vende o azeite e paga a tua dívida; e tu e teus filhos vivei do resto."
+        },
+        {
+          "v": 8,
+          "texto": "Sucedeu também um dia que, indo Eliseu a Suném, havia ali uma mulher rica, a qual o reteve a comer pão; e sucedeu que todas as vezes que passava, ali se dirigia a comer pão."
+        },
+        {
+          "v": 9,
+          "texto": "E ela disse a seu marido: Eis que tenho observado que este que passa sempre por nós é um santo homem de Deus."
+        },
+        {
+          "v": 10,
+          "texto": "Façamos-lhe, pois, um pequeno quarto junto ao muro e ali lhe ponhamos uma cama, e uma mesa, e uma cadeira, e um candeeiro; e há de ser que, vindo ele a nós, para ali se retirará."
+        },
+        {
+          "v": 11,
+          "texto": "E sucedeu um dia que veio ali, e retirou-se àquele quarto, e se deitou ali."
+        },
+        {
+          "v": 12,
+          "texto": "Então, disse ao seu moço Geazi: Chama esta sunamita. E chamando-a ele, ela se pôs diante dele."
+        },
+        {
+          "v": 13,
+          "texto": "Porque lhe dissera: Dize-lhe: Eis que tu nos tens tratado com todo o desvelo; que se há de fazer por ti? Haverá alguma coisa de que se fale por ti ao rei ou ao chefe do exército? E dissera ela: Eu habito no meio do meu povo."
+        },
+        {
+          "v": 14,
+          "texto": "Então, disse ele: Que se há de fazer, pois, por ela? E Geazi disse: Ora, ela não tem filho, e seu marido é velho."
+        },
+        {
+          "v": 15,
+          "texto": "Pelo que disse ele: Chama-a. E, chamando-a ele, ela se pôs à porta."
+        },
+        {
+          "v": 16,
+          "texto": "E ele disse: A este tempo determinado, segundo o tempo da vida, abraçarás um filho. E disse ela: Não, meu senhor, homem de Deus, não mintas à tua serva."
+        },
+        {
+          "v": 17,
+          "texto": "E concebeu a mulher e deu à luz um filho, no tal tempo determinado, segundo o tempo da vida que Eliseu lhe dissera."
+        },
+        {
+          "v": 18,
+          "texto": "E, crescendo o filho, sucedeu que, um dia, saiu para seu pai, que estava com os segadores."
+        },
+        {
+          "v": 19,
+          "texto": "E disse a seu pai: Ai! A minha cabeça! Ai! A minha cabeça! Então, disse a um moço: Leva-o a sua mãe."
+        },
+        {
+          "v": 20,
+          "texto": "E ele o tomou e o levou a sua mãe; e esteve sobre os seus joelhos até ao meio-dia e morreu."
+        },
+        {
+          "v": 21,
+          "texto": "E subiu ela e o deitou sobre a cama do homem de Deus; e fechou sobre ele a porta e saiu."
+        },
+        {
+          "v": 22,
+          "texto": "E chamou a seu marido e disse: Manda-me já um dos moços e uma das jumentas, para que eu corra ao homem de Deus e volte."
+        },
+        {
+          "v": 23,
+          "texto": "E disse ele: Por que vais a ele hoje? Não é lua nova nem sábado. E ela disse: Tudo vai bem."
+        },
+        {
+          "v": 24,
+          "texto": "Então, albardou a jumenta e disse ao seu moço: Guia, e anda, e não te detenhas no caminhar, senão quando eu to disser."
+        },
+        {
+          "v": 25,
+          "texto": "Partiu ela, pois, e veio ao homem de Deus, ao monte Carmelo; e sucedeu que, vendo-a o homem de Deus de longe, disse a Geazi, seu moço: Eis aí a sunamita."
+        },
+        {
+          "v": 26,
+          "texto": "Agora, pois, corre-lhe ao encontro e dize-lhe: Vai bem contigo? Vai bem com teu marido? Vai bem com teu filho? E ela disse: Vai bem."
+        },
+        {
+          "v": 27,
+          "texto": "Chegando ela, pois, ao homem de Deus, ao monte, pegou nos seus pés; mas chegou Geazi para a retirar; disse porém o homem de Deus: Deixa-a, porque a sua alma nela está triste de amargura, e o Senhor mo encobriu e não mo manifestou."
+        },
+        {
+          "v": 28,
+          "texto": "E disse ela: Pedi eu a meu senhor algum filho? Não disse eu: Não me enganes?"
+        },
+        {
+          "v": 29,
+          "texto": "E ele disse a Geazi: Cinge os teus lombos, e toma o meu bordão na tua mão, e vai; se encontrares alguém, não o saúdes; e, se alguém te saudar, não lhe respondas; e põe o meu bordão sobre o rosto do menino."
+        },
+        {
+          "v": 30,
+          "texto": "Porém disse a mãe do menino: Vive o Senhor, e vive a tua alma, que não te hei de deixar. Então, ele se levantou e a seguiu."
+        },
+        {
+          "v": 31,
+          "texto": "E Geazi passou adiante deles e pôs o bordão sobre o rosto do menino; porém não havia nele voz nem sentido; e voltou a encontrar-se com ele e lhe trouxe aviso, dizendo: Não despertou o menino."
+        },
+        {
+          "v": 32,
+          "texto": "E, chegando Eliseu àquela casa, eis que o menino jazia morto sobre a sua cama."
+        },
+        {
+          "v": 33,
+          "texto": "Então, entrou ele, e fechou a porta sobre eles ambos, e orou ao Senhor."
+        },
+        {
+          "v": 34,
+          "texto": "E subiu, e deitou-se sobre o menino, e, pondo a sua boca sobre a boca dele, e os seus olhos sobre os olhos dele, e as suas mãos sobre as mãos dele, se estendeu sobre ele; e a carne do menino aqueceu."
+        },
+        {
+          "v": 35,
+          "texto": "Depois, voltou, e passeou naquela casa de uma parte para a outra, e tornou a subir, e se estendeu sobre ele; então, o menino espirrou sete vezes e o menino abriu os olhos."
+        },
+        {
+          "v": 36,
+          "texto": "Então, chamou a Geazi e disse: Chama essa sunamita. E chamou-a, e veio a ele. E disse ele: Toma o teu filho."
+        },
+        {
+          "v": 37,
+          "texto": "E veio ela, e se prostrou a seus pés, e se inclinou à terra; e tomou o seu filho e saiu."
+        },
+        {
+          "v": 38,
+          "texto": "E voltando Eliseu a Gilgal, havia fome naquela terra; e os filhos dos profetas estavam assentados na sua presença; e disse ao seu moço: Põe a panela grande ao lume e faze um caldo de ervas para os filhos dos profetas."
+        },
+        {
+          "v": 39,
+          "texto": "Então, um saiu ao campo a apanhar ervas, e achou uma parra brava, e colheu dela a sua capa cheia de coloquíntidas; e veio e as cortou na panela do caldo; porque as não conheciam."
+        },
+        {
+          "v": 40,
+          "texto": "Assim, tiraram de comer para os homens. E sucedeu que, comendo eles daquele caldo, clamaram e disseram: Homem de Deus, há morte na panela. Não puderam comer."
+        },
+        {
+          "v": 41,
+          "texto": "Porém ele disse: Trazei, pois, farinha. E deitou-a na panela e disse: Tirai de comer para o povo. Então, não havia mal nenhum na panela."
+        },
+        {
+          "v": 42,
+          "texto": "E um homem veio de Baal-Salisa, e trouxe ao homem de Deus pães das primícias, vinte pães de cevada e espigas verdes na sua palha, e disse: Dá ao povo, para que coma."
+        },
+        {
+          "v": 43,
+          "texto": "Porém seu servo disse: Como hei de eu pôr isso diante de cem homens? E disse ele: Dá-o ao povo, para que coma; porque assim diz o Senhor: Comer-se-á, e sobejará."
+        },
+        {
+          "v": 44,
+          "texto": "Então, lhos pôs diante, e comeram, e deixaram sobejos, conforme a palavra do Senhor."
+        }
+      ],
+      "pontosChave": [
+        "Quarto da sunamita (v. 10): cama, mesa, cadeira e candeeiro.",
+        "Bordão de Geazi NÃO despertou o menino (v. 31). Depois de Eliseu orar e se estender sobre ele duas vezes, o menino espirrou 7 vezes (v. 35).",
+        "Em Gilgal: parra brava com coloquíntidas → Eliseu jogou farinha na panela (v. 41).",
+        "Homem de Baal-Salisa trouxe 20 pães de cevada e espigas verdes na palha → 100 homens comeram e sobejou (v. 42–44)."
+      ],
+      "audioUrl": "./media/audio/2rs-04-leitura.mp3",
+      "disponivel": true
+    },
+    {
+      "id": "lei-2rs-4",
+      "tipo": "leitura",
+      "capitulo": "4",
+      "referencia": "2 Reis 4:1–44",
+      "titulo": "Leitura em áudio — 2 Reis 4",
+      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-04-leitura.mp3.",
+      "duracao": "8 min aprox.",
+      "palavrasChave": [
+        "áudio",
+        "leitura",
+        "voz",
+        "capítulo 4",
+        "viúva",
+        "botija de azeite",
+        "vasos vazios",
+        "Suném",
+        "sunamita",
+        "cama"
+      ],
+      "textoId": "txt-2rs-4",
+      "url": "./media/audio/2rs-04-leitura.mp3",
+      "disponivel": false
+    },
+    {
+      "id": "txt-2rs-5",
+      "tipo": "texto",
+      "capitulo": "5",
+      "referencia": "2 Reis 5:1–27",
+      "titulo": "2 Reis 5 — A cura de Naamã e a lepra de Geazi",
+      "resumo": "A menina israelita aponta o profeta em Samaria; Naamã mergulha sete vezes no Jordão (apesar de preferir Abana e Farpar), Eliseu recusa presentes e Geazi engana Naamã por prata e roupas.",
+      "duracao": "27 versículos • 6 min de leitura",
+      "palavrasChave": [
+        "Naamã",
+        "Síria",
+        "menina cativa",
+        "10 talentos",
+        "6.000 siclos de ouro",
+        "10 mudas",
+        "Jordão",
+        "7 vezes",
+        "Abana",
+        "Farpar",
+        "Damasco",
+        "Rimom",
+        "Geazi",
+        "1 talento",
+        "2 talentos",
+        "2 mudas",
+        "Efraim"
+      ],
+      "versiculos": [
+        {
+          "v": 1,
+          "texto": "E Naamã, chefe do exército do rei da Síria, era um grande homem diante do seu senhor e de muito respeito; porque por ele o Senhor dera livramento aos siros; e era este varão homem valoroso, porém leproso."
+        },
+        {
+          "v": 2,
+          "texto": "E saíram tropas da Síria e da terra de Israel levaram presa uma menina, que ficou ao serviço da mulher de Naamã."
+        },
+        {
+          "v": 3,
+          "texto": "E disse esta à sua senhora: Tomara que o meu senhor estivesse diante do profeta que está em Samaria; ele o restauraria da sua lepra."
+        },
+        {
+          "v": 4,
+          "texto": "Então, entrou Naamã e o notificou a seu senhor, dizendo: Assim e assim falou a menina que é da terra de Israel."
+        },
+        {
+          "v": 5,
+          "texto": "Então, disse o rei da Síria: Vai, anda, e enviarei uma carta ao rei de Israel. E foi e tomou na sua mão dez talentos de prata, e seis mil siclos de ouro, e dez mudas de vestes."
+        },
+        {
+          "v": 6,
+          "texto": "E levou a carta ao rei de Israel, dizendo: Logo, em chegando a ti esta carta, saibas que eu te enviei Naamã, meu servo, para que o restaures da sua lepra."
+        },
+        {
+          "v": 7,
+          "texto": "E sucedeu que, lendo o rei de Israel a carta, rasgou as suas vestes e disse: Sou eu Deus, para matar e para vivificar, para que este envie a mim, para eu restaurar a um homem da sua lepra? Pelo que deveras notai, peço-vos, e vede que busca ocasião contra mim."
+        },
+        {
+          "v": 8,
+          "texto": "Sucedeu, porém, que, ouvindo Eliseu, homem de Deus, que o rei de Israel rasgara as suas vestes, mandou dizer ao rei: Por que rasgaste as tuas vestes? Deixa-o vir a mim, e saberá que há profeta em Israel."
+        },
+        {
+          "v": 9,
+          "texto": "Veio, pois, Naamã com os seus cavalos e com o seu carro e parou à porta da casa de Eliseu."
+        },
+        {
+          "v": 10,
+          "texto": "Então, Eliseu lhe mandou um mensageiro, dizendo: Vai, e lava-te sete vezes no Jordão, e a tua carne te tornará, e ficarás purificado."
+        },
+        {
+          "v": 11,
+          "texto": "Porém Naamã muito se indignou e se foi, dizendo: Eis que eu dizia comigo: Certamente ele sairá, pôr-se-á em pé, e invocará o nome do Senhor, seu Deus, e passará a sua mão sobre o lugar, e restaurará o leproso."
+        },
+        {
+          "v": 12,
+          "texto": "Não são, porventura, Abana e Farpar, rios de Damasco, melhores do que todas as águas de Israel? Não me poderia eu lavar neles e ficar purificado? E voltou-se e se foi com indignação."
+        },
+        {
+          "v": 13,
+          "texto": "Então, chegaram-se a ele os seus servos, e lhe falaram, e disseram: Meu pai, se o profeta te dissera alguma grande coisa, porventura, não a farias? Quanto mais, dizendo-te ele: Lava-te e ficarás purificado."
+        },
+        {
+          "v": 14,
+          "texto": "Então, desceu e mergulhou no Jordão sete vezes, conforme a palavra do homem de Deus; e a sua carne tornou, como a carne de um menino, e ficou purificado."
+        },
+        {
+          "v": 15,
+          "texto": "Então, voltou ao homem de Deus, ele e toda a sua comitiva, e veio, e pôs-se diante dele, e disse: Eis que tenho conhecido que em toda a terra não há Deus, senão em Israel; agora, pois, te peço que tomes uma bênção do teu servo."
+        },
+        {
+          "v": 16,
+          "texto": "Porém ele disse: Vive o Senhor, em cuja presença estou, que a não tomarei. E instou com ele para que a tomasse, mas ele recusou."
+        },
+        {
+          "v": 17,
+          "texto": "E disse Naamã: Seja assim; contudo, dê-se a este teu servo uma carga de terra de um jugo de mulas; porque nunca mais oferecerá este teu servo holocausto nem sacrifício a outros deuses, senão ao Senhor."
+        },
+        {
+          "v": 18,
+          "texto": "Nisso, perdoe o Senhor a teu servo. Quando meu senhor entra na casa de Rimom, para ali adorar, e ele se encosta na minha mão, e eu também me tenha de encurvar na casa de Rimom; quando assim me encurvar na casa de Rimom, nisso, perdoe o Senhor a teu servo."
+        },
+        {
+          "v": 19,
+          "texto": "E ele lhe disse: Vai em paz. E foi-se dele a uma pequena distância."
+        },
+        {
+          "v": 20,
+          "texto": "Então, Geazi, moço de Eliseu, homem de Deus, disse: Eis que meu senhor impediu a este siro Naamã que da sua mão se desse alguma coisa do que trazia; porém, tão certo como vive o Senhor, que hei de correr atrás dele e tomar dele alguma coisa."
+        },
+        {
+          "v": 21,
+          "texto": "E foi Geazi em alcance de Naamã; e Naamã, vendo que corria atrás dele, saltou do carro a encontrá-lo e disse-lhe: Vai tudo bem?"
+        },
+        {
+          "v": 22,
+          "texto": "E ele disse: Tudo vai bem; meu senhor me mandou dizer: Eis que agora mesmo vieram a mim dois jovens dos filhos dos profetas da montanha de Efraim; dá-lhes, pois, um talento de prata e duas mudas de vestes."
+        },
+        {
+          "v": 23,
+          "texto": "E disse Naamã: Sê servido tomar dois talentos. E instou com ele e amarrou dois talentos de prata em dois sacos, com duas mudas de vestes; e pô-las sobre dois dos seus moços, os quais os levaram diante dele."
+        },
+        {
+          "v": 24,
+          "texto": "E, chegando ele à altura, tomou-os das suas mãos e os depositou na casa; e despediu aqueles homens, e foram-se."
+        },
+        {
+          "v": 25,
+          "texto": "Então, ele entrou e pôs-se diante de seu senhor. E disse-lhe Eliseu: De onde vens, Geazi? E disse: Teu servo não foi nem a uma nem a outra parte."
+        },
+        {
+          "v": 26,
+          "texto": "Porém ele lhe disse: Porventura, não foi contigo o meu coração, quando aquele homem voltou de sobre o seu carro, a encontrar-te? Era isso ocasião para tomares prata e para tomares vestes, e olivais, e vinhas, e ovelhas, e bois, e servos, e servas?"
+        },
+        {
+          "v": 27,
+          "texto": "Portanto, a lepra de Naamã se pegará a ti e à tua semente para sempre. Então, saiu de diante dele leproso, branco como a neve."
+        }
+      ],
+      "pontosChave": [
+        "Bagagem inicial de Naamã (v. 5): 10 talentos de prata, 6.000 siclos de ouro e 10 mudas de vestes.",
+        "Rios de Damasco citados por Naamã (v. 12): Abana e Farpar.",
+        "O pedido de Naamã (v. 17–18): carga de terra de um jugo de mulas e perdão ao se encurvar na casa de Rimom.",
+        "Geazi pediu 1 talento de prata e 2 mudas de vestes (v. 22), mas Naamã insistiu em entregar 2 talentos de prata em 2 sacos + 2 mudas de vestes (v. 23)."
+      ],
+      "audioUrl": "./media/audio/2rs-05-leitura.mp3",
+      "disponivel": true
+    },
+    {
+      "id": "lei-2rs-5",
+      "tipo": "leitura",
+      "capitulo": "5",
+      "referencia": "2 Reis 5:1–27",
+      "titulo": "Leitura em áudio — 2 Reis 5",
+      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-05-leitura.mp3.",
+      "duracao": "6 min aprox.",
+      "palavrasChave": [
+        "áudio",
+        "leitura",
+        "voz",
+        "capítulo 5",
+        "Naamã",
+        "Síria",
+        "menina cativa",
+        "10 talentos",
+        "6.000 siclos de ouro",
+        "10 mudas"
+      ],
+      "textoId": "txt-2rs-5",
+      "url": "./media/audio/2rs-05-leitura.mp3",
+      "disponivel": false
+    },
+    {
+      "id": "txt-2rs-6",
+      "tipo": "texto",
+      "capitulo": "6",
+      "referencia": "2 Reis 6:1–33",
+      "titulo": "2 Reis 6 — O machado flutuando, Dotã e o cerco de Samaria",
+      "resumo": "Um pedaço de pau faz o ferro emprestado nadar no Jordão; em Dotã o servo vê cavalos e carros de fogo e os sírios são feridos de cegueira até Samaria; Ben-Hadade cerca Samaria causando extrema fome.",
+      "duracao": "33 versículos • 6 min de leitura",
+      "palavrasChave": [
+        "machado",
+        "ferro",
+        "emprestado",
+        "pau",
+        "Jordão",
+        "Dotã",
+        "cavalos e carros de fogo",
+        "cegueira",
+        "Samaria",
+        "pão e água",
+        "Ben-Hadade",
+        "cabeça de jumento",
+        "80 peças de prata",
+        "esterco de pombas",
+        "5 peças de prata",
+        "cilício"
+      ],
+      "versiculos": [
+        {
+          "v": 1,
+          "texto": "E disseram os filhos dos profetas a Eliseu: Eis que o lugar em que habitamos diante da tua face nos é estreito."
+        },
+        {
+          "v": 2,
+          "texto": "Vamos, pois, até ao Jordão, e tomemos de lá, cada um de nós, uma viga, e façamo-nos ali um lugar, para habitar ali. E disse ele: Ide."
+        },
+        {
+          "v": 3,
+          "texto": "E disse um: Serve-te de ires com os teus servos. E disse: Eu irei."
+        },
+        {
+          "v": 4,
+          "texto": "E foi com eles; e, chegando eles ao Jordão, cortaram madeira."
+        },
+        {
+          "v": 5,
+          "texto": "E sucedeu que, derribando um deles uma viga, o ferro caiu na água; e clamou e disse: Ai! Meu senhor! Porque era emprestado."
+        },
+        {
+          "v": 6,
+          "texto": "E disse o homem de Deus: Onde caiu? E, mostrando-lhe ele o lugar, cortou um pau, e o lançou ali, e fez nadar o ferro."
+        },
+        {
+          "v": 7,
+          "texto": "E disse: Levanta-o. Então, ele estendeu a sua mão e o tomou."
+        },
+        {
+          "v": 8,
+          "texto": "E o rei da Síria fazia guerra a Israel; e consultou com os seus servos dizendo: Em tal e em tal lugar estará o meu acampamento."
+        },
+        {
+          "v": 9,
+          "texto": "Mas o homem de Deus enviou ao rei de Israel, dizendo: Guarda-te de passares por tal lugar; porque os siros desceram ali."
+        },
+        {
+          "v": 10,
+          "texto": "Pelo que o rei de Israel enviou àquele lugar, de que o homem de Deus lhe falara e de que o tinha avisado, e se guardou ali, não uma nem duas vezes."
+        },
+        {
+          "v": 11,
+          "texto": "Então, se turbou com este incidente o coração do rei da Síria, e chamou os seus servos, e lhes disse: Não me fareis saber quem dos nossos é pelo rei de Israel?"
+        },
+        {
+          "v": 12,
+          "texto": "E disse um dos seus servos: Não, ó rei, meu senhor; mas o profeta Eliseu, que está em Israel, faz saber ao rei de Israel as palavras que tu falas na tua câmara de dormir."
+        },
+        {
+          "v": 13,
+          "texto": "E ele disse: Vai e vê onde ele está, para que eu envie e mande trazê-lo. E fizeram-lhe saber, dizendo: Eis que está em Dotã."
+        },
+        {
+          "v": 14,
+          "texto": "Então, enviou para lá cavalos, e carros, e um grande exército, os quais vieram de noite e cercaram a cidade."
+        },
+        {
+          "v": 15,
+          "texto": "E o moço do homem de Deus se levantou mui cedo e saiu, e eis que um exército tinha cercado a cidade com cavalos e carros; então, o seu moço lhe disse: Ai! Meu senhor! Que faremos?"
+        },
+        {
+          "v": 16,
+          "texto": "E ele disse: Não temas; porque mais são os que estão conosco do que os que estão com eles."
+        },
+        {
+          "v": 17,
+          "texto": "E orou Eliseu e disse: Senhor, peço-te que lhe abras os olhos, para que veja. E o Senhor abriu os olhos do moço, e viu; e eis que o monte estava cheio de cavalos e carros de fogo, em redor de Eliseu."
+        },
+        {
+          "v": 18,
+          "texto": "E, como desceram a ele, Eliseu orou ao Senhor e disse: Fere, peço-te, esta gente de cegueira. E feriu-a de cegueira, conforme a palavra de Eliseu."
+        },
+        {
+          "v": 19,
+          "texto": "Então, Eliseu lhes disse: Não é este o caminho, nem é esta a cidade; segui-me, e guiar-vos-ei ao homem que buscais. E os guiou a Samaria."
+        },
+        {
+          "v": 20,
+          "texto": "E sucedeu que, chegando eles a Samaria, disse Eliseu: Ó Senhor, abre a estes os olhos para que vejam. O Senhor lhes abriu os olhos, para que vissem, e eis que estavam no meio de Samaria."
+        },
+        {
+          "v": 21,
+          "texto": "E, quando o rei de Israel os viu, disse a Eliseu: Feri-los-ei, feri-los-ei, meu pai?"
+        },
+        {
+          "v": 22,
+          "texto": "Mas ele disse: Não os ferirás; feririas tu os que tomasses prisioneiros com a tua espada e com o teu arco? Põe-lhes diante pão e água, para que comam e bebam e se vão para seu senhor."
+        },
+        {
+          "v": 23,
+          "texto": "E apresentou-lhes um grande banquete, e comeram e beberam; e os despediu, e foram para seu senhor; e não entraram mais tropas de siros na terra de Israel."
+        },
+        {
+          "v": 24,
+          "texto": "E sucedeu, depois disso, que Ben-Hadade, rei da Síria, ajuntou todo o seu exército; e subiu e cercou a Samaria."
+        },
+        {
+          "v": 25,
+          "texto": "E houve grande fome em Samaria, porque eis que a cercaram, até que se vendeu uma cabeça de um jumento por oitenta peças de prata, e a quarta parte de um cabo de esterco de pombas, por cinco peças de prata."
+        },
+        {
+          "v": 26,
+          "texto": "E sucedeu que, passando o rei pelo muro, uma mulher lhe bradou, dizendo: Acode-me, ó rei, meu senhor."
+        },
+        {
+          "v": 27,
+          "texto": "E ele lhe disse: Se o Senhor te não acode, de onde te acudirei eu, da eira ou do lagar?"
+        },
+        {
+          "v": 28,
+          "texto": "Disse-lhe mais o rei: Que tens? E disse ela: Esta mulher me disse: Dá cá o teu filho, para que hoje o comamos e amanhã comeremos o meu filho."
+        },
+        {
+          "v": 29,
+          "texto": "Cozemos, pois, o meu filho e o comemos; mas, dizendo-lhe eu ao outro dia: Dá cá o teu filho, para que o comamos, escondeu o seu filho."
+        },
+        {
+          "v": 30,
+          "texto": "E sucedeu que, ouvindo o rei as palavras desta mulher, rasgou as suas vestes e ia passando pelo muro; e o povo viu que trazia cilício por dentro, sobre a sua carne."
+        },
+        {
+          "v": 31,
+          "texto": "E disse: Assim me faça Deus e outro tanto, se a cabeça de Eliseu, filho de Safate, hoje ficar sobre ele."
+        },
+        {
+          "v": 32,
+          "texto": "Estava, então, Eliseu assentado em sua casa, e também os anciãos estavam assentados com ele. E enviou o rei um homem de diante de si; mas, antes que o mensageiro viesse a ele, disse ele aos anciãos: Vistes como o filho do homicida mandou tirar-me a cabeça? Olhai, quando vier o mensageiro, fechai-lhe a porta e empurrai-o para fora com a porta; porventura, não vem o ruído dos pés de seu senhor após ele?"
+        },
+        {
+          "v": 33,
+          "texto": "E, estando ele ainda falando com eles, eis que o mensageiro descia a ele; e disse o rei: Eis que este mal vem do Senhor; que mais, pois, esperaria do Senhor?"
+        }
+      ],
+      "pontosChave": [
+        "Objeto do machado: um pau cortado e lançado na água (v. 6).",
+        "Cidade cercada: Dotã (v. 13). Frase-chave: \"Não temas; porque mais são os que estão conosco do que os que estão com eles\" (v. 16).",
+        "Em vez de matar os sírios capturados em Samaria, Eliseu mandou dar pão e água (grande banquete) e despedi-los (v. 22–23).",
+        "Inflação no cerco de Ben-Hadade (v. 25): cabeça de jumento = 80 peças de prata; 1/4 de cabo de esterco de pombas = 5 peças de prata."
+      ],
+      "audioUrl": "./media/audio/2rs-06-leitura.mp3",
+      "disponivel": true
+    },
+    {
+      "id": "lei-2rs-6",
+      "tipo": "leitura",
+      "capitulo": "6",
+      "referencia": "2 Reis 6:1–33",
+      "titulo": "Leitura em áudio — 2 Reis 6",
+      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-06-leitura.mp3.",
+      "duracao": "6 min aprox.",
+      "palavrasChave": [
+        "áudio",
+        "leitura",
+        "voz",
+        "capítulo 6",
+        "machado",
+        "ferro",
+        "emprestado",
+        "pau",
+        "Jordão",
+        "Dotã"
+      ],
+      "textoId": "txt-2rs-6",
+      "url": "./media/audio/2rs-06-leitura.mp3",
+      "disponivel": false
+    },
+    {
+      "id": "txt-2rs-7",
+      "tipo": "texto",
+      "capitulo": "7",
+      "referencia": "2 Reis 7:1–20",
+      "titulo": "2 Reis 7 — Abundância em Samaria e os quatro leprosos",
+      "resumo": "Eliseu anuncia farinha e cevada baratas no dia seguinte. Deus faz os sírios ouvirem ruído de carros e cavalos; quatro leprosos descobrem o arraial vazio e o capitão incrédulo morre atropelado à porta.",
+      "duracao": "20 versículos • 4 min de leitura",
+      "palavrasChave": [
+        "farinha",
+        "cevada",
+        "1 siclo",
+        "capitão",
+        "janelas no céu",
+        "quatro leprosos",
+        "crepúsculo",
+        "heteus",
+        "egípcios",
+        "boas-novas",
+        "5 cavalos",
+        "2 cavalos",
+        "atropelou"
+      ],
+      "versiculos": [
+        {
+          "v": 1,
+          "texto": "Então, disse Eliseu: Ouvi a palavra do Senhor; assim diz o Senhor: Amanhã, quase a este tempo, uma medida de farinha haverá por um siclo, e duas medidas de cevada, por um siclo, à porta de Samaria."
+        },
+        {
+          "v": 2,
+          "texto": "Porém um capitão, em cuja mão o rei se encostava, respondeu ao homem de Deus e disse: Eis que, ainda que o Senhor fizesse janelas no céu, poder-se-ia fazer isso? E ele disse: Eis que o verás com os teus olhos, porém daí não comerás."
+        },
+        {
+          "v": 3,
+          "texto": "E quatro homens leprosos estavam à entrada da porta, os quais disseram uns aos outros: Para que estaremos nós aqui até morrermos?"
+        },
+        {
+          "v": 4,
+          "texto": "Se dissermos: Entremos na cidade, há fome na cidade, e morreremos aí; e, se ficarmos aqui, também morreremos; vamos nós, pois, agora, e demos conosco no arraial dos siros; se nos deixarem viver, viveremos, e, se nos matarem, tão somente morreremos."
+        },
+        {
+          "v": 5,
+          "texto": "E levantaram-se ao crepúsculo, para irem ao arraial dos siros; e, chegando à entrada do arraial dos siros, eis que não havia ali ninguém."
+        },
+        {
+          "v": 6,
+          "texto": "Porque o Senhor fizera ouvir no arraial dos siros ruído de carros e ruído de cavalos, como o ruído de um grande exército; de maneira que disseram uns aos outros: Eis que o rei de Israel alugou contra nós os reis dos heteus e os reis dos egípcios, para virem contra nós."
+        },
+        {
+          "v": 7,
+          "texto": "Pelo que se levantaram, e fugiram no crepúsculo, e deixaram as suas tendas, e os seus cavalos, e os seus jumentos, e o arraial como estava; e fugiram para salvarem a sua vida."
+        },
+        {
+          "v": 8,
+          "texto": "Chegando, pois, estes leprosos à entrada do arraial, entraram numa tenda, e comeram, e beberam, e tomaram dali prata, e ouro, e vestes, e foram, e os esconderam; então, voltaram, e entraram em outra tenda, e dali também tomaram alguma coisa, e a esconderam."
+        },
+        {
+          "v": 9,
+          "texto": "Então, disseram uns para os outros: Não fazemos bem; este dia é dia de boas-novas, e nos calamos; se esperarmos até à luz da manhã, algum mal nos sobrevirá; pelo que agora vamos e o anunciemos à casa do rei."
+        },
+        {
+          "v": 10,
+          "texto": "Vieram, pois, e bradaram aos porteiros da cidade, e lhes anunciaram, dizendo: Fomos ao arraial dos siros, e eis que lá não havia ninguém, nem voz de homem, porém, só cavalos atados, e jumentos atados, e as tendas como estavam dantes."
+        },
+        {
+          "v": 11,
+          "texto": "E chamaram os porteiros, e estes o anunciaram dentro da casa do rei."
+        },
+        {
+          "v": 12,
+          "texto": "E o rei se levantou de noite e disse aos seus servos: Agora, vos farei saber o que é que os siros nos fizeram; bem sabem eles que esfaimados estamos; pelo que saíram do arraial, a esconder-se pelo campo, dizendo: Quando saírem da cidade, então, os tomaremos vivos e entraremos na cidade."
+        },
+        {
+          "v": 13,
+          "texto": "Então, um dos seus servos respondeu e disse: Tomem-se, pois, cinco dos cavalos do resto que ficou aqui dentro, pois toda a multidão dos israelitas que ficaram aqui de resto terá a mesma sorte da multidão dos israelitas que já pereceram; enviemo-los e vejamos."
+        },
+        {
+          "v": 14,
+          "texto": "Tomaram, pois, dois cavalos de carro; e o rei os enviou após o exército dos siros, dizendo: Ide e vede."
+        },
+        {
+          "v": 15,
+          "texto": "E foram após eles até ao Jordão, e eis que todo o caminho estava cheio de vestes e de aviamentos, que os siros, apressando-se, lançaram fora; e voltaram os mensageiros e o anunciaram ao rei."
+        },
+        {
+          "v": 16,
+          "texto": "Então, saiu o povo e saqueou o arraial dos siros; e havia uma medida de farinha por um siclo, e duas medidas de cevada, por um siclo, conforme a palavra do Senhor."
+        },
+        {
+          "v": 17,
+          "texto": "E pusera o rei à porta o capitão em cuja mão se encostava; e o povo o atropelou na porta, e ele morreu, como falara o homem de Deus, o que falou quando o rei descera a ele."
+        },
+        {
+          "v": 18,
+          "texto": "Porque assim sucedeu como o homem de Deus falara ao rei, dizendo: Amanhã, quase a este tempo, haverá duas medidas de cevada por um siclo, e uma medida de farinha, por um siclo, à porta de Samaria."
+        },
+        {
+          "v": 19,
+          "texto": "E aquele capitão respondera ao homem de Deus e disse: Eis que, ainda que o Senhor fizesse janelas no céu, poder-se-ia isso fazer conforme essa palavra? E o homem de Deus dissera: Eis que o verás com os teus olhos, porém daí não comerás."
+        },
+        {
+          "v": 20,
+          "texto": "E assim lhe sucedeu, porque o povo o atropelou à porta, e ele morreu."
+        }
+      ],
+      "pontosChave": [
+        "Preços da promessa à porta de Samaria (v. 1, 16, 18): 1 medida de farinha por 1 siclo e 2 medidas de cevada por 1 siclo.",
+        "Os sírios acharam que Israel alugara os reis dos heteus e dos egípcios (v. 6).",
+        "Frase dos 4 leprosos: \"Este dia é dia de boas-novas, e nos calamos\" (v. 9).",
+        "Detalhe numérico (v. 13–14): o servo sugeriu enviar 5 cavalos, mas foram enviados 2 cavalos de carro."
+      ],
+      "audioUrl": "./media/audio/2rs-07-leitura.mp3",
+      "disponivel": true
+    },
+    {
+      "id": "lei-2rs-7",
+      "tipo": "leitura",
+      "capitulo": "7",
+      "referencia": "2 Reis 7:1–20",
+      "titulo": "Leitura em áudio — 2 Reis 7",
+      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-07-leitura.mp3.",
+      "duracao": "4 min aprox.",
+      "palavrasChave": [
+        "áudio",
+        "leitura",
+        "voz",
+        "capítulo 7",
+        "farinha",
+        "cevada",
+        "1 siclo",
+        "capitão",
+        "janelas no céu",
+        "quatro leprosos"
+      ],
+      "textoId": "txt-2rs-7",
+      "url": "./media/audio/2rs-07-leitura.mp3",
+      "disponivel": false
+    },
+    {
+      "id": "txt-2rs-8",
+      "tipo": "texto",
+      "capitulo": "8",
+      "referencia": "2 Reis 8:1–29",
+      "titulo": "2 Reis 8 — Terras da sunamita, Hazael, Jeorão e Acazias",
+      "resumo": "Sete anos de fome e restituição dos bens da sunamita; Eliseu chora diante de Hazael em Damasco (40 camelos); Jeorão (Judá) e Acazias (Judá) em contraste com Jorão (Israel).",
+      "duracao": "29 versículos • 5 min de leitura",
+      "palavrasChave": [
+        "sunamita",
+        "filisteus",
+        "7 anos de fome",
+        "Geazi",
+        "eunuco",
+        "Damasco",
+        "Ben-Hadade",
+        "Hazael",
+        "40 camelos",
+        "cobertor molhado",
+        "Jeorão",
+        "Josafá",
+        "Edom",
+        "Zair",
+        "Libna",
+        "Acazias",
+        "Atalia",
+        "Onri",
+        "Jorão",
+        "Ramote-Gileade",
+        "Jezreel"
+      ],
+      "versiculos": [
+        {
+          "v": 1,
+          "texto": "E falou Eliseu àquela mulher cujo filho vivificara, dizendo: Levanta-te, e vai-te, tu e a tua família, e peregrina onde puderes peregrinar; porque o Senhor chamou a fome, a qual também virá à terra por sete anos."
+        },
+        {
+          "v": 2,
+          "texto": "E levantou-se a mulher e fez conforme a palavra do homem de Deus; porque foi ela com a sua família e peregrinou na terra dos filisteus sete anos."
+        },
+        {
+          "v": 3,
+          "texto": "E sucedeu que, ao cabo dos sete anos, a mulher voltou da terra dos filisteus e saiu a clamar ao rei pela sua casa e pelas suas terras."
+        },
+        {
+          "v": 4,
+          "texto": "Ora, o rei falava a Geazi, moço do homem de Deus, dizendo: Conta-me, peço-te, todas as grandes obras que Eliseu tem feito."
+        },
+        {
+          "v": 5,
+          "texto": "E sucedeu que, contando ele ao rei como vivificara a um morto, eis que a mulher cujo filho vivificara clamou ao rei pela sua casa e pelas suas terras; então, disse Geazi: Ó rei, meu senhor, esta é a mulher, e este o seu filho, a quem Eliseu vivificou."
+        },
+        {
+          "v": 6,
+          "texto": "E o rei perguntou à mulher, e ela lho contou; então, o rei lhe deu um eunuco, dizendo: Faze-lhe restituir tudo quanto era seu e todas as rendas das terras, desde o dia em que deixou a terra até agora."
+        },
+        {
+          "v": 7,
+          "texto": "Depois, veio Eliseu a Damasco, estando Ben-Hadade, rei da Síria, doente; e lho anunciaram, dizendo: O homem de Deus é chegado aqui."
+        },
+        {
+          "v": 8,
+          "texto": "Então, o rei disse a Hazael: Toma um presente na tua mão, e vai a encontrar-te com o homem de Deus, e pergunta por ele ao Senhor, dizendo: Hei de eu sarar desta doença?"
+        },
+        {
+          "v": 9,
+          "texto": "Foi, pois, Hazael encontrar-se com ele e tomou um presente na sua mão, a saber, de tudo que era bom de Damasco, quarenta camelos carregados; e veio, e se pôs diante dele, e disse: Teu filho Ben-Hadade, rei da Síria, me enviou a ti, a dizer: Sararei eu desta doença?"
+        },
+        {
+          "v": 10,
+          "texto": "E Eliseu lhe disse: Vai e dize-lhe: Certamente, não sararás. Porque o Senhor me tem mostrado que certamente morrerá."
+        },
+        {
+          "v": 11,
+          "texto": "E afirmou a sua vista e fitou os olhos nele, até se envergonhar; e chorou o homem de Deus."
+        },
+        {
+          "v": 12,
+          "texto": "Então, disse Hazael: Por que chora meu senhor? E ele disse: Porque sei o mal que hás de fazer aos filhos de Israel; porás fogo às suas fortalezas, e os seus jovens matarás à espada, e os seus meninos despedaçarás, e as suas pejadas fenderás."
+        },
+        {
+          "v": 13,
+          "texto": "E disse Hazael: Pois que é teu servo, que não é mais do que um cão, para fazer tão grande coisa? E disse Eliseu: O Senhor me tem mostrado que tu hás de ser rei da Síria."
+        },
+        {
+          "v": 14,
+          "texto": "Então, partiu de Eliseu e veio a seu senhor, o qual lhe disse: Que te disse Eliseu? E disse ele: Disse-me que certamente sararás."
+        },
+        {
+          "v": 15,
+          "texto": "E sucedeu, ao outro dia, que tomou um cobertor, e o molhou na água, e o estendeu sobre o seu rosto, e morreu. E Hazael reinou em seu lugar."
+        },
+        {
+          "v": 16,
+          "texto": "E, no ano quinto de Jorão, filho de Acabe, rei de Israel, reinando ainda Josafá em Judá, começou a reinar Jeorão, filho de Josafá, rei de Judá."
+        },
+        {
+          "v": 17,
+          "texto": "Era ele da idade de trinta e dois anos quando começou a reinar e oito anos reinou em Jerusalém."
+        },
+        {
+          "v": 18,
+          "texto": "E andou no caminho dos reis de Israel, como também fizeram os da casa de Acabe, porque tinha por mulher a filha de Acabe, e fez o que era mal aos olhos do Senhor."
+        },
+        {
+          "v": 19,
+          "texto": "Porém o Senhor não quis destruir a Judá por amor de Davi, seu servo, como lhe tinha dito que lhe daria para sempre uma lâmpada a seus filhos."
+        },
+        {
+          "v": 20,
+          "texto": "Nos seus dias, se revoltaram os edomitas contra o mando de Judá e puseram sobre si um rei."
+        },
+        {
+          "v": 21,
+          "texto": "Pelo que Jeorão passou a Zair, e todos os carros com ele; e ele se levantou de noite e feriu os edomitas que estavam ao redor dele e os capitães dos carros; e o povo foi para as suas tendas."
+        },
+        {
+          "v": 22,
+          "texto": "Todavia, os edomitas ficaram revoltados contra o mando de Judá até ao dia de hoje; então, também se revoltou Libna no mesmo tempo."
+        },
+        {
+          "v": 23,
+          "texto": "O mais dos atos de Jeorão e tudo quanto fez, porventura, não estão escritos no livro das Crônicas dos Reis de Judá?"
+        },
+        {
+          "v": 24,
+          "texto": "E Jeorão dormiu com seus pais e foi sepultado com seus pais na Cidade de Davi; e Acazias, seu filho, reinou em seu lugar."
+        },
+        {
+          "v": 25,
+          "texto": "No ano doze de Jorão, filho de Acabe, rei de Israel, começou a reinar Acazias, filho de Jeorão, rei de Judá."
+        },
+        {
+          "v": 26,
+          "texto": "Era Acazias de vinte e dois anos de idade quando começou a reinar e reinou um ano em Jerusalém; e era o nome de sua mãe Atalia, filha de Onri, rei de Israel."
+        },
+        {
+          "v": 27,
+          "texto": "E andou no caminho da casa de Acabe e fez mal aos olhos do Senhor, como a casa de Acabe, porque era genro da casa de Acabe."
+        },
+        {
+          "v": 28,
+          "texto": "E foi com Jorão, filho de Acabe, a Ramote-Gileade, à peleja contra Hazael, rei da Síria; e os siros feriram Jorão."
+        },
+        {
+          "v": 29,
+          "texto": "Então, voltou o rei Jorão para se curar em Jezreel das feridas que os siros lhe fizeram em Ramá, quando pelejou contra Hazael, rei da Síria; e desceu Acazias, filho de Jeorão, rei de Judá, para ver a Jorão, filho de Acabe, em Jezreel, porquanto estava doente."
+        }
+      ],
+      "pontosChave": [
+        "Fome de 7 anos: a sunamita peregrinou na terra dos filisteus e recebeu de volta casa, terras e rendas enquanto Geazi contava os feitos de Eliseu (v. 1–6).",
+        "Hazael levou 40 camelos carregados de Damasco e sufocou Ben-Hadade no dia seguinte com um cobertor molhado na água (v. 9, 15).",
+        "PEGADINHA DOS REIS: Jorão (filho de Acabe) = rei de Israel; Jeorão (filho de Josafá) = rei de Judá (32 anos, reinou 8 anos, revolta de Edom e Libna).",
+        "Acazias (filho de Jeorão e Atalia, filha de Onri): começou aos 22 anos e reinou 1 ano em Jerusalém (v. 25–26)."
+      ],
+      "audioUrl": "./media/audio/2rs-08-leitura.mp3",
+      "disponivel": true
+    },
+    {
+      "id": "lei-2rs-8",
+      "tipo": "leitura",
+      "capitulo": "8",
+      "referencia": "2 Reis 8:1–29",
+      "titulo": "Leitura em áudio — 2 Reis 8",
+      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-08-leitura.mp3.",
+      "duracao": "5 min aprox.",
+      "palavrasChave": [
+        "áudio",
+        "leitura",
+        "voz",
+        "capítulo 8",
+        "sunamita",
+        "filisteus",
+        "7 anos de fome",
+        "Geazi",
+        "eunuco",
+        "Damasco"
+      ],
+      "textoId": "txt-2rs-8",
+      "url": "./media/audio/2rs-08-leitura.mp3",
+      "disponivel": false
+    },
+    {
+      "id": "txt-2rs-9",
+      "tipo": "texto",
+      "capitulo": "9",
+      "referencia": "2 Reis 9:1–37",
+      "titulo": "2 Reis 9 — A unção de Jeú e a morte de Jorão, Acazias e Jezabel",
+      "resumo": "Um jovem profeta enviado por Eliseu unge Jeú com uma almotolia de azeite em Ramote-Gileade. Em Jezreel, Jeú mata Jorão no campo de Nabote, fere Acazias e ordena que lancem Jezabel da janela.",
+      "duracao": "37 versículos • 7 min de leitura",
+      "palavrasChave": [
+        "almotolia",
+        "Ramote-Gileade",
+        "Jeú",
+        "Josafá",
+        "Ninsi",
+        "Jezreel",
+        "Há paz",
+        "Nabote",
+        "Bidcar",
+        "Acazias",
+        "Gur",
+        "Ibleão",
+        "Megido",
+        "Jezabel",
+        "Zinri",
+        "eunucos",
+        "caveira",
+        "pés",
+        "palmas das mãos"
+      ],
+      "versiculos": [
+        {
+          "v": 1,
+          "texto": "Então, o profeta Eliseu chamou um dos filhos dos profetas e lhe disse: Cinge os teus lombos, e toma esta almotolia de azeite na tua mão, e vai-te a Ramote-Gileade."
+        },
+        {
+          "v": 2,
+          "texto": "E, chegando lá, vê onde está Jeú, filho de Josafá, filho de Ninsi; e entra, e faze que ele se levante do meio de seus irmãos, e leva-o à câmara interior."
+        },
+        {
+          "v": 3,
+          "texto": "E toma a almotolia de azeite, e derrama-o sobre a sua cabeça, e dize: Assim diz o Senhor: Ungi-te rei sobre Israel. Então, abre a porta, e foge, e não te detenhas."
+        },
+        {
+          "v": 4,
+          "texto": "Foi, pois, o rapaz, o jovem profeta, a Ramote-Gileade."
+        },
+        {
+          "v": 5,
+          "texto": "E, entrando ele, eis que os capitães do exército estavam assentados ali; e disse: Capitão, tenho uma palavra que te dizer. E disse Jeú: A qual de todos nós? E disse: A ti, capitão!"
+        },
+        {
+          "v": 6,
+          "texto": "Então, se levantou, e entrou na casa, e derramou o azeite sobre a sua cabeça, e lhe disse: Assim diz o Senhor, Deus de Israel: Ungi-te rei sobre o povo do Senhor, sobre Israel."
+        },
+        {
+          "v": 7,
+          "texto": "E ferirás a casa de Acabe, teu senhor, para que eu vingue o sangue de meus servos, os profetas, e o sangue de todos os servos do Senhor da mão de Jezabel."
+        },
+        {
+          "v": 8,
+          "texto": "E toda a casa de Acabe perecerá; e destruirei de Acabe todo varão, tanto o encerrado como o livre em Israel."
+        },
+        {
+          "v": 9,
+          "texto": "Porque à casa de Acabe hei de fazer como à casa de Jeroboão, filho de Nebate, e como à casa de Baasa, filho de Aías."
+        },
+        {
+          "v": 10,
+          "texto": "E os cães comerão a Jezabel no pedaço de campo de Jezreel; não haverá quem a enterre. Então, abriu a porta e fugiu."
+        },
+        {
+          "v": 11,
+          "texto": "E, saindo Jeú aos servos de seu senhor, disseram-lhe: Vai tudo bem? Por que veio a ti este louco? E ele lhes disse: Bem conheceis o homem e o seu falar."
+        },
+        {
+          "v": 12,
+          "texto": "Mas eles disseram: É mentira; agora, faze-no-lo saber. E disse: Assim e assim me falou, dizendo: Assim diz o Senhor: Ungi-te rei sobre Israel."
+        },
+        {
+          "v": 13,
+          "texto": "Então, se apressaram, e tomou cada um a sua veste e a pôs debaixo dele, no mais alto degrau; e tocaram a buzina e disseram: Jeú reina."
+        },
+        {
+          "v": 14,
+          "texto": "Assim, Jeú, filho de Josafá, filho de Ninsi, conspirou contra Jorão. Tinha, porém, Jorão cercado a Ramote-Gileade, ele e todo o Israel, por causa de Hazael, rei da Síria."
+        },
+        {
+          "v": 15,
+          "texto": "Porém o rei Jorão voltou para se curar em Jezreel das feridas que os siros lhe fizeram, quando pelejou contra Hazael, rei da Síria. E disse Jeú: Se é da vossa vontade, ninguém saia da cidade, nem escape, para ir anunciar isso em Jezreel."
+        },
+        {
+          "v": 16,
+          "texto": "Então, Jeú subiu a um carro e foi-se a Jezreel, porque Jorão estava deitado ali; e também Acazias, rei de Judá, descera para ver a Jorão."
+        },
+        {
+          "v": 17,
+          "texto": "E o atalaia estava na torre de Jezreel, e viu a tropa de Jeú, que vinha, e disse: Vejo uma tropa. Então, disse Jorão: Toma um cavaleiro e envia-lho ao encontro; e diga: Há paz?"
+        },
+        {
+          "v": 18,
+          "texto": "E o cavaleiro lhe foi ao encontro e disse: Assim diz o rei: Há paz? E disse Jeú: Que tens tu que fazer com a paz? Passa para trás de mim. E o atalaia o fez saber, dizendo: Chegou a eles o mensageiro, porém não volta."
+        },
+        {
+          "v": 19,
+          "texto": "Então, enviou outro cavaleiro; e, chegando este a eles, disse: Assim diz o rei: Há paz? E disse Jeú: Que tens tu que fazer com a paz? Passa para trás de mim."
+        },
+        {
+          "v": 20,
+          "texto": "E o atalaia o fez saber, dizendo: Também este chegou a eles, porém não volta; e o andar parece como o andar de Jeú, filho de Ninsi, porque anda furiosamente."
+        },
+        {
+          "v": 21,
+          "texto": "Então, disse Jorão: Aparelha o carro. E aparelharam o seu carro. E saiu Jorão, rei de Israel, e Acazias, rei de Judá, cada um em seu carro, e saíram ao encontro de Jeú, e o acharam no pedaço de campo de Nabote, o jezreelita."
+        },
+        {
+          "v": 22,
+          "texto": "E sucedeu que, vendo Jorão a Jeú, disse: Há paz, Jeú? E disse ele: Que paz, enquanto as prostituições da tua mãe Jezabel e as suas feitiçarias são tantas?"
+        },
+        {
+          "v": 23,
+          "texto": "Então, Jorão voltou as mãos, e fugiu, e disse a Acazias: Traição há, Acazias."
+        },
+        {
+          "v": 24,
+          "texto": "Mas Jeú entesou o seu arco com toda a força e feriu a Jorão entre os braços, e a flecha lhe saiu pelo coração; e caiu no seu carro."
+        },
+        {
+          "v": 25,
+          "texto": "Então, Jeú disse a Bidcar, seu capitão: Toma-o, lança-o no pedaço do campo de Nabote, o jezreelita; pois, lembra-te de que, indo eu e tu juntos a cavalo após Acabe, seu pai, o Senhor pôs sobre ele esta carga, dizendo:"
+        },
+        {
+          "v": 26,
+          "texto": "Por certo que, se eu não visse ontem à tarde o sangue de Nabote e o sangue de seus filhos, diz o Senhor, também não to pagaria neste pedaço de campo, diz o Senhor. Agora, pois, toma-o e lança-o neste pedaço de campo, conforme a palavra do Senhor."
+        },
+        {
+          "v": 27,
+          "texto": "O que vendo Acazias, rei de Judá, fugiu pelo caminho da casa do jardim, porém Jeú seguiu após ele e disse: Feri também a este no carro à subida de Gur, que está junto a Ibleão. E fugiu para Megido e morreu ali."
+        },
+        {
+          "v": 28,
+          "texto": "E seus servos o levaram num carro a Jerusalém e o sepultaram na sua sepultura, junto a seus pais, na Cidade de Davi."
+        },
+        {
+          "v": 29,
+          "texto": "E, no ano undécimo de Jorão, filho de Acabe, começou Acazias a reinar sobre Judá."
+        },
+        {
+          "v": 30,
+          "texto": "E Jeú veio a Jezreel, o que ouvindo Jezabel, se pintou em volta dos olhos, e enfeitou a sua cabeça, e olhou pela janela."
+        },
+        {
+          "v": 31,
+          "texto": "E, entrando Jeú pelas portas, disse ela: Teve paz Zinri, que matou a seu senhor?"
+        },
+        {
+          "v": 32,
+          "texto": "E levantou ele o rosto para a janela e disse: Quem é comigo? Quem? E dois ou três eunucos olharam para ele."
+        },
+        {
+          "v": 33,
+          "texto": "Então, disse ele: Lançai-a de alto abaixo. E lançaram-na de alto abaixo; e foram salpicados com o seu sangue a parede e os cavalos, e Jeú a atropelou."
+        },
+        {
+          "v": 34,
+          "texto": "Entrando ele, pois, e havendo comido e bebido, disse: Olhai por aquela maldita e sepultai-a, porque é filha de rei."
+        },
+        {
+          "v": 35,
+          "texto": "E foram para a sepultar; porém não acharam dela senão somente a caveira, e os pés, e as palmas das mãos."
+        },
+        {
+          "v": 36,
+          "texto": "Então, voltaram e lho fizeram saber; e ele disse: Esta é a palavra do Senhor, a qual falou pelo ministério de Elias, o tisbita, seu servo, dizendo: No pedaço do campo de Jezreel, os cães comerão a carne de Jezabel."
+        },
+        {
+          "v": 37,
+          "texto": "E o cadáver de Jezabel será como esterco sobre o campo, no pedaço de Jezreel, que se não possa dizer: Esta é Jezabel."
+        }
+      ],
+      "pontosChave": [
+        "Unção em Ramote-Gileade (v. 1–6): feita por um dos filhos dos profetas (não por Eliseu pessoalmente) com uma almotolia de azeite.",
+        "Citação-chave: \"Há paz?\" (perguntada pelos dois cavaleiros e por Jorão); Jezabel perguntou \"Teve paz Zinri, que matou a seu senhor?\" (v. 31).",
+        "Sequência da morte de Jezabel (v. 33–35): 1) lançada da janela pelos eunucos → 2) sangue na parede e nos cavalos → 3) atropelada por Jeú → 4) devorada pelos cães.",
+        "Restaram apenas (v. 35): a caveira, os pés e as palmas das mãos."
+      ],
+      "audioUrl": "./media/audio/2rs-09-leitura.mp3",
+      "disponivel": true
+    },
+    {
+      "id": "lei-2rs-9",
+      "tipo": "leitura",
+      "capitulo": "9",
+      "referencia": "2 Reis 9:1–37",
+      "titulo": "Leitura em áudio — 2 Reis 9",
+      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-09-leitura.mp3.",
+      "duracao": "7 min aprox.",
+      "palavrasChave": [
+        "áudio",
+        "leitura",
+        "voz",
+        "capítulo 9",
+        "almotolia",
+        "Ramote-Gileade",
+        "Jeú",
+        "Josafá",
+        "Ninsi",
+        "Jezreel"
+      ],
+      "textoId": "txt-2rs-9",
+      "url": "./media/audio/2rs-09-leitura.mp3",
+      "disponivel": false
+    },
+    {
+      "id": "vid-prova-2rs-eliseu",
+      "tipo": "video",
+      "capitulo": "todos",
+      "capitulos": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "referencia": "2 Reis 2–9",
+      "titulo": "Prova 2 Reis: Vida de Eliseu (Resumo em vídeo)",
+      "resumo": "Revisão focada em memória literal e pegadinhas de prova em 5 blocos: Cronologia, Geografia, Números Exatos, Citações e Pegadinhas. Suba o arquivo em ./media/video/video_1.mp4.",
+      "duracao": "7:19",
+      "palavrasChave": [
+        "vídeo",
+        "NotebookLM",
+        "resumo",
+        "cronologia",
+        "geografia",
+        "números",
+        "citações",
+        "pegadinhas",
+        "Dotã",
+        "Jezabel",
+        "Jorão",
+        "Jeorão",
+        "Naamã",
+        "Geazi",
+        "Mesa"
+      ],
+      "url": "./media/video/video_1.mp4",
+      "poster": "",
+      "disponivel": true,
+      "marcadores": [
+        {
+          "t": 0,
+          "label": "00:00 — Introdução"
+        },
+        {
+          "t": 40,
+          "label": "00:40 — 1. Cronologia"
+        },
+        {
+          "t": 81,
+          "label": "01:21 — 2. Geografia e rotas"
+        },
+        {
+          "t": 140,
+          "label": "02:20 — 3. Números exatos"
+        },
+        {
+          "t": 238,
+          "label": "03:58 — 4. Citações"
+        },
+        {
+          "t": 280,
+          "label": "04:40 — 5. Pegadinhas"
+        },
+        {
+          "t": 360,
+          "label": "06:00 — Morte de Jezabel"
+        }
+      ]
+    },
+    {
+      "id": "exp-resumo-2rs",
+      "tipo": "explicacao",
+      "capitulo": "todos",
+      "capitulos": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "referencia": "2 Reis 2–9",
+      "titulo": "Áudio explicativo geral (aguardando MP3)",
+      "resumo": "Quando gerar ou gravar o áudio explicativo (ex.: resumo do NotebookLM em MP3/M4A), envie para ./media/audio/explicacao-eliseu.mp3 e mude disponivel para true.",
+      "duracao": "MP3 pendente",
+      "palavrasChave": [
+        "áudio explicativo",
+        "podcast",
+        "resumo",
+        "NotebookLM"
+      ],
+      "url": "./media/audio/explicacao-eliseu.mp3",
+      "disponivel": false
+    }
+  ]
+}

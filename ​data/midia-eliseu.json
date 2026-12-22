@@ -1,35 +1,54 @@
 {
   "versao": "8.2.1",
-  "fonteTexto": "Tradução dos PDFs enviados (2 Reis 2–9, Almeida Revista e Corrigida)",
+  "projeto": "Arena Eliseu",
+  "livro": "2 Reis",
+  "intervalo": "2–9",
+  "atualizadoEm": "2026-12-22",
+  "totalCapitulos": 8,
+  "totalVersiculos": 242,
+  "notaRevisao": "Em 2 Reis 9, quem pergunta \"Há paz?\" são os dois cavaleiros (v. 18 e 19) e Jorão (v. 22). Já Jezabel pergunta \"Teve paz Zinri, que matou a seu senhor?\" (v. 31).",
   "itens": [
     {
-      "id": "txt-2rs-2",
+      "id": "2rs-02-texto",
       "tipo": "texto",
-      "capitulo": "2",
+      "capitulo": 2,
       "referencia": "2 Reis 2:1–25",
-      "titulo": "2 Reis 2 — Elias elevado ao céu, a porção dobrada e as águas de Jericó",
-      "resumo": "Rota Gilgal → Betel → Jericó → Jordão, o pedido de porção dobrada, a abertura do rio com a capa, a cura das águas com sal numa salva nova e o juízo em Betel.",
-      "duracao": "25 versículos • 5 min de leitura",
+      "titulo": "2 Reis 2 — Transição de Elias para Eliseu",
+      "resumo": "A transição de Elias para Eliseu, a travessia do Jordão, a busca dos 50 profetas por 3 dias, a purificação das águas de Jericó com sal em salva nova e o episódio em Betel.",
       "palavrasChave": [
         "Elias",
-        "porção dobrada",
+        "Eliseu",
         "Gilgal",
         "Betel",
         "Jericó",
         "Jordão",
+        "capa",
+        "porção dobrada",
         "redemoinho",
         "carro de fogo",
-        "capa",
         "50 profetas",
+        "cinquenta",
         "3 dias",
-        "salva nova",
+        "três dias",
         "sal",
-        "calvo",
+        "salva nova",
+        "águas",
         "42 rapazes",
+        "quarenta e dois",
         "duas ursas",
-        "Carmelo",
+        "calvo",
+        "Monte Carmelo",
         "Samaria"
       ],
+      "pontosChave": [
+        "Rota exata (v. 1–6): Gilgal → Betel → Jericó → Rio Jordão.",
+        "50 filhos dos profetas pararam de longe (v. 7) e buscaram Elias por 3 dias (v. 17).",
+        "Eliseu pediu 'porção dobrada' do espírito de Elias (v. 9) e exclamou: 'Meu pai, meu pai, carros de Israel e seus cavaleiros!' (v. 12).",
+        "Objeto do milagre em Jericó (v. 20): sal numa salva nova.",
+        "Em Betel (v. 23–24): duas ursas saíram do bosque e despedaçaram 42 rapazes."
+      ],
+      "audioUrl": "./media/audio/2rs-02-leitura.mp3",
+      "duracao": "4 min 54 s",
       "versiculos": [
         {
           "v": 1,
@@ -131,66 +150,45 @@
           "v": 25,
           "texto": "E foi-se dali para o monte Carmelo e dali voltou para Samaria."
         }
-      ],
-      "pontosChave": [
-        "Rota exata: Gilgal → Betel → Jericó → Rio Jordão → volta a Jericó → Betel → Monte Carmelo → Samaria.",
-        "Números: 50 homens dos filhos dos profetas (de longe e depois na busca), 3 dias procurando Elias, 2 ursas e 42 rapazes pequenos em Betel.",
-        "Citação-chave de Eliseu: \"Meu pai, meu pai, carros de Israel e seus cavaleiros!\" (v. 12).",
-        "Objeto do milagre em Jericó: sal em uma salva nova (v. 20–21)."
-      ],
-      "audioUrl": "./media/audio/2rs-02-leitura.mp3",
-      "disponivel": true
+      ]
     },
     {
-      "id": "lei-2rs-2",
-      "tipo": "leitura",
-      "capitulo": "2",
-      "referencia": "2 Reis 2:1–25",
-      "titulo": "Leitura em áudio — 2 Reis 2",
-      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-02-leitura.mp3.",
-      "duracao": "5 min aprox.",
-      "palavrasChave": [
-        "áudio",
-        "leitura",
-        "voz",
-        "capítulo 2",
-        "Elias",
-        "porção dobrada",
-        "Gilgal",
-        "Betel",
-        "Jericó",
-        "Jordão"
-      ],
-      "textoId": "txt-2rs-2",
-      "url": "./media/audio/2rs-02-leitura.mp3",
-      "disponivel": false
-    },
-    {
-      "id": "txt-2rs-3",
+      "id": "2rs-03-texto",
       "tipo": "texto",
-      "capitulo": "3",
+      "capitulo": 3,
       "referencia": "2 Reis 3:1–27",
-      "titulo": "2 Reis 3 — Guerra contra Moabe e as covas cheias de água",
-      "resumo": "Jorão (Israel), Josafá (Judá) e o rei de Edom marcham por sete dias sem água. Eliseu pede um tangedor, manda cavar covas no vale e anuncia água sem vento nem chuva.",
-      "duracao": "27 versículos • 5 min de leitura",
+      "titulo": "2 Reis 3 — Campanha contra Moabe e o tangedor",
+      "resumo": "A campanha contra Moabe, a falta de água no deserto, a consulta a Eliseu com um tangedor e o cerco final.",
       "palavrasChave": [
         "Jorão",
-        "Acabe",
         "Josafá",
         "Edom",
-        "Mesa",
         "Moabe",
-        "100 mil cordeiros",
-        "100 mil carneiros",
+        "Mesa",
+        "100 mil",
+        "cem mil",
+        "cordeiros",
+        "carneiros",
         "lã",
         "7 dias",
+        "sete dias",
         "tangedor",
         "covas",
         "sangue",
         "Quir-Haresete",
         "700 homens",
+        "setecentos",
         "primogênito"
       ],
+      "pontosChave": [
+        "Tributo de Mesa, rei de Moabe (v. 4): 100 mil cordeiros e 100 mil carneiros com a sua lã.",
+        "Marcha pelo deserto de Edom (v. 9): 7 dias sem água (reis de Israel, Judá e Edom).",
+        "Eliseu só atendeu em respeito a Josafá e pediu um tangedor (v. 14–15).",
+        "Sinal das águas (v. 16–22): covas sem vento nem chuva; ao nascer do sol pareceram vermelhas como sangue.",
+        "Mesa tentou romper contra o rei de Edom com 700 homens (v. 26) e sacrificou o filho primogênito sobre o muro (v. 27)."
+      ],
+      "audioUrl": "./media/audio/2rs-03-leitura.mp3",
+      "duracao": "5 min 24 s",
       "versiculos": [
         {
           "v": 1,
@@ -300,70 +298,53 @@
           "v": 27,
           "texto": "Então, tomou a seu filho primogênito, que havia de reinar em seu lugar, e o ofereceu em holocausto sobre o muro; pelo que houve grande indignação em Israel; por isso, retiraram-se dele e voltaram para a sua terra."
         }
-      ],
-      "pontosChave": [
-        "Jorão, filho de Acabe, reinou em Samaria 12 anos (no 18º ano de Josafá); tirou a estátua de Baal, mas manteve os pecados de Jeroboão.",
-        "Tributo de Mesa, rei dos moabitas: 100.000 cordeiros e 100.000 carneiros com a sua lã (v. 4).",
-        "Marcha pelo deserto de Edom: 7 dias sem água (v. 9). Eliseu só atendeu em respeito a Josafá (v. 14) e pediu um tangedor (v. 15).",
-        "Moabitas confundiram o reflexo do sol nas águas com sangue (v. 22). No cerco de Quir-Haresete, Mesa tentou romper com 700 homens e depois sacrificou o filho primogênito (v. 26–27)."
-      ],
-      "audioUrl": "./media/audio/2rs-03-leitura.mp3",
-      "disponivel": true
+      ]
     },
     {
-      "id": "lei-2rs-3",
-      "tipo": "leitura",
-      "capitulo": "3",
-      "referencia": "2 Reis 3:1–27",
-      "titulo": "Leitura em áudio — 2 Reis 3",
-      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-03-leitura.mp3.",
-      "duracao": "5 min aprox.",
-      "palavrasChave": [
-        "áudio",
-        "leitura",
-        "voz",
-        "capítulo 3",
-        "Jorão",
-        "Acabe",
-        "Josafá",
-        "Edom",
-        "Mesa",
-        "Moabe"
-      ],
-      "textoId": "txt-2rs-3",
-      "url": "./media/audio/2rs-03-leitura.mp3",
-      "disponivel": false
-    },
-    {
-      "id": "txt-2rs-4",
+      "id": "2rs-04-texto",
       "tipo": "texto",
-      "capitulo": "4",
+      "capitulo": 4,
       "referencia": "2 Reis 4:1–44",
-      "titulo": "2 Reis 4 — O azeite da viúva, a sunamita, a panela e os 20 pães",
-      "resumo": "Quatro sinais de provisão e vida: azeite multiplicado para pagar dívida, nascimento e ressurreição do filho da sunamita (7 espirros), farinha na panela com coloquíntidas em Gilgal e 20 pães de cevada para 100 homens.",
-      "duracao": "44 versículos • 8 min de leitura",
+      "titulo": "2 Reis 4 — Azeite, sunamita, panela e pães",
+      "resumo": "O azeite da viúva, a hospitalidade da sunamita e a ressurreição do filho, o ensopado purificado com farinha e a multiplicação dos pães.",
       "palavrasChave": [
         "viúva",
-        "botija de azeite",
-        "vasos vazios",
-        "Suném",
+        "botija",
+        "azeite",
+        "credor",
         "sunamita",
+        "Suném",
+        "quarto",
         "cama",
         "mesa",
         "cadeira",
         "candeeiro",
         "Geazi",
         "bordão",
-        "monte Carmelo",
-        "espirrou sete vezes",
+        "Monte Carmelo",
+        "7 espirros",
+        "sete",
         "Gilgal",
+        "fome",
+        "panela",
         "coloquíntidas",
-        "morte na panela",
         "farinha",
         "Baal-Salisa",
-        "20 pães de cevada",
-        "100 homens"
+        "20 pães",
+        "vinte pães",
+        "cevada",
+        "100 homens",
+        "cem homens"
       ],
+      "pontosChave": [
+        "Viúva (v. 1–7): apenas uma botija de azeite; o azeite parou quando acabaram os vasos.",
+        "Quarto da sunamita (v. 10): cama, mesa, cadeira e candeeiro.",
+        "O bordão levado por Geazi não despertou o menino (v. 31); após orar e estender-se sobre ele, o menino espirrou 7 vezes (v. 35).",
+        "Objeto do milagre na panela em Gilgal (v. 39–41): farinha contra o caldo de coloquíntidas.",
+        "Baal-Salisa (v. 42–44): 20 pães de cevada e espigas verdes alimentaram 100 homens e sobejaram."
+      ],
+      "audioUrl": "./media/audio/2rs-04-leitura.mp3",
+      "duracao": "8 min 30 s",
       "versiculos": [
         {
           "v": 1,
@@ -541,67 +522,47 @@
           "v": 44,
           "texto": "Então, lhos pôs diante, e comeram, e deixaram sobejos, conforme a palavra do Senhor."
         }
-      ],
-      "pontosChave": [
-        "Quarto da sunamita (v. 10): cama, mesa, cadeira e candeeiro.",
-        "Bordão de Geazi NÃO despertou o menino (v. 31). Depois de Eliseu orar e se estender sobre ele duas vezes, o menino espirrou 7 vezes (v. 35).",
-        "Em Gilgal: parra brava com coloquíntidas → Eliseu jogou farinha na panela (v. 41).",
-        "Homem de Baal-Salisa trouxe 20 pães de cevada e espigas verdes na palha → 100 homens comeram e sobejou (v. 42–44)."
-      ],
-      "audioUrl": "./media/audio/2rs-04-leitura.mp3",
-      "disponivel": true
+      ]
     },
     {
-      "id": "lei-2rs-4",
-      "tipo": "leitura",
-      "capitulo": "4",
-      "referencia": "2 Reis 4:1–44",
-      "titulo": "Leitura em áudio — 2 Reis 4",
-      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-04-leitura.mp3.",
-      "duracao": "8 min aprox.",
-      "palavrasChave": [
-        "áudio",
-        "leitura",
-        "voz",
-        "capítulo 4",
-        "viúva",
-        "botija de azeite",
-        "vasos vazios",
-        "Suném",
-        "sunamita",
-        "cama"
-      ],
-      "textoId": "txt-2rs-4",
-      "url": "./media/audio/2rs-04-leitura.mp3",
-      "disponivel": false
-    },
-    {
-      "id": "txt-2rs-5",
+      "id": "2rs-05-texto",
       "tipo": "texto",
-      "capitulo": "5",
+      "capitulo": 5,
       "referencia": "2 Reis 5:1–27",
-      "titulo": "2 Reis 5 — A cura de Naamã e a lepra de Geazi",
-      "resumo": "A menina israelita aponta o profeta em Samaria; Naamã mergulha sete vezes no Jordão (apesar de preferir Abana e Farpar), Eliseu recusa presentes e Geazi engana Naamã por prata e roupas.",
-      "duracao": "27 versículos • 6 min de leitura",
+      "titulo": "2 Reis 5 — A cura de Naamã e a ganância de Geazi",
+      "resumo": "A cura de Naamã no Jordão e a ganância de Geazi, que acaba recebendo a lepra que pertencia a Naamã.",
       "palavrasChave": [
         "Naamã",
         "Síria",
-        "menina cativa",
+        "menina",
+        "leproso",
+        "lepra",
         "10 talentos",
-        "6.000 siclos de ouro",
+        "6.000 siclos",
+        "seis mil",
         "10 mudas",
-        "Jordão",
-        "7 vezes",
         "Abana",
         "Farpar",
         "Damasco",
+        "7 vezes",
+        "sete vezes",
+        "Jordão",
         "Rimom",
         "Geazi",
         "1 talento",
         "2 talentos",
         "2 mudas",
-        "Efraim"
+        "neve"
       ],
+      "pontosChave": [
+        "Bagagem original de Naamã (v. 5): 10 talentos de prata, 6.000 siclos de ouro e 10 mudas de vestes.",
+        "Rios preferidos por Naamã (v. 12): Abana e Farpar (Damasco). Ordem profética: 7 mergulhos no Jordão (v. 10, 14).",
+        "Naamã pediu carga de terra de um jugo de mulas (v. 17) e mencionou o templo de Rimom (v. 18).",
+        "Armadilha clássica: Geazi pediu 1 talento de prata e 2 mudas (v. 22), mas Naamã insistiu e enviou 2 talentos em 2 sacos com 2 mudas (v. 23).",
+        "Juízo (v. 27): a lepra de Naamã passou para Geazi e sua semente; saiu branco como a neve."
+      ],
+      "audioUrl": "./media/audio/2rs-05-leitura.mp3",
+      "duracao": "6 min 17 s",
       "versiculos": [
         {
           "v": 1,
@@ -677,7 +638,7 @@
         },
         {
           "v": 19,
-          "texto": "E ele lhe disse: Vai em paz. E foi-se dele a uma pequena distância."
+          "texto": "E ele lhe disse: Vai em paz."
         },
         {
           "v": 20,
@@ -711,48 +672,15 @@
           "v": 27,
           "texto": "Portanto, a lepra de Naamã se pegará a ti e à tua semente para sempre. Então, saiu de diante dele leproso, branco como a neve."
         }
-      ],
-      "pontosChave": [
-        "Bagagem inicial de Naamã (v. 5): 10 talentos de prata, 6.000 siclos de ouro e 10 mudas de vestes.",
-        "Rios de Damasco citados por Naamã (v. 12): Abana e Farpar.",
-        "O pedido de Naamã (v. 17–18): carga de terra de um jugo de mulas e perdão ao se encurvar na casa de Rimom.",
-        "Geazi pediu 1 talento de prata e 2 mudas de vestes (v. 22), mas Naamã insistiu em entregar 2 talentos de prata em 2 sacos + 2 mudas de vestes (v. 23)."
-      ],
-      "audioUrl": "./media/audio/2rs-05-leitura.mp3",
-      "disponivel": true
+      ]
     },
     {
-      "id": "lei-2rs-5",
-      "tipo": "leitura",
-      "capitulo": "5",
-      "referencia": "2 Reis 5:1–27",
-      "titulo": "Leitura em áudio — 2 Reis 5",
-      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-05-leitura.mp3.",
-      "duracao": "6 min aprox.",
-      "palavrasChave": [
-        "áudio",
-        "leitura",
-        "voz",
-        "capítulo 5",
-        "Naamã",
-        "Síria",
-        "menina cativa",
-        "10 talentos",
-        "6.000 siclos de ouro",
-        "10 mudas"
-      ],
-      "textoId": "txt-2rs-5",
-      "url": "./media/audio/2rs-05-leitura.mp3",
-      "disponivel": false
-    },
-    {
-      "id": "txt-2rs-6",
+      "id": "2rs-06-texto",
       "tipo": "texto",
-      "capitulo": "6",
+      "capitulo": 6,
       "referencia": "2 Reis 6:1–33",
-      "titulo": "2 Reis 6 — O machado flutuando, Dotã e o cerco de Samaria",
-      "resumo": "Um pedaço de pau faz o ferro emprestado nadar no Jordão; em Dotã o servo vê cavalos e carros de fogo e os sírios são feridos de cegueira até Samaria; Ben-Hadade cerca Samaria causando extrema fome.",
-      "duracao": "33 versículos • 6 min de leitura",
+      "titulo": "2 Reis 6 — Machado flutuante, Dotã e cerco a Samaria",
+      "resumo": "O machado de ferro recuperado, os cavalos e carros de fogo em Dotã, o exército sírio levado a Samaria e a fome extrema durante o cerco.",
       "palavrasChave": [
         "machado",
         "ferro",
@@ -760,17 +688,32 @@
         "pau",
         "Jordão",
         "Dotã",
-        "cavalos e carros de fogo",
+        "cavalos",
+        "carros de fogo",
         "cegueira",
         "Samaria",
         "pão e água",
+        "banquete",
         "Ben-Hadade",
+        "cerco",
+        "fome",
         "cabeça de jumento",
-        "80 peças de prata",
+        "80 peças",
+        "oitenta",
         "esterco de pombas",
-        "5 peças de prata",
+        "5 peças",
+        "cinco",
         "cilício"
       ],
+      "pontosChave": [
+        "Objeto usado para fazer o ferro do machado nadar (v. 6): um pedaço de pau cortado e lançado no Jordão.",
+        "Em Dotã (v. 13–17): monte cheio de cavalos e carros de fogo; o exército sírio foi ferido de cegueira e guiado a Samaria.",
+        "Conselho ao rei (v. 22): não ferir os prisioneiros; dar pão e água (um grande banquete).",
+        "Inflação no cerco de Ben-Hadade (v. 25): cabeça de jumento por 80 peças de prata; 1/4 de cabe de esterco de pombas por 5 peças de prata.",
+        "O rei trazia cilício por dentro sobre a carne (v. 30) e jurou tirar a cabeça de Eliseu (v. 31)."
+      ],
+      "audioUrl": "./media/audio/2rs-06-leitura.mp3",
+      "duracao": "6 min 30 s",
       "versiculos": [
         {
           "v": 1,
@@ -904,63 +847,44 @@
           "v": 33,
           "texto": "E, estando ele ainda falando com eles, eis que o mensageiro descia a ele; e disse o rei: Eis que este mal vem do Senhor; que mais, pois, esperaria do Senhor?"
         }
-      ],
-      "pontosChave": [
-        "Objeto do machado: um pau cortado e lançado na água (v. 6).",
-        "Cidade cercada: Dotã (v. 13). Frase-chave: \"Não temas; porque mais são os que estão conosco do que os que estão com eles\" (v. 16).",
-        "Em vez de matar os sírios capturados em Samaria, Eliseu mandou dar pão e água (grande banquete) e despedi-los (v. 22–23).",
-        "Inflação no cerco de Ben-Hadade (v. 25): cabeça de jumento = 80 peças de prata; 1/4 de cabo de esterco de pombas = 5 peças de prata."
-      ],
-      "audioUrl": "./media/audio/2rs-06-leitura.mp3",
-      "disponivel": true
+      ]
     },
     {
-      "id": "lei-2rs-6",
-      "tipo": "leitura",
-      "capitulo": "6",
-      "referencia": "2 Reis 6:1–33",
-      "titulo": "Leitura em áudio — 2 Reis 6",
-      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-06-leitura.mp3.",
-      "duracao": "6 min aprox.",
-      "palavrasChave": [
-        "áudio",
-        "leitura",
-        "voz",
-        "capítulo 6",
-        "machado",
-        "ferro",
-        "emprestado",
-        "pau",
-        "Jordão",
-        "Dotã"
-      ],
-      "textoId": "txt-2rs-6",
-      "url": "./media/audio/2rs-06-leitura.mp3",
-      "disponivel": false
-    },
-    {
-      "id": "txt-2rs-7",
+      "id": "2rs-07-texto",
       "tipo": "texto",
-      "capitulo": "7",
+      "capitulo": 7,
       "referencia": "2 Reis 7:1–20",
-      "titulo": "2 Reis 7 — Abundância em Samaria e os quatro leprosos",
-      "resumo": "Eliseu anuncia farinha e cevada baratas no dia seguinte. Deus faz os sírios ouvirem ruído de carros e cavalos; quatro leprosos descobrem o arraial vazio e o capitão incrédulo morre atropelado à porta.",
-      "duracao": "20 versículos • 4 min de leitura",
+      "titulo": "2 Reis 7 — Os 4 leprosos e o fim da fome",
+      "resumo": "A fuga do acampamento sírio, a descoberta dos 4 leprosos, o cumprimento da palavra sobre os preços e o oficial pisoteado na porta.",
       "palavrasChave": [
         "farinha",
         "cevada",
         "1 siclo",
+        "um siclo",
         "capitão",
         "janelas no céu",
+        "4 leprosos",
         "quatro leprosos",
         "crepúsculo",
         "heteus",
         "egípcios",
         "boas-novas",
         "5 cavalos",
+        "cinco",
         "2 cavalos",
-        "atropelou"
+        "dois",
+        "atropelou",
+        "porta de Samaria"
       ],
+      "pontosChave": [
+        "Profecia de preços (v. 1, 16, 18): 1 medida de farinha por 1 siclo e 2 medidas de cevada por 1 siclo à porta de Samaria.",
+        "O capitão incrédulo ('ainda que o Senhor fizesse janelas no céu') foi atropelado na porta e morreu sem comer (v. 2, 17, 19–20).",
+        "4 leprosos foram ao arraial dos siros ao crepúsculo (v. 3–5) e voltaram para anunciar as boas-novas (v. 9–10).",
+        "Deus fez ouvir ruído de grande exército; os siros acharam que Israel alugara os reis dos heteus e dos egípcios (v. 6).",
+        "Pegadinha numérica (v. 13–14): o servo sugeriu enviar 5 cavalos, mas o rei enviou apenas 2 cavalos de carro."
+      ],
+      "audioUrl": "./media/audio/2rs-07-leitura.mp3",
+      "duracao": "5 min 05 s",
       "versiculos": [
         {
           "v": 1,
@@ -1042,71 +966,52 @@
           "v": 20,
           "texto": "E assim lhe sucedeu, porque o povo o atropelou à porta, e ele morreu."
         }
-      ],
-      "pontosChave": [
-        "Preços da promessa à porta de Samaria (v. 1, 16, 18): 1 medida de farinha por 1 siclo e 2 medidas de cevada por 1 siclo.",
-        "Os sírios acharam que Israel alugara os reis dos heteus e dos egípcios (v. 6).",
-        "Frase dos 4 leprosos: \"Este dia é dia de boas-novas, e nos calamos\" (v. 9).",
-        "Detalhe numérico (v. 13–14): o servo sugeriu enviar 5 cavalos, mas foram enviados 2 cavalos de carro."
-      ],
-      "audioUrl": "./media/audio/2rs-07-leitura.mp3",
-      "disponivel": true
+      ]
     },
     {
-      "id": "lei-2rs-7",
-      "tipo": "leitura",
-      "capitulo": "7",
-      "referencia": "2 Reis 7:1–20",
-      "titulo": "Leitura em áudio — 2 Reis 7",
-      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-07-leitura.mp3.",
-      "duracao": "4 min aprox.",
-      "palavrasChave": [
-        "áudio",
-        "leitura",
-        "voz",
-        "capítulo 7",
-        "farinha",
-        "cevada",
-        "1 siclo",
-        "capitão",
-        "janelas no céu",
-        "quatro leprosos"
-      ],
-      "textoId": "txt-2rs-7",
-      "url": "./media/audio/2rs-07-leitura.mp3",
-      "disponivel": false
-    },
-    {
-      "id": "txt-2rs-8",
+      "id": "2rs-08-texto",
       "tipo": "texto",
-      "capitulo": "8",
+      "capitulo": 8,
       "referencia": "2 Reis 8:1–29",
-      "titulo": "2 Reis 8 — Terras da sunamita, Hazael, Jeorão e Acazias",
-      "resumo": "Sete anos de fome e restituição dos bens da sunamita; Eliseu chora diante de Hazael em Damasco (40 camelos); Jeorão (Judá) e Acazias (Judá) em contraste com Jorão (Israel).",
-      "duracao": "29 versículos • 5 min de leitura",
+      "titulo": "2 Reis 8 — Retorno da sunamita, Hazael e reis paralelos",
+      "resumo": "O retorno da sunamita após 7 anos, o encontro de Eliseu com Hazael em Damasco e os reinados paralelos de Judá e Israel.",
       "palavrasChave": [
         "sunamita",
+        "7 anos",
+        "sete anos",
         "filisteus",
-        "7 anos de fome",
         "Geazi",
-        "eunuco",
+        "terras",
         "Damasco",
         "Ben-Hadade",
         "Hazael",
         "40 camelos",
+        "quarenta camelos",
         "cobertor molhado",
         "Jeorão",
+        "Jorão",
         "Josafá",
+        "Acabe",
+        "32 anos",
+        "8 anos",
         "Edom",
-        "Zair",
         "Libna",
         "Acazias",
+        "22 anos",
         "Atalia",
         "Onri",
-        "Jorão",
         "Ramote-Gileade",
         "Jezreel"
       ],
+      "pontosChave": [
+        "Fome profetizada por 7 anos; a sunamita peregrinou na terra dos filisteus e teve casa, terras e rendas restituídas (v. 1–6).",
+        "Hazael foi ao encontro de Eliseu em Damasco com 40 camelos carregados (v. 9) e matou Ben-Hadade com um cobertor molhado (v. 15).",
+        "Pegadinha dos nomes: Jeorão (filho de Josafá) reinou em Judá (32 anos ao iniciar, reinou 8 anos, v. 16–17); Jorão (filho de Acabe) reinou em Israel.",
+        "Acazias (filho de Jeorão, mãe Atalia) começou a reinar aos 22 anos e reinou 1 ano em Jerusalém (v. 25–26).",
+        "Jorão foi ferido pelos siros em Ramote-Gileade e voltou para se curar em Jezreel (v. 28–29)."
+      ],
+      "audioUrl": "./media/audio/2rs-08-leitura.mp3",
+      "duracao": "6 min 12 s",
       "versiculos": [
         {
           "v": 1,
@@ -1206,7 +1111,7 @@
         },
         {
           "v": 25,
-          "texto": "No ano doze de Jorão, filho de Acabe, rei de Israel, começou a reinar Acazias, filho de Jeorão, rei de Judá."
+          "texto": "No ano doze de Jorão filho de Acabe, rei de Israel, começou a reinar Acazias, filho de Jeorão, rei de Judá."
         },
         {
           "v": 26,
@@ -1224,69 +1129,53 @@
           "v": 29,
           "texto": "Então, voltou o rei Jorão para se curar em Jezreel das feridas que os siros lhe fizeram em Ramá, quando pelejou contra Hazael, rei da Síria; e desceu Acazias, filho de Jeorão, rei de Judá, para ver a Jorão, filho de Acabe, em Jezreel, porquanto estava doente."
         }
-      ],
-      "pontosChave": [
-        "Fome de 7 anos: a sunamita peregrinou na terra dos filisteus e recebeu de volta casa, terras e rendas enquanto Geazi contava os feitos de Eliseu (v. 1–6).",
-        "Hazael levou 40 camelos carregados de Damasco e sufocou Ben-Hadade no dia seguinte com um cobertor molhado na água (v. 9, 15).",
-        "PEGADINHA DOS REIS: Jorão (filho de Acabe) = rei de Israel; Jeorão (filho de Josafá) = rei de Judá (32 anos, reinou 8 anos, revolta de Edom e Libna).",
-        "Acazias (filho de Jeorão e Atalia, filha de Onri): começou aos 22 anos e reinou 1 ano em Jerusalém (v. 25–26)."
-      ],
-      "audioUrl": "./media/audio/2rs-08-leitura.mp3",
-      "disponivel": true
+      ]
     },
     {
-      "id": "lei-2rs-8",
-      "tipo": "leitura",
-      "capitulo": "8",
-      "referencia": "2 Reis 8:1–29",
-      "titulo": "Leitura em áudio — 2 Reis 8",
-      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-08-leitura.mp3.",
-      "duracao": "5 min aprox.",
-      "palavrasChave": [
-        "áudio",
-        "leitura",
-        "voz",
-        "capítulo 8",
-        "sunamita",
-        "filisteus",
-        "7 anos de fome",
-        "Geazi",
-        "eunuco",
-        "Damasco"
-      ],
-      "textoId": "txt-2rs-8",
-      "url": "./media/audio/2rs-08-leitura.mp3",
-      "disponivel": false
-    },
-    {
-      "id": "txt-2rs-9",
+      "id": "2rs-09-texto",
       "tipo": "texto",
-      "capitulo": "9",
+      "capitulo": 9,
       "referencia": "2 Reis 9:1–37",
-      "titulo": "2 Reis 9 — A unção de Jeú e a morte de Jorão, Acazias e Jezabel",
-      "resumo": "Um jovem profeta enviado por Eliseu unge Jeú com uma almotolia de azeite em Ramote-Gileade. Em Jezreel, Jeú mata Jorão no campo de Nabote, fere Acazias e ordena que lancem Jezabel da janela.",
-      "duracao": "37 versículos • 7 min de leitura",
+      "titulo": "2 Reis 9 — Unção de Jeú e queda da casa de Acabe",
+      "resumo": "A unção de Jeú como rei, o avanço rápido até Jezreel, a morte de Jorão e Acazias e o julgamento de Jezabel.",
       "palavrasChave": [
+        "Jeú",
+        "Ninsi",
         "almotolia",
         "Ramote-Gileade",
-        "Jeú",
-        "Josafá",
-        "Ninsi",
+        "jovem profeta",
+        "Acabe",
+        "Jezabel",
         "Jezreel",
+        "atalaia",
+        "cavaleiros",
         "Há paz",
+        "Teve paz Zinri",
         "Nabote",
         "Bidcar",
         "Acazias",
         "Gur",
         "Ibleão",
         "Megido",
-        "Jezabel",
-        "Zinri",
+        "janela",
         "eunucos",
+        "cavalos",
+        "atropelou",
         "caveira",
         "pés",
-        "palmas das mãos"
+        "palmas das mãos",
+        "cães",
+        "Elias"
       ],
+      "pontosChave": [
+        "Unção secreta em Ramote-Gileade (v. 1–6): um dos filhos dos profetas ungiu Jeú com uma almotolia de azeite e fugiu.",
+        "Quem pergunta 'Há paz?' (v. 17–19, 22): os dois cavaleiros (em nome do rei) e o próprio Jorão. Jezabel pergunta: 'Teve paz Zinri, que matou a seu senhor?' (v. 31).",
+        "Jorão foi morto por flecha entre os braços e lançado por Bidcar no campo de Nabote (v. 24–26); Acazias fugiu pela subida de Gur/Ibleão e morreu em Megido (v. 27).",
+        "Ordem exata da morte de Jezabel (v. 33–34): 1) eunucos a lançam da janela; 2) sangue salpica parede e cavalos; 3) Jeú a atropela; 4) após Jeú comer e beber, os cães devoram o corpo.",
+        "Restaram apenas 3 partes (v. 35): caveira, pés e palmas das mãos."
+      ],
+      "audioUrl": "./media/audio/2rs-09-leitura.mp3",
+      "duracao": "7 min 42 s",
       "versiculos": [
         {
           "v": 1,
@@ -1436,135 +1325,203 @@
           "v": 37,
           "texto": "E o cadáver de Jezabel será como esterco sobre o campo, no pedaço de Jezreel, que se não possa dizer: Esta é Jezabel."
         }
-      ],
-      "pontosChave": [
-        "Unção em Ramote-Gileade (v. 1–6): feita por um dos filhos dos profetas (não por Eliseu pessoalmente) com uma almotolia de azeite.",
-        "Citação-chave: \"Há paz?\" (perguntada pelos dois cavaleiros e por Jorão); Jezabel perguntou \"Teve paz Zinri, que matou a seu senhor?\" (v. 31).",
-        "Sequência da morte de Jezabel (v. 33–35): 1) lançada da janela pelos eunucos → 2) sangue na parede e nos cavalos → 3) atropelada por Jeú → 4) devorada pelos cães.",
-        "Restaram apenas (v. 35): a caveira, os pés e as palmas das mãos."
-      ],
-      "audioUrl": "./media/audio/2rs-09-leitura.mp3",
-      "disponivel": true
+      ]
     },
     {
-      "id": "lei-2rs-9",
+      "id": "2rs-02-leitura",
       "tipo": "leitura",
-      "capitulo": "9",
-      "referencia": "2 Reis 9:1–37",
-      "titulo": "Leitura em áudio — 2 Reis 9",
-      "resumo": "Ouça o capítulo completo agora com a voz pt-BR do seu aparelho (versículo por versículo) ou suba o MP3 em ./media/audio/2rs-09-leitura.mp3.",
-      "duracao": "7 min aprox.",
-      "palavrasChave": [
-        "áudio",
-        "leitura",
-        "voz",
-        "capítulo 9",
-        "almotolia",
-        "Ramote-Gileade",
-        "Jeú",
-        "Josafá",
-        "Ninsi",
-        "Jezreel"
-      ],
-      "textoId": "txt-2rs-9",
-      "url": "./media/audio/2rs-09-leitura.mp3",
+      "capitulo": 2,
+      "referencia": "2 Reis 2:1–25",
+      "titulo": "2 Reis 2 — Leitura em áudio (25 versículos)",
+      "resumo": "Ouça imediatamente com voz pt-BR do aparelho (sem baixar MP3). Para usar gravação própria, envie ./media/audio/2rs-02-leitura.mp3 e altere disponivel para true.",
+      "textoId": "2rs-02-texto",
+      "url": "./media/audio/2rs-02-leitura.mp3",
+      "duracao": "4 min 54 s",
       "disponivel": false
     },
     {
-      "id": "vid-prova-2rs-eliseu",
+      "id": "2rs-03-leitura",
+      "tipo": "leitura",
+      "capitulo": 3,
+      "referencia": "2 Reis 3:1–27",
+      "titulo": "2 Reis 3 — Leitura em áudio (27 versículos)",
+      "resumo": "Ouça imediatamente com voz pt-BR do aparelho (sem baixar MP3). Para usar gravação própria, envie ./media/audio/2rs-03-leitura.mp3 e altere disponivel para true.",
+      "textoId": "2rs-03-texto",
+      "url": "./media/audio/2rs-03-leitura.mp3",
+      "duracao": "5 min 24 s",
+      "disponivel": false
+    },
+    {
+      "id": "2rs-04-leitura",
+      "tipo": "leitura",
+      "capitulo": 4,
+      "referencia": "2 Reis 4:1–44",
+      "titulo": "2 Reis 4 — Leitura em áudio (44 versículos)",
+      "resumo": "Ouça imediatamente com voz pt-BR do aparelho (sem baixar MP3). Para usar gravação própria, envie ./media/audio/2rs-04-leitura.mp3 e altere disponivel para true.",
+      "textoId": "2rs-04-texto",
+      "url": "./media/audio/2rs-04-leitura.mp3",
+      "duracao": "8 min 30 s",
+      "disponivel": false
+    },
+    {
+      "id": "2rs-05-leitura",
+      "tipo": "leitura",
+      "capitulo": 5,
+      "referencia": "2 Reis 5:1–27",
+      "titulo": "2 Reis 5 — Leitura em áudio (27 versículos)",
+      "resumo": "Ouça imediatamente com voz pt-BR do aparelho (sem baixar MP3). Para usar gravação própria, envie ./media/audio/2rs-05-leitura.mp3 e altere disponivel para true.",
+      "textoId": "2rs-05-texto",
+      "url": "./media/audio/2rs-05-leitura.mp3",
+      "duracao": "6 min 17 s",
+      "disponivel": false
+    },
+    {
+      "id": "2rs-06-leitura",
+      "tipo": "leitura",
+      "capitulo": 6,
+      "referencia": "2 Reis 6:1–33",
+      "titulo": "2 Reis 6 — Leitura em áudio (33 versículos)",
+      "resumo": "Ouça imediatamente com voz pt-BR do aparelho (sem baixar MP3). Para usar gravação própria, envie ./media/audio/2rs-06-leitura.mp3 e altere disponivel para true.",
+      "textoId": "2rs-06-texto",
+      "url": "./media/audio/2rs-06-leitura.mp3",
+      "duracao": "6 min 30 s",
+      "disponivel": false
+    },
+    {
+      "id": "2rs-07-leitura",
+      "tipo": "leitura",
+      "capitulo": 7,
+      "referencia": "2 Reis 7:1–20",
+      "titulo": "2 Reis 7 — Leitura em áudio (20 versículos)",
+      "resumo": "Ouça imediatamente com voz pt-BR do aparelho (sem baixar MP3). Para usar gravação própria, envie ./media/audio/2rs-07-leitura.mp3 e altere disponivel para true.",
+      "textoId": "2rs-07-texto",
+      "url": "./media/audio/2rs-07-leitura.mp3",
+      "duracao": "5 min 05 s",
+      "disponivel": false
+    },
+    {
+      "id": "2rs-08-leitura",
+      "tipo": "leitura",
+      "capitulo": 8,
+      "referencia": "2 Reis 8:1–29",
+      "titulo": "2 Reis 8 — Leitura em áudio (29 versículos)",
+      "resumo": "Ouça imediatamente com voz pt-BR do aparelho (sem baixar MP3). Para usar gravação própria, envie ./media/audio/2rs-08-leitura.mp3 e altere disponivel para true.",
+      "textoId": "2rs-08-texto",
+      "url": "./media/audio/2rs-08-leitura.mp3",
+      "duracao": "6 min 12 s",
+      "disponivel": false
+    },
+    {
+      "id": "2rs-09-leitura",
+      "tipo": "leitura",
+      "capitulo": 9,
+      "referencia": "2 Reis 9:1–37",
+      "titulo": "2 Reis 9 — Leitura em áudio (37 versículos)",
+      "resumo": "Ouça imediatamente com voz pt-BR do aparelho (sem baixar MP3). Para usar gravação própria, envie ./media/audio/2rs-09-leitura.mp3 e altere disponivel para true.",
+      "textoId": "2rs-09-texto",
+      "url": "./media/audio/2rs-09-leitura.mp3",
+      "duracao": "7 min 42 s",
+      "disponivel": false
+    },
+    {
+      "id": "explicacao-eliseu",
+      "tipo": "explicacao",
+      "capitulo": "todos",
+      "capitulos": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "referencia": "2 Reis 2–9",
+      "titulo": "Explicação Geral — 2 Reis 2 a 9 (Arena Eliseu)",
+      "resumo": "Espaço reservado para o resumo em áudio gerado no NotebookLM (ou gravação própria). Ao enviar ./media/audio/explicacao-eliseu.mp3, troque disponivel para true.",
+      "palavrasChave": [
+        "resumo",
+        "explicacao",
+        "notebooklm",
+        "eliseu",
+        "vestibular",
+        "revisao",
+        "geral"
+      ],
+      "url": "./media/audio/explicacao-eliseu.mp3",
+      "duracao": "Sob demanda",
+      "disponivel": false
+    },
+    {
+      "id": "video-1",
       "tipo": "video",
       "capitulo": "todos",
       "capitulos": [
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
-        "7",
-        "8",
-        "9"
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
       ],
       "referencia": "2 Reis 2–9",
-      "titulo": "Prova 2 Reis: Vida de Eliseu (Resumo em vídeo)",
-      "resumo": "Revisão focada em memória literal e pegadinhas de prova em 5 blocos: Cronologia, Geografia, Números Exatos, Citações e Pegadinhas. Suba o arquivo em ./media/video/video_1.mp4.",
-      "duracao": "7:19",
+      "titulo": "Revisão em Vídeo — As 5 Categorias de 2 Reis 2–9",
+      "resumo": "Revisão direta focada em memória textual: cronologia, geografia, números exatos, citações e pegadinhas clássicas (incluindo Jorão × Jeorão, Naamã × Geazi e os 4 passos da morte de Jezabel).",
       "palavrasChave": [
-        "vídeo",
-        "NotebookLM",
-        "resumo",
+        "video",
+        "revisao",
         "cronologia",
         "geografia",
-        "números",
-        "citações",
+        "numeros",
+        "citacoes",
         "pegadinhas",
-        "Dotã",
-        "Jezabel",
-        "Jorão",
-        "Jeorão",
-        "Naamã",
-        "Geazi",
-        "Mesa"
+        "armadilhas",
+        "jorao",
+        "jeorao",
+        "jezabel",
+        "naama",
+        "geazi",
+        "dota",
+        "gilgal",
+        "betel"
       ],
       "url": "./media/video/video_1.mp4",
-      "poster": "",
+      "urlAlternativa": "./video_1.mp4",
+      "duracao": "7:19",
       "disponivel": true,
       "marcadores": [
         {
           "t": 0,
-          "label": "00:00 — Introdução"
+          "label": "00:00 • Abertura e 5 categorias"
         },
         {
           "t": 40,
-          "label": "00:40 — 1. Cronologia"
+          "label": "00:40 • 1. Cronologia (2 Rs 2–9)"
         },
         {
           "t": 81,
-          "label": "01:21 — 2. Geografia e rotas"
+          "label": "01:21 • 2. Geografia e rotas"
         },
         {
           "t": 140,
-          "label": "02:20 — 3. Números exatos"
+          "label": "02:20 • 3. Números e preços"
         },
         {
           "t": 238,
-          "label": "03:58 — 4. Citações"
+          "label": "03:58 • 4. Citações e personagens"
         },
         {
           "t": 280,
-          "label": "04:40 — 5. Pegadinhas"
+          "label": "04:40 • 5. Armadilhas: reis e objetos"
         },
         {
           "t": 360,
-          "label": "06:00 — Morte de Jezabel"
+          "label": "06:00 • Morte de Jezabel (v. 33–35)"
         }
       ]
-    },
-    {
-      "id": "exp-resumo-2rs",
-      "tipo": "explicacao",
-      "capitulo": "todos",
-      "capitulos": [
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
-        "7",
-        "8",
-        "9"
-      ],
-      "referencia": "2 Reis 2–9",
-      "titulo": "Áudio explicativo geral (aguardando MP3)",
-      "resumo": "Quando gerar ou gravar o áudio explicativo (ex.: resumo do NotebookLM em MP3/M4A), envie para ./media/audio/explicacao-eliseu.mp3 e mude disponivel para true.",
-      "duracao": "MP3 pendente",
-      "palavrasChave": [
-        "áudio explicativo",
-        "podcast",
-        "resumo",
-        "NotebookLM"
-      ],
-      "url": "./media/audio/explicacao-eliseu.mp3",
-      "disponivel": false
     }
   ]
 }

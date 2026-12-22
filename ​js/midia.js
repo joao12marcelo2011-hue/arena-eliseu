@@ -1,4 +1,4 @@
-​(() => {
+(() => {
   "use strict";
 
   const DATA_URL = "./data/midia-eliseu.json";
@@ -37,14 +37,19 @@
       chunkIdx: 0,
       playing: false,
       paused: false,
-      rate: 1,
-      voiceURI: "",
+      rate: (() => {
+        try { return parseFloat(localStorage.getItem("ae_tts_rate")) || 1; } catch (_) { return 1; }
+      })(),
+      voiceURI: (() => {
+        try { return localStorage.getItem("ae_tts_voice") || ""; } catch (_) { return ""; }
+      })(),
       runToken: 0,
       statusEl: null,
       btnPlay: null,
       btnPause: null,
       btnStop: null,
-      bodyEl: null
+      bodyEl: null,
+      fillVoicesFn: null
     }
   };
 
@@ -262,8 +267,9 @@
     t.chunkIdx = 0;
     t.playing = true;
     t.paused = false;
+    const token = t.runToken;
     updateTtsButtons();
-    speakCurrentChunk(t.runToken);
+    setTimeout(() => speakCurrentChunk(token), 40);
   }
 
   function togglePauseTts() {
@@ -322,6 +328,7 @@
       });
       rateSelect.addEventListener("change", () => {
         state.tts.rate = parseFloat(rateSelect.value) || 1;
+        try { localStorage.setItem("ae_tts_rate", String(state.tts.rate)); } catch (_) {}
         if (state.tts.playing && !state.tts.paused) {
           startTtsFromVerseIndex(state.tts.verseIdx);
         }
@@ -349,8 +356,10 @@
         });
       };
       fillVoices();
+      state.tts.fillVoicesFn = fillVoices;
       voiceSelect.addEventListener("change", () => {
         state.tts.voiceURI = voiceSelect.value;
+        try { localStorage.setItem("ae_tts_voice", state.tts.voiceURI); } catch (_) {}
         if (state.tts.playing && !state.tts.paused) {
           startTtsFromVerseIndex(state.tts.verseIdx);
         }
@@ -476,23 +485,65 @@
     } else {
       media.style.width = "100%";
     }
-    media.src = url;
+
+    const candidates = [url];
+    if (item && item.urlAlternativa && item.urlAlternativa !== url) {
+      candidates.push(item.urlAlternativa);
+    }
+    let candidateIdx = 0;
+    let pendingSeek = null;
 
     const status = el("p", "muted", "Carregando mídia sob demanda…");
     status.style.fontSize = "0.82rem";
     status.style.margin = "6px 0 0";
 
+    const applySeek = () => {
+      if (typeof pendingSeek !== "number") return;
+      const t = pendingSeek;
+      pendingSeek = null;
+      try {
+        media.currentTime = t;
+        media.play().catch(() => {});
+      } catch (_) {}
+    };
+
     media.addEventListener("loadedmetadata", () => {
       status.textContent = "Pronto para reprodução.";
+      status.style.color = "";
+      applySeek();
     });
 
     media.addEventListener("error", () => {
-      status.textContent = `Arquivo não encontrado em "${url}". Suba o arquivo nesse caminho ou ajuste ./data/midia-eliseu.json.`;
+      if (candidateIdx + 1 < candidates.length) {
+        candidateIdx += 1;
+        status.textContent = `Tentando caminho alternativo: "${candidates[candidateIdx]}"…`;
+        status.style.color = "";
+        media.src = candidates[candidateIdx];
+        media.load();
+        return;
+      }
+      const tried = candidates.map((c) => `"${c}"`).join(" ou ");
+      status.textContent = `Arquivo não encontrado em ${tried}. Suba o arquivo nesse caminho ou ajuste ./data/midia-eliseu.json.`;
       status.style.color = "var(--bad)";
     });
 
+    media.src = candidates[0];
     box.append(media, status);
-    return { box, media };
+    return {
+      box,
+      media,
+      seekTo(sec) {
+        if (typeof sec !== "number") return;
+        if (media.readyState >= 1) {
+          try {
+            media.currentTime = sec;
+            media.play().catch(() => {});
+          } catch (_) {}
+        } else {
+          pendingSeek = sec;
+        }
+      }
+    };
   }
 
   /* ==================== Modal de Estudo / Leitura Guiada ==================== */
@@ -516,7 +567,8 @@
 
     const leituraItem = state.items.find((x) => x.tipo === "leitura" && x.textoId === item.id);
     const mp3Ready = Boolean(leituraItem && leituraItem.disponivel);
-    dom.modalAudioSlot.appendChild(buildTtsBox(item, item.audioUrl || "", mp3Ready));
+    const mp3Url = (leituraItem && leituraItem.url) || item.audioUrl || "";
+    dom.modalAudioSlot.appendChild(buildTtsBox(item, mp3Url, mp3Ready));
 
     if (verses.length > 0) {
       verses.forEach((vObj, idx) => {
@@ -572,6 +624,7 @@
     const dom = getEls();
     if (!dom.modal) return;
     stopTts(false);
+    state.tts.fillVoicesFn = null;
     dom.modal.querySelectorAll("audio, video").forEach((m) => {
       try { m.pause(); } catch (_) {}
     });
@@ -653,26 +706,18 @@
       }
     } else if (item.url) {
       const isVideo = item.tipo === "video";
-      let videoEl = null;
+      let playerObj = null;
 
       const loadMedia = (seekTime) => {
         stopTts(false);
-        if (!videoEl) {
-          const player = createMediaPlayerBox(item, item.url, isVideo);
-          slot.replaceChildren(player.box);
-          videoEl = player.media;
+        if (!playerObj) {
+          playerObj = createMediaPlayerBox(item, item.url, isVideo);
+          slot.replaceChildren(playerObj.box);
           btnPlay.disabled = true;
           btnPlay.textContent = isVideo ? "Player carregado" : "Áudio carregado";
         }
         if (typeof seekTime === "number") {
-          const go = () => {
-            try {
-              videoEl.currentTime = seekTime;
-              videoEl.play().catch(() => {});
-            } catch (_) {}
-          };
-          if (videoEl.readyState >= 1) go();
-          else videoEl.addEventListener("loadedmetadata", go, { once: true });
+          playerObj.seekTo(seekTime);
         }
       };
 
@@ -811,7 +856,10 @@
 
     if (state.tts.supported) {
       loadVoices();
-      window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+      window.speechSynthesis.addEventListener("voiceschanged", () => {
+        loadVoices();
+        if (typeof state.tts.fillVoicesFn === "function") state.tts.fillVoicesFn();
+      });
     }
 
     if (dom.chapterFilter) {
@@ -867,6 +915,16 @@
     bindEvents();
     loadData(false);
   }
+
+  window.ArenaMidia = {
+    reload: () => loadData(true),
+    openChapter: (capNum, autoPlay = false) => {
+      const it = state.items.find((x) => x.tipo === "texto" && Number(x.capitulo) === Number(capNum));
+      if (it) openStudyTextModal(it, Boolean(autoPlay));
+    },
+    stopTts: () => stopTts(true),
+    getItems: () => state.items.slice()
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

@@ -1,5 +1,5 @@
-const CACHE_NAME = "arena-eliseu-v8.2.0";
-const DATA_CACHE = "arena-eliseu-data-v8.2.0";
+const CACHE_NAME = "arena-eliseu-v8.2.1";
+const DATA_CACHE = "arena-eliseu-data-v8.2.1";
 
 const CORE_ASSETS = [
   "./",
@@ -22,6 +22,7 @@ const CORE_ASSETS = [
 
 // Arquivos opcionais: se algum ainda não existir no repositório, não quebra a instalação do SW
 const OPTIONAL_ASSETS = [
+  "./css/midia.css",
   "./js/midia.js",
   "./data/midia-eliseu.json"
 ];
@@ -115,8 +116,9 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(() =>
-          caches.open(DATA_CACHE).then((cache) => cache.match(request))
-            .then((cached) => cached || caches.match(request) || Response.error())
+          caches.open(DATA_CACHE)
+            .then((cache) => cache.match(request, { ignoreSearch: true }))
+            .then((cached) => cached || caches.match(request, { ignoreSearch: true }) || Response.error())
         )
     );
     return;
